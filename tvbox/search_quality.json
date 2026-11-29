@@ -6,8 +6,18 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxshiguang14_金鹰",
-      "b": "maoy_金鹰资源",
+      "a": "maoy_金鹰资源",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 1.0
+    },
+    {
+      "a": "maoy_金鹰资源",
+      "b": "lxchuangxiang_创享影视",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxxiaoma_红牛资源",
+      "b": "lxchuangxiang_创享影视",
       "jaccard": 1.0
     },
     {
@@ -18,26 +28,6 @@
     {
       "a": "lxshiguang14_金鹰",
       "b": "lxchuangxiang_创享影视",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "lxchuangxiang_source_2680151544",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
-      "b": "maoy_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
-      "b": "lxxiaoma_红牛资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
-      "b": "lxchuangxiang_source_2680151544",
       "jaccard": 1.0
     },
     {
@@ -76,6 +66,16 @@
       "jaccard": 1.0
     },
     {
+      "a": "lxchuangxiang_source_2680151544",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxchuangxiang_source_2680151544",
+      "b": "lxchuangxiang_创享影视",
+      "jaccard": 1.0
+    },
+    {
       "a": "nptp_s_77dpwqy",
       "b": "maoy_金鹰资源",
       "jaccard": 0.67
@@ -87,21 +87,21 @@
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "lxchuangxiang_创享影视",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 0.67
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "lxchuangxiang_source_2680151544",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "nptp_s_77dpwqy",
+      "b": "lxchuangxiang_创享影视",
       "jaccard": 0.67
     },
     {
       "a": "lxchuangxiang_source_2761253814",
+      "b": "nptp_s_77dpwqy",
+      "jaccard": 0.67
+    },
+    {
+      "a": "lxchuangxiang_source_2680151544",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
@@ -767,6 +767,22 @@
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（not-json/not-json）"
   },
+  "lxshiguang1_茅台采集": {
+    "action": "disable",
+    "adult": [],
+    "adult_n": 0,
+    "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/",
+    "hit_rate": 1.0,
+    "ms": 1080,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·茅台｜采集",
+    "tested_at": 1795913938,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "empty",
+    "why": "两个词都返回 0 条"
+  },
   "lxshiguang1_黑木耳采集": {
     "action": "disable",
     "adult": [],
@@ -821,11 +837,11 @@
     "adult_n": 0,
     "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
     "hit_rate": 1.0,
-    "ms": 158,
+    "ms": 612,
     "n1": 3,
     "n2": 18,
     "name": "拾光·❤ikun资源",
-    "tested_at": 1795801577,
+    "tested_at": 1795913937,
     "titles1": [
       "庆余年第二季",
       "庆余年 第一季 特别版",
@@ -1049,24 +1065,34 @@
     "why": "两次都没拿到 JSON（TimeoutError/TimeoutError）"
   },
   "lxshiguang8_pansou": {
-    "action": "disable",
+    "action": "keep",
     "adult": [],
     "adult_n": 0,
     "api": "http://so.yinpai.xyz/wanpan.php?type=quark%7Cuc%7Cbaidu%7Ctianyi%7Cxunlei%7C123",
     "hit_rate": 1.0,
-    "ms": 10871,
-    "n1": 1,
-    "n2": 1,
+    "ms": 3416,
+    "n1": 6,
+    "n2": 6,
     "name": "拾光·盘搜|集合",
-    "tested_at": 1795801598,
+    "tested_at": 1795913943,
     "titles1": [
-      "当前没有获取到资源"
+      "庆余年",
+      "庆余年",
+      "庆余年",
+      "庆余年",
+      "庆余年",
+      "庆余年"
     ],
     "titles2": [
-      "当前没有获取到资源"
+      "熊出没",
+      "熊出没",
+      "熊出没",
+      "熊出没",
+      "熊出没",
+      "熊出没"
     ],
-    "verdict": "ignored",
-    "why": "两次结果重合 100%，wd 被忽略（回固定列表）"
+    "verdict": "good",
+    "why": "命中率 100% / 100%，重合 0%"
   },
   "lxxhz4k_初恋资源": {
     "action": "disable",
@@ -1122,11 +1148,11 @@
     "adult_n": 0,
     "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 167,
+    "ms": 162,
     "n1": 8,
     "n2": 20,
     "name": "小马·红牛资源(切)",
-    "tested_at": 1795801576,
+    "tested_at": 1795913936,
     "titles1": [
       "庆余年 第二季",
       "庆余年之风起沧州",
@@ -1312,11 +1338,11 @@
     "adult_n": 0,
     "api": "http://zhangqun1818.serv00.net/cj/cjjh.php",
     "hit_rate": 1.0,
-    "ms": 12554,
+    "ms": 12361,
     "n1": 0,
     "n2": 0,
     "name": "分享·💝分享合集",
-    "tested_at": 1795801601,
+    "tested_at": 1795913961,
     "titles1": [],
     "titles2": [],
     "verdict": "unknown",
@@ -1328,11 +1354,11 @@
     "adult_n": 0,
     "api": "https://jyzyapi.com/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 115,
+    "ms": 366,
     "n1": 8,
     "n2": 20,
     "name": "分享·💖分享金鹰",
-    "tested_at": 1795801576,
+    "tested_at": 1795913937,
     "titles1": [
       "庆余年 第二季",
       "庆余年之风起沧州",
@@ -1469,22 +1495,6 @@
     ],
     "verdict": "good",
     "why": "命中率 100% / 100%，重合 0%"
-  },
-  "npysc_mt": {
-    "action": "disable",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://caiji.maotaizy.cc/api.php/provide/vod/",
-    "hit_rate": 1.0,
-    "ms": 1224,
-    "n1": 0,
-    "n2": 0,
-    "name": "云镜·茅台资源",
-    "tested_at": 1795883543,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "empty",
-    "why": "两个词都返回 0 条"
   },
   "xiangya_柚子资源": {
     "action": "disable",
