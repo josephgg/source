@@ -35,14 +35,6 @@
     },
     {
       "key": "s05",
-      "name": "创享",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s06",
       "name": "如意",
       "type": 1,
       "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
@@ -50,7 +42,7 @@
       "quickSearch": 1
     },
     {
-      "key": "s07",
+      "key": "s06",
       "name": "弹幕仓",
       "type": 1,
       "api": "https://cf.ddngo.space/77",
@@ -58,23 +50,7 @@
       "quickSearch": 1
     },
     {
-      "key": "s08",
-      "name": "创享2",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=2680151544",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s09",
-      "name": "创享3",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=2761253814",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s10",
+      "key": "s07",
       "name": "红牛资源(切)",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
@@ -82,12 +58,36 @@
       "quickSearch": 1
     },
     {
-      "key": "s11",
+      "key": "s08",
       "name": "金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod/",
       "searchable": 0,
       "quickSearch": 0
+    },
+    {
+      "key": "s09",
+      "name": "创享",
+      "type": 1,
+      "api": "https://ys.cxkjg.cn/api/provide/vod?source=2680151544",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s10",
+      "name": "创享2",
+      "type": 1,
+      "api": "https://ys.cxkjg.cn/api/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s11",
+      "name": "创享3",
+      "type": 1,
+      "api": "https://ys.cxkjg.cn/api/provide/vod?source=2761253814",
+      "searchable": 1,
+      "quickSearch": 1
     },
     {
       "key": "s12",
