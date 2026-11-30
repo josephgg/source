@@ -1,107 +1,32 @@
 {
   "_dups": [
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "maoy_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "lxchuangxiang_source_2761253814",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "maoy_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
+      "a": "maoy_金鹰资源",
       "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
-      "a": "lxshiguang14_金鹰",
-      "b": "lxchuangxiang_source_2761253814",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "lxchuangxiang_source_2680151544",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
-      "b": "maoy_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
-      "b": "lxxiaoma_红牛资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
+      "a": "maoy_金鹰资源",
       "b": "lxshiguang14_金鹰",
       "jaccard": 1.0
     },
     {
-      "a": "lxchuangxiang_创享影视",
-      "b": "lxchuangxiang_source_2761253814",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
-      "b": "lxchuangxiang_source_2680151544",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_source_2761253814",
-      "b": "maoy_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_source_2680151544",
-      "b": "maoy_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_source_2680151544",
+      "a": "lxshiguang14_金鹰",
       "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
-      "a": "lxchuangxiang_source_2680151544",
-      "b": "lxchuangxiang_source_2761253814",
-      "jaccard": 1.0
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "maoy_金鹰资源",
+      "a": "maoy_金鹰资源",
+      "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     },
     {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxxiaoma_红牛资源",
+      "a": "lxxiaoma_红牛资源",
+      "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     },
     {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 0.67
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxchuangxiang_source_2761253814",
-      "jaccard": 0.67
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxchuangxiang_source_2680151544",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxchuangxiang_创享影视",
+      "a": "lxshiguang14_金鹰",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
@@ -238,175 +163,21 @@
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（URLError/URLError）"
   },
-  "lxchuangxiang_source_2680151544": {
+  "lxshiguang14_创享": {
     "action": "keep",
     "adult": [],
     "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod?source=2680151544",
+    "api": "https://ys.cxkjg.cn/api/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 1235,
-    "n1": 8,
-    "n2": 20,
-    "name": "创享·📡 金鹰",
-    "tested_at": 1796027382,
-    "titles1": [
-      "庆余年 第二季",
-      "庆余年之风起沧州",
-      "庆余年之帝王业",
-      "庆余年之少年风流",
-      "庆余年，全世界都以为我是废物太子（庆余年之大凉太子爷）",
-      "庆余年第一季 特别版",
-      "庆余年之大赵逍遥王",
-      "庆余年 第一季"
-    ],
-    "titles2": [
-      "熊出没之神奇宝物第二季",
-      "熊出没·变形记",
-      "熊出没·原始时代",
-      "熊出没·年年有熊",
-      "熊出没之神奇宝物",
-      "熊出没第一季",
-      "熊出没·重启未来",
-      "熊出没之小小世界 第二季",
-      "熊出没 重启未来",
-      "熊出没之环球大冒险",
-      "熊出没之冬日乐翻天",
-      "熊出没·逆转时空",
-      "熊出没之小小世界",
-      "熊出没之探险日记第二季",
-      "熊出没之秋日团团转",
-      "熊出没之夏日连连看",
-      "熊出没之春日对对碰",
-      "熊出没之怪兽计划2",
-      "熊出没之怪兽计划",
-      "熊出没之丛林总动员"
-    ],
-    "verdict": "good",
-    "why": "命中率 100% / 100%，重合 0%"
-  },
-  "lxchuangxiang_source_2761253814": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod?source=2761253814",
-    "hit_rate": 1.0,
-    "ms": 2201,
-    "n1": 8,
-    "n2": 20,
-    "name": "创享·📡 红牛",
-    "tested_at": 1796027385,
-    "titles1": [
-      "庆余年 第二季",
-      "庆余年之风起沧州",
-      "庆余年之帝王业",
-      "庆余年之少年风流",
-      "庆余年，全世界都以为我是废物太子（庆余年之大凉太子爷）",
-      "庆余年第一季 特别版",
-      "庆余年之大赵逍遥王",
-      "庆余年 第一季"
-    ],
-    "titles2": [
-      "熊出没之神奇宝物第二季",
-      "熊出没·原始时代",
-      "熊出没·变形记",
-      "熊出没·年年有熊",
-      "熊出没之怪兽计划2",
-      "熊出没之丛林总动员",
-      "熊出没之探险日记第二季",
-      "熊出没之小小世界",
-      "熊出没之怪兽计划",
-      "熊出没之冬日乐翻天",
-      "熊出没之环球大冒险",
-      "熊出没之探险日记",
-      "熊出没之夏日连连看",
-      "熊出没之秋日团团转",
-      "熊出没之春日对对碰",
-      "熊出没之小小世界 第二季",
-      "熊出没之神奇宝物",
-      "熊出没第一季",
-      "熊出没·重启未来",
-      "熊出没 重启未来"
-    ],
-    "verdict": "good",
-    "why": "命中率 100% / 100%，重合 0%"
-  },
-  "lxchuangxiang_source_3848762792": {
-    "action": "disable",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod?source=3848762792",
-    "hit_rate": 1.0,
-    "ms": 6789,
+    "ms": 12790,
     "n1": 0,
     "n2": 0,
-    "name": "创享·📡 闪电",
-    "tested_at": 1796027397,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "empty",
-    "why": "两个词都返回 0 条"
-  },
-  "lxchuangxiang_source_4118858385": {
-    "action": "disable",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod?source=4118858385",
-    "hit_rate": 1.0,
-    "ms": 1275,
-    "n1": 0,
-    "n2": 0,
-    "name": "创享·📡 WS",
-    "tested_at": 1796027386,
+    "name": "拾光·创享 | 采集",
+    "tested_at": 1796031045,
     "titles1": [],
     "titles2": [],
     "verdict": "unknown",
-    "why": "两次都没拿到 JSON（not-json/not-json）"
-  },
-  "lxchuangxiang_创享影视": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod",
-    "hit_rate": 1.0,
-    "ms": 1347,
-    "n1": 8,
-    "n2": 20,
-    "name": "创享·🌟 创享影视",
-    "tested_at": 1796027382,
-    "titles1": [
-      "庆余年 第二季",
-      "庆余年 第一季",
-      "庆余年之帝王业",
-      "庆余年之风起沧州",
-      "庆余年之少年风流",
-      "庆余年第一季 特别版",
-      "庆余年之大赵逍遥王",
-      "庆余年，全世界都以为我是废物太子（庆余年之大凉太子爷）"
-    ],
-    "titles2": [
-      "熊出没注意",
-      "熊出没·变形记",
-      "熊出没第一季",
-      "熊出没之年货",
-      "熊出没·原始时代",
-      "熊出没·年年有熊",
-      "熊出没·重启未来",
-      "熊出没 重启未来",
-      "熊出没·逆转时空",
-      "熊出没·伴我“熊芯”",
-      "熊出没·狂野大陆",
-      "熊出没·伴我“熊芯”",
-      "熊出没·重返地球",
-      "熊出没·奇幻空间",
-      "熊出没之神奇宝物",
-      "熊出没之小小世界",
-      "熊出没之怪兽计划",
-      "熊出没之探险日记",
-      "熊出没之熊心归来",
-      "熊出没之雪岭熊风"
-    ],
-    "verdict": "good",
-    "why": "命中率 100% / 100%，重合 0%"
+    "why": "两次都没拿到 JSON（URLError/URLError）"
   },
   "lxshiguang14_樱花": {
     "action": "keep",
