@@ -410,6 +410,41 @@ def merge_history(prev, res):
     return res
 
 
+def site_id(rec):
+    """站点的稳定标识：优先 key（构建期重排过，收藏/历史跟着它走），缺失时退回 api。"""
+    return rec.get("key") or rec.get("api")
+
+
+def load_partial(path, ids, max_age_h):
+    """读断点：只保留「当前这批站点里还有的」且未过期的记录。
+
+    为什么按记录里的 tested_at 判过期而不是看文件修改时间：断点可能被反复追加，
+    文件 mtime 永远很新，但里面可能有几天前残留的同名站点记录。
+    """
+    done, bad = {}, 0
+    if not os.path.exists(path):
+        return done
+    now = time.time()
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            r = json.loads(line)
+        except Exception:  # noqa: BLE001
+            bad += 1
+            continue
+        k = site_id(r)
+        if not k or k not in ids:
+            continue
+        if max_age_h and now - float(r.get("tested_at") or 0) > max_age_h * 3600:
+            continue
+        done[k] = r
+    if bad:
+        print("断点文件有 %d 行损坏，已忽略" % bad)
+    return done
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="测 all.json 而不是 lite.json")
@@ -419,9 +454,16 @@ def main():
     ap.add_argument("--no-doh", action="store_true", help="跳过 DoH 复核（不降级疑似 DNS 污染）")
     ap.add_argument("--max-age", type=float, default=0,
                     help="已有 rule_health.json 未超过该小时数就跳过（CI 用来每天只跑一次）")
+    ap.add_argument("--batch", type=int, default=600,
+                    help="每批站点数，每批结束落盘断点；进程被杀后重跑自动续跑（0=不分批）")
+    ap.add_argument("--fresh", action="store_true", help="丢弃已有断点，从零重测")
+    ap.add_argument("--out", default="", help="输出文件（默认 rule_health.json；测试可指向别处）")
+    ap.add_argument("--partial-max-age", type=float, default=24,
+                    help="断点记录有效期（小时），超期的已测记录不采信")
     a = ap.parse_args()
 
-    out = os.path.join(ROOT, "rule_health.json")
+    out = a.out or os.path.join(ROOT, "rule_health.json")
+    partial = os.path.splitext(out)[0] + ".partial.jsonl"
     if a.max_age and os.path.exists(out):
         try:
             age_h = (time.time() - float(json.load(open(out, encoding="utf-8")).get("tested_at") or 0)) / 3600
@@ -442,8 +484,40 @@ def main():
         sum(1 for s in sites if kind_of(s) == "drpy")), flush=True)
 
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        res = list(ex.map(probe, sites))
+
+    # 断点续跑只在 --write 时启用：不写盘的单次探测跑完就丢，没必要留状态，
+    # 留下反而会被下一次 --write 误当成「本轮已测」。
+    resume = bool(a.write) and a.batch > 0
+    ids = {site_id(s) for s in sites}
+    done = {}
+    if resume:
+        if a.fresh and os.path.exists(partial):
+            os.remove(partial)
+            print("已丢弃旧断点（--fresh）")
+        done = load_partial(partial, ids, a.partial_max_age)
+        if done:
+            print("断点续跑：已完成 %d / %d，剩余 %d 站" % (
+                len(done), len(sites), len(sites) - len(done)), flush=True)
+
+    todo = [s for s in sites if site_id(s) not in done]
+    step = a.batch if (resume and a.batch > 0) else (len(todo) or 1)
+    for i in range(0, len(todo), step):
+        chunk = todo[i:i + step]
+        with ThreadPoolExecutor(max_workers=a.jobs) as ex:
+            res = list(ex.map(probe, chunk))
+        now = int(time.time())
+        if resume:
+            with open(partial, "a", encoding="utf-8") as f:
+                for r in res:
+                    r["tested_at"] = now
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        for r in res:
+            done[site_id(r)] = r
+        print("批次 %d/%d：本批 %d 站，累计 %d / %d，用时 %.0fs" % (
+            i // step + 1, (len(todo) + step - 1) // step, len(res),
+            len(done), len(sites), time.time() - t0), flush=True)
+
+    res = [done[site_id(s)] for s in sites if site_id(s) in done]
     if not a.no_doh:
         refine_dns(res)
 
@@ -487,6 +561,8 @@ def main():
                    "hard_dead": len(hard),
                    "sites": merged},
                   open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if os.path.exists(partial):
+            os.remove(partial)  # 本轮已合并落盘，断点作废
         print("\n已写 %s（共 %d 条，其中连续两轮判死 %d 条）" % (out, len(merged), len(hard)))
 
 

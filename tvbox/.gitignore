@@ -8,5 +8,7 @@ venv/
 Thumbs.db
 tools/lives_dump.json
 *.bak
+# probe_rules 断点（分批落盘的中间结果，跑完自动删除，不入库）
+*.partial.jsonl
 # 壁纸原图（1.4MB PNG），只提交压缩后的 assets/wallpaper.webp
 assets/_raw/

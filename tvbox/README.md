@@ -267,8 +267,12 @@ cd tvbox
 python tools/probe_rules.py                      # 只测 api/lite.json（约 20 秒）
 python tools/probe_rules.py --all --limit 300    # 全量抽样
 python tools/probe_rules.py --all --limit 300 --write   # 写 rule_health.json
+python tools/probe_rules.py --all --jobs 24 --write     # 本机全量：自动分批 + 断点
 python tools/probe_rules.py --all --jobs 24 --write --max-age 20   # CI：全量，每天只跑一次
+python tools/probe_rules.py --all --write --fresh       # 丢弃断点，从零重测
 ```
+
+**全量跑会被中断，用断点续跑兜住。** 4026 个规则站单轮约需 20 分钟，本机会在 6 分钟左右把长任务静默杀掉（退出码 127、日志只有首行、无 traceback）。`--write` 时脚本按 `--batch`（默认 600）分批，每批结束把结果追加到 `rule_health.partial.jsonl`；被杀后用**同一条命令**重跑即从断点继续，全部测完才做 DoH 复核、接连续轮次并合并写盘，成功后自动删除断点文件。断点记录按 `tested_at` 判有效期（`--partial-max-age`，默认 24 小时），重建 all.json 后对不上的站点会被丢弃，不会串用旧结论。CI 是一次跑完，不受影响。
 
 全量 4221 个规则站的实测分布：`ok` 996（24%）、`weak` 397（9%）、`dead` 537（13%）、`unverifiable` 2284（54%）；jar 可用率 98.7%，其中 85 个是「200 但不是 ZIP」的假包。`dead` 里 535 个是连续两轮确认的，构建会把它们移出聚合搜索。
 
