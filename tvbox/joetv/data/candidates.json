@@ -3,15 +3,15 @@
   "sites": [
     {
       "key": "s01",
-      "name": "ikun",
+      "name": "魔都",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1
     },
     {
       "key": "s02",
-      "name": "魔都",
+      "name": "魔都2",
       "type": 1,
       "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
       "searchable": 1,
@@ -19,14 +19,24 @@
     },
     {
       "key": "s03",
-      "name": "魔都2",
+      "name": "创享",
       "type": 1,
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
+      "api": "https://ys.cxkjg.cn/api/provide/vod",
       "searchable": 1,
       "quickSearch": 1
     },
     {
       "key": "s04",
+      "name": "ikun",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s05",
+<<<<<<< HEAD
+=======
       "name": "360",
       "type": 1,
       "api": "https://360zy.com/api.php/provide/vod/",
@@ -34,7 +44,8 @@
       "quickSearch": 1
     },
     {
-      "key": "s05",
+      "key": "s06",
+>>>>>>> 2d072a3 (chore(joetv): rebuild 2026-11-30 09:07 UTC)
       "name": "如意",
       "type": 1,
       "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
@@ -67,6 +78,25 @@
     },
     {
       "key": "s09",
+<<<<<<< HEAD
+=======
+      "name": "创享2",
+      "type": 1,
+      "api": "https://ys.cxkjg.cn/api/provide/vod?source=2680151544",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s10",
+      "name": "创享3",
+      "type": 1,
+      "api": "https://ys.cxkjg.cn/api/provide/vod?source=2761253814",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s11",
+>>>>>>> 2d072a3 (chore(joetv): rebuild 2026-11-30 09:07 UTC)
       "name": "金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod/",
@@ -91,6 +121,14 @@
     },
     {
       "key": "s12",
+      "name": "纯净",
+      "type": 1,
+      "api": "https://api.wsyzy.net/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "s13",
       "name": "牛牛",
       "type": 1,
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
@@ -98,18 +136,10 @@
       "quickSearch": 0
     },
     {
-      "key": "s13",
+      "key": "s14",
       "name": "创享4",
       "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=1208629981",
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
-      "key": "s14",
-      "name": "纯净",
-      "type": 1,
-      "api": "https://api.wsyzy.net/api.php/provide/vod/",
+      "api": "https://ys.cxkjg.cn/api/provide/vod?source=4118858385",
       "searchable": 0,
       "quickSearch": 0
     },
@@ -123,30 +153,6 @@
     },
     {
       "key": "s16",
-      "name": "创享5",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=4118858385",
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
-      "key": "s17",
-      "name": "创享6",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=3848762792",
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
-      "key": "s18",
-      "name": "创享7",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=531717376",
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
-      "key": "s19",
       "name": "茅台",
       "type": 1,
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod/",
