@@ -1,28 +1,13 @@
 {
   "_dups": [
     {
-      "a": "maoy_金鹰资源",
-      "b": "lxchuangxiang_创享影视",
-      "jaccard": 1.0
-    },
-    {
-      "a": "maoy_金鹰资源",
-      "b": "lxchuangxiang_source_2680151544",
-      "jaccard": 1.0
-    },
-    {
       "a": "lxxiaoma_红牛资源",
       "b": "maoy_金鹰资源",
       "jaccard": 1.0
     },
     {
       "a": "lxxiaoma_红牛资源",
-      "b": "lxchuangxiang_创享影视",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "lxchuangxiang_source_2680151544",
+      "b": "lxchuangxiang_source_2761253814",
       "jaccard": 1.0
     },
     {
@@ -37,12 +22,32 @@
     },
     {
       "a": "lxshiguang14_金鹰",
-      "b": "lxchuangxiang_创享影视",
+      "b": "lxchuangxiang_source_2761253814",
       "jaccard": 1.0
     },
     {
       "a": "lxshiguang14_金鹰",
       "b": "lxchuangxiang_source_2680151544",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxchuangxiang_创享影视",
+      "b": "maoy_金鹰资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxchuangxiang_创享影视",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxchuangxiang_创享影视",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxchuangxiang_创享影视",
+      "b": "lxchuangxiang_source_2761253814",
       "jaccard": 1.0
     },
     {
@@ -56,23 +61,18 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxchuangxiang_source_2761253814",
+      "a": "lxchuangxiang_source_2680151544",
+      "b": "maoy_金鹰资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxchuangxiang_source_2680151544",
       "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
-      "a": "lxchuangxiang_source_2761253814",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_source_2761253814",
-      "b": "lxchuangxiang_创享影视",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxchuangxiang_source_2761253814",
-      "b": "lxchuangxiang_source_2680151544",
+      "a": "lxchuangxiang_source_2680151544",
+      "b": "lxchuangxiang_source_2761253814",
       "jaccard": 1.0
     },
     {
@@ -82,7 +82,17 @@
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "lxchuangxiang_创享影视",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 0.67
+    },
+    {
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 0.67
+    },
+    {
+      "a": "nptp_s_77dpwqy",
+      "b": "lxchuangxiang_source_2761253814",
       "jaccard": 0.67
     },
     {
@@ -91,17 +101,7 @@
       "jaccard": 0.67
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxchuangxiang_source_2761253814",
+      "a": "lxchuangxiang_创享影视",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
@@ -238,22 +238,6 @@
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（URLError/URLError）"
   },
-  "lxchuangxiang_source_1208629981": {
-    "action": "disable",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod?source=1208629981",
-    "hit_rate": 1.0,
-    "ms": 417,
-    "n1": 0,
-    "n2": 0,
-    "name": "创享·📡 HD(SN)",
-    "tested_at": 1796027384,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "empty",
-    "why": "两个词都返回 0 条"
-  },
   "lxchuangxiang_source_2680151544": {
     "action": "keep",
     "adult": [],
@@ -377,22 +361,6 @@
     "titles2": [],
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（not-json/not-json）"
-  },
-  "lxchuangxiang_source_531717376": {
-    "action": "disable",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod?source=531717376",
-    "hit_rate": 1.0,
-    "ms": 454,
-    "n1": 0,
-    "n2": 0,
-    "name": "创享·📡 樱花",
-    "tested_at": 1796027385,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "empty",
-    "why": "两个词都返回 0 条"
   },
   "lxchuangxiang_创享影视": {
     "action": "keep",
@@ -767,22 +735,6 @@
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（not-json/not-json）"
   },
-  "lxshiguang1_闪电资源网": {
-    "action": "disable",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://sdzyapi.com/api.php/provide/vod/",
-    "hit_rate": 1.0,
-    "ms": 1636,
-    "n1": 0,
-    "n2": 0,
-    "name": "拾光·闪电｜采集",
-    "tested_at": 1796027384,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "unknown",
-    "why": "两次都没拿到 JSON（not-json/not-json）"
-  },
   "lxshiguang1_黑木耳采集": {
     "action": "disable",
     "adult": [],
@@ -1101,6 +1053,22 @@
     "verdict": "empty",
     "why": "搜索返回 0 条"
   },
+  "lxshiguang54_采集集合": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/cj/cjjh.php",
+    "hit_rate": 1.0,
+    "ms": 12357,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·采集集合",
+    "tested_at": 1796029809,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（TimeoutError/TimeoutError）"
+  },
   "lxshiguang8_pansou": {
     "action": "keep",
     "adult": [],
@@ -1224,6 +1192,22 @@
     ],
     "verdict": "good",
     "why": "命中率 100% / 100%，重合 0%"
+  },
+  "lxxiaoma_闪电资源": {
+    "action": "disable",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://sdzyapi.com/api.php/provide/vod/",
+    "hit_rate": 1.0,
+    "ms": 226,
+    "n1": 0,
+    "n2": 0,
+    "name": "小马·闪电资源(切)",
+    "tested_at": 1796029785,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（not-json/not-json）"
   },
   "maoy_2070335664787820544": {
     "action": "keep",
@@ -1352,22 +1336,6 @@
     "titles2": [],
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（URLError/URLError）"
-  },
-  "maoy_采集集合": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "http://zhangqun1818.serv00.net/cj/cjjh.php",
-    "hit_rate": 1.0,
-    "ms": 12377,
-    "n1": 0,
-    "n2": 0,
-    "name": "分享·💝分享合集",
-    "tested_at": 1796027403,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "unknown",
-    "why": "两次都没拿到 JSON（TimeoutError/TimeoutError）"
   },
   "maoy_金鹰资源": {
     "action": "keep",
