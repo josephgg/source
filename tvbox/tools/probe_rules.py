@@ -52,6 +52,12 @@ TIMEOUT = 12
 # 这些状态码说明「入口不对劲」，不是「站点没内容」：重定向无法收敛、
 # nginx 444 静默断开、850 非标、999（领英式反爬）等，一律不判死。
 AMBIG_CODES = {301, 302, 303, 307, 308, 444, 850, 999}
+# Cloudflare 边缘连不到源站（520 未知错误 / 521 拒绝 / 522-524 超时 / 527 Railgun /
+# 530 源站 DNS 失败）：本质是「边缘到源站这一段」不通，和本机 timeout 同性质，
+# 境内探针与海外 runner 都会大量遇到，判死会批量误杀。实测这类站里有相当一部分
+# 换网络环境就能开。525/526 是源站证书问题（SSL 握手失败/证书无效），属站点自身
+# 配置故障，不归入此类，仍判 dead。
+CF_EDGE_CODES = {520, 521, 522, 523, 524, 527, 530}
 # 网络侧异常同理：本机能超时，不代表站点死了。
 AMBIG_EXC = {"TimeoutError", "timeout", "RemoteDisconnected",
              "ConnectionResetError", "ConnectionAbortedError",
@@ -322,6 +328,9 @@ def probe(site):
         # 301/444/850 这类是重定向异常、反爬静默断开、非标状态码——
         # 站点可能只是换了入口或拦了探针，不是「没有内容」，不能判死。
         r["level"], r["why"] = "unverifiable", "非标响应 %d，无法判定" % r["home"]
+    elif isinstance(r["home"], int) and r["home"] in CF_EDGE_CODES:
+        # 边缘连不到源站：与下面 timeout 分支同一性质，证据不足以判死。
+        r["level"], r["why"] = "unverifiable", "Cloudflare 边缘 %d（源站不可达，网络侧）" % r["home"]
     elif isinstance(r["home"], int) and r["home"] >= 400:
         r["level"], r["why"] = "dead", "主页 HTTP %d" % r["home"]
     elif isinstance(r["home"], str) and (r["home"] in AMBIG_EXC
@@ -372,6 +381,14 @@ def refine_dns(res, jobs=10):
             r["level"], r["why"] = "unverifiable", "本机 DNS 不可达但公网有解析（疑似污染，需 CI 复核）"
         elif status == 3:
             r["why"] = "域名 NXDOMAIN（确认已停用）"
+        elif status is None:
+            # 两个 DoH 端点都无响应（被限流/网络不通）：这一轮拿不到任何证据，
+            # 不能把「复核失败」当成「域名已停用」，否则会随 dead_streak 累加被硬剔除。
+            r["level"], r["why"] = "unverifiable", "DoH 复核不可用（证据不足，需下轮复核）"
+        elif status == 2:
+            # SERVFAIL：权威服务器无应答，不等于域名不存在（常见于 NS 配置异常、
+            # DNSSEC 失败、权威服务器过载），同样证据不足。
+            r["level"], r["why"] = "unverifiable", "DoH 返回 SERVFAIL（证据不足，需下轮复核）"
         return r
 
     with ThreadPoolExecutor(max_workers=jobs) as ex:
