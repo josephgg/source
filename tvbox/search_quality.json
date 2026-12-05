@@ -1,33 +1,18 @@
 {
   "_dups": [
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "lxshiguang14_创享",
-      "jaccard": 1.0
-    },
-    {
       "a": "lxshiguang14_金鹰",
-      "b": "lxshiguang14_创享",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "lxshiguang14_创享",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 0.67
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 0.67
     }
   ],
@@ -159,51 +144,21 @@
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（not-json/not-json）"
   },
-  "lxshiguang14_创享": {
+  "lxchuangxiang_创享影视": {
     "action": "keep",
     "adult": [],
     "adult_n": 0,
-    "api": "https://ys.cxkjg.cn/api/provide/vod/",
+    "api": "https://ys.cxkjg.cn/api/provide/vod",
     "hit_rate": 1.0,
-    "ms": 2122,
-    "n1": 8,
-    "n2": 20,
-    "name": "拾光·创享 | 采集",
-    "tested_at": 1796436682,
-    "titles1": [
-      "庆余年 第二季",
-      "庆余年 第一季",
-      "庆余年之帝王业",
-      "庆余年之风起沧州",
-      "庆余年之少年风流",
-      "庆余年第一季 特别版",
-      "庆余年之大赵逍遥王",
-      "庆余年，全世界都以为我是废物太子（庆余年之大凉太子爷）"
-    ],
-    "titles2": [
-      "熊出没注意",
-      "熊出没·变形记",
-      "熊出没第一季",
-      "熊出没之年货",
-      "熊出没·原始时代",
-      "熊出没·年年有熊",
-      "熊出没·重启未来",
-      "熊出没 重启未来",
-      "熊出没·逆转时空",
-      "熊出没·伴我“熊芯”",
-      "熊出没·狂野大陆",
-      "熊出没·伴我“熊芯”",
-      "熊出没·重返地球",
-      "熊出没·奇幻空间",
-      "熊出没之神奇宝物",
-      "熊出没之小小世界",
-      "熊出没之怪兽计划",
-      "熊出没之探险日记",
-      "熊出没之熊心归来",
-      "熊出没之雪岭熊风"
-    ],
-    "verdict": "good",
-    "why": "命中率 100% / 100%，重合 0%"
+    "ms": 1084,
+    "n1": 0,
+    "n2": 0,
+    "name": "创享·🌟 创享影视",
+    "tested_at": 1796489055,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（http404/http404）"
   },
   "lxshiguang14_樱花": {
     "action": "keep",
@@ -835,11 +790,11 @@
     "adult_n": 0,
     "api": "http://zhangqun1818.serv00.net/cj/cjjh.php",
     "hit_rate": 1.0,
-    "ms": 12368,
+    "ms": 12360,
     "n1": 0,
     "n2": 0,
     "name": "拾光·采集集合",
-    "tested_at": 1796391819,
+    "tested_at": 1796489078,
     "titles1": [],
     "titles2": [],
     "verdict": "unknown",
@@ -1167,11 +1122,11 @@
     "adult_n": 0,
     "api": "https://caiji.maotaizy.cc/api.php/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 1326,
+    "ms": 1106,
     "n1": 0,
     "n2": 0,
     "name": "云镜·茅台资源",
-    "tested_at": 1796391796,
+    "tested_at": 1796489055,
     "titles1": [],
     "titles2": [],
     "verdict": "empty",
