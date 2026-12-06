@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T16:53:17+0000",
+  "generated_at": "2026-12-06T01:27:57+0000",
   "source_count": 15,
   "stats": {
     "searchable": 9,
@@ -85,7 +85,7 @@
       "latency_ms": 717,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 30,
+      "play_streak": 31,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -140,7 +140,7 @@
       "latency_ms": 1142,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 36,
+      "play_streak": 37,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-17da8037207f",
@@ -209,7 +209,7 @@
       "latency_ms": 1170,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 21,
+      "play_streak": 22,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -242,13 +242,49 @@
       "latency_ms": 5057,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 36,
+      "play_streak": 37,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
       "id": "s04",
       "label": "弹幕仓",
       "rank": 4
+    },
+    {
+      "api": "https://ys.cxkjg.cn/api/provide/vod",
+      "name": "创享·🌟 创享影视",
+      "categories": {
+        "movie": [
+          "9"
+        ],
+        "tv": [
+          "1"
+        ],
+        "anime": [
+          "20"
+        ],
+        "variety": [
+          "26"
+        ],
+        "short": [
+          "36"
+        ],
+        "documentary": [
+          "19"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 60,
+      "latency_ms": 1186,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 1,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s05",
+      "label": "创享",
+      "rank": 5
     },
     {
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
@@ -292,9 +328,9 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s05",
+      "id": "s06",
       "label": "红牛资源(切)",
-      "rank": 5
+      "rank": 6
     },
     {
       "api": "https://jyzyapi.com/api.php/provide/vod/",
@@ -352,44 +388,8 @@
       "skip_first_line": true,
       "no_search": true,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s06",
-      "label": "金鹰",
-      "rank": 6
-    },
-    {
-      "api": "https://ys.cxkjg.cn/api/provide/vod",
-      "name": "创享·🌟 创享影视",
-      "categories": {
-        "movie": [
-          "9"
-        ],
-        "tv": [
-          "1"
-        ],
-        "anime": [
-          "20"
-        ],
-        "variety": [
-          "26"
-        ],
-        "short": [
-          "36"
-        ],
-        "documentary": [
-          "19"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 60,
-      "latency_ms": 1186,
-      "hit_rate": 1.0,
-      "play_verdict": "search_fail",
-      "play_streak": 0,
-      "skip_first_line": false,
-      "no_search": false,
-      "cluster": "c-1ceb5b8275f1",
       "id": "s07",
-      "label": "创享",
+      "label": "金鹰",
       "rank": 7
     },
     {
