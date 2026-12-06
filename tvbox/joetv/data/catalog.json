@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T01:27:57+0000",
+  "generated_at": "2026-12-06T09:49:06+0000",
   "source_count": 15,
   "stats": {
     "searchable": 9,
@@ -85,7 +85,7 @@
       "latency_ms": 717,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 31,
+      "play_streak": 32,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -140,7 +140,7 @@
       "latency_ms": 1142,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 37,
+      "play_streak": 38,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-17da8037207f",
@@ -209,46 +209,13 @@
       "latency_ms": 1170,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 22,
+      "play_streak": 23,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
       "id": "s03",
       "label": "360",
       "rank": 3
-    },
-    {
-      "api": "https://cf.ddngo.space/77",
-      "name": "探针·🔥弹幕仓┃腾讯B站",
-      "categories": {
-        "movie": [
-          "1"
-        ],
-        "tv": [
-          "3"
-        ],
-        "anime": [
-          "2"
-        ],
-        "variety": [
-          "5"
-        ],
-        "short": [
-          "4"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 281,
-      "latency_ms": 5057,
-      "hit_rate": 1.0,
-      "play_verdict": "ok",
-      "play_streak": 37,
-      "skip_first_line": false,
-      "no_search": false,
-      "cluster": "c-01168d412392",
-      "id": "s04",
-      "label": "弹幕仓",
-      "rank": 4
     },
     {
       "api": "https://ys.cxkjg.cn/api/provide/vod",
@@ -278,12 +245,45 @@
       "latency_ms": 1186,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 1,
+      "play_streak": 2,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s05",
+      "id": "s04",
       "label": "创享",
+      "rank": 4
+    },
+    {
+      "api": "https://cf.ddngo.space/77",
+      "name": "探针·🔥弹幕仓┃腾讯B站",
+      "categories": {
+        "movie": [
+          "1"
+        ],
+        "tv": [
+          "3"
+        ],
+        "anime": [
+          "2"
+        ],
+        "variety": [
+          "5"
+        ],
+        "short": [
+          "4"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 281,
+      "latency_ms": 5057,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 38,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-01168d412392",
+      "id": "s05",
+      "label": "弹幕仓",
       "rank": 5
     },
     {

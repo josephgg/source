@@ -27,17 +27,17 @@
     },
     {
       "key": "s04",
-      "name": "弹幕仓",
+      "name": "创享",
       "type": 1,
-      "api": "https://cf.ddngo.space/77",
+      "api": "https://ys.cxkjg.cn/api/provide/vod",
       "searchable": 1,
       "quickSearch": 1
     },
     {
       "key": "s05",
-      "name": "创享",
+      "name": "弹幕仓",
       "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod",
+      "api": "https://cf.ddngo.space/77",
       "searchable": 1,
       "quickSearch": 1
     },
