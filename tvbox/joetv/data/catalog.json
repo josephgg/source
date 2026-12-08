@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:46:36+0000",
+  "generated_at": "2026-12-08T20:00:57+0000",
   "source_count": 15,
   "stats": {
     "searchable": 9,
@@ -85,7 +85,7 @@
       "latency_ms": 717,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 35,
+      "play_streak": 36,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -140,7 +140,7 @@
       "latency_ms": 1142,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 41,
+      "play_streak": 42,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-17da8037207f",
@@ -209,7 +209,7 @@
       "latency_ms": 1170,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 26,
+      "play_streak": 27,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -242,7 +242,7 @@
       "latency_ms": 5057,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 41,
+      "play_streak": 42,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
@@ -357,42 +357,6 @@
       "rank": 6
     },
     {
-      "api": "https://ys.cxkjg.cn/api/provide/vod",
-      "name": "创享·🌟 创享影视",
-      "categories": {
-        "movie": [
-          "9"
-        ],
-        "tv": [
-          "1"
-        ],
-        "anime": [
-          "20"
-        ],
-        "variety": [
-          "26"
-        ],
-        "short": [
-          "36"
-        ],
-        "documentary": [
-          "19"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 60,
-      "latency_ms": 1186,
-      "hit_rate": 1.0,
-      "play_verdict": "search_fail",
-      "play_streak": 0,
-      "skip_first_line": false,
-      "no_search": false,
-      "cluster": "c-1ceb5b8275f1",
-      "id": "s07",
-      "label": "创享",
-      "rank": 7
-    },
-    {
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
       "name": "拾光·牛牛｜采集",
       "categories": {
@@ -439,9 +403,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-api.niuniuzy.me/provide/vod",
-      "id": "s08",
+      "id": "s07",
       "label": "牛牛",
-      "rank": 8
+      "rank": 7
     },
     {
       "api": "https://api.wsyzy.net/api.php/provide/vod/",
@@ -490,9 +454,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-api.wsyzy.net/provide/vod",
-      "id": "s09",
+      "id": "s08",
       "label": "纯净",
-      "rank": 9
+      "rank": 8
     },
     {
       "api": "https://yayazy2.com/api.php/provide/vod/",
@@ -541,9 +505,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-yayazy2.com/provide/vod",
-      "id": "s10",
+      "id": "s09",
       "label": "丫丫",
-      "rank": 10
+      "rank": 9
     },
     {
       "api": "https://ys.cxkjg.cn/api/provide/vod?source=4118858385",
@@ -571,9 +535,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-ys.cxkjg.cn/api/provide/vod?source=4118858385",
-      "id": "s11",
-      "label": "创享2",
-      "rank": 11
+      "id": "s10",
+      "label": "创享",
+      "rank": 10
     },
     {
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod/",
@@ -637,9 +601,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-caiji.maotaizy.cc/provide/vod",
-      "id": "s12",
+      "id": "s11",
       "label": "茅台",
-      "rank": 12
+      "rank": 11
     },
     {
       "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
@@ -699,9 +663,9 @@
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-a93d8c8f61b4",
-      "id": "s13",
+      "id": "s12",
       "label": "魔都",
-      "rank": 13
+      "rank": 12
     },
     {
       "api": "https://www.mdzyapi.com/api.php/provide/vod/",
@@ -761,9 +725,9 @@
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-a93d8c8f61b4",
-      "id": "s14",
+      "id": "s13",
       "label": "魔都2",
-      "rank": 14
+      "rank": 13
     },
     {
       "api": "https://ys.cxkjg.cn/api/provide/vod?source=3764664296",
@@ -780,6 +744,42 @@
       "searchable": true,
       "browse_total": 0,
       "latency_ms": 795,
+      "hit_rate": 1.0,
+      "play_verdict": "dead_link",
+      "play_streak": 0,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s14",
+      "label": "创享2",
+      "rank": 14
+    },
+    {
+      "api": "https://ys.cxkjg.cn/api/provide/vod",
+      "name": "创享·🌟 创享影视",
+      "categories": {
+        "movie": [
+          "9"
+        ],
+        "tv": [
+          "1"
+        ],
+        "anime": [
+          "20"
+        ],
+        "variety": [
+          "26"
+        ],
+        "short": [
+          "36"
+        ],
+        "documentary": [
+          "19"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 60,
+      "latency_ms": 1186,
       "hit_rate": 1.0,
       "play_verdict": "dead_link",
       "play_streak": 0,
