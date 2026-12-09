@@ -427,6 +427,69 @@ def site_list(cfg):
     return [s for s in raw if isinstance(s, dict)] if isinstance(raw, list) else []
 
 
+def stable_site_key(source_id, orig_key, name, aliases=None, used_keys=None):
+    """生成稳定 key；显式别名可让跨源迁移保留收藏与观看历史。
+
+    别名只在目标 key 尚未占用时生效。若旧入口仍存在，新入口保留自己的 key，
+    避免两个不同站点共用同一个客户端主键。
+    """
+    base_key = stable_key(source_id, orig_key, name)
+    aliases = aliases or {}
+    used_keys = used_keys or set()
+    key = aliases.get(base_key) or base_key
+    if key in used_keys and key != base_key:
+        key = base_key
+    n = 2
+    while key in used_keys:
+        key = "%s_%d" % (base_key, n)
+        n += 1
+    return key
+
+
+def apply_key_aliases(sites, aliases):
+    """执行显式 key 迁移：新入口接管旧 key，被替换入口保留为 legacy。
+
+    与 build_site 内的保守别名互补：那里解决「旧入口已不在本次构建」的情况；
+    这里解决「新旧入口同时存在，但只有新入口通过精选门槛」的情况。
+    """
+    by_key = {s["key"]: s for s in sites}
+    moved = 0
+    for new_key, old_key in (aliases or {}).items():
+        site = by_key.get(new_key)
+        if not site or new_key == old_key:
+            continue
+        occupant = by_key.get(old_key)
+        if occupant:
+            legacy = old_key + "_legacy"
+            n = 2
+            while legacy in by_key:
+                legacy = "%s_legacy_%d" % (old_key, n)
+                n += 1
+            occupant["key"] = legacy
+            del by_key[old_key]
+            by_key[legacy] = occupant
+        site["key"] = old_key
+        by_key[old_key] = site
+        moved += 1
+    return moved
+
+
+def apply_lite_key_aliases(lite_sites, all_sites, aliases):
+    """同一内容库无论选中哪个入口，精选仓都继承指定的历史 key。"""
+    by_key = {s["key"]: s for s in all_sites}
+    changed = 0
+    for new_key, old_key in (aliases or {}).items():
+        source = by_key.get(new_key) or by_key.get(old_key)
+        if not source or new_key == old_key:
+            continue
+        lib = lib_of(source)
+        for site in lite_sites:
+            if lib_of(site) == lib and site.get("key") != old_key:
+                site["key"] = old_key
+                changed += 1
+    return changed
+
+
 def build_site(site, src, used_keys, seen_fp, stats, conf_build):
     if not isinstance(site, dict) or not isinstance(site.get("api"), str):
         stats["skip_bad_site"] += 1
@@ -454,12 +517,8 @@ def build_site(site, src, used_keys, seen_fp, stats, conf_build):
     else:
         display = name
 
-    base_key = stable_key(src["id"], site.get("key"), name)
-    key = base_key
-    n = 2
-    while key in used_keys:
-        key = "%s_%d" % (base_key, n)
-        n += 1
+    key = stable_site_key(src["id"], site.get("key"), name,
+                          conf_build.get("key_aliases"), used_keys)
     used_keys.add(key)
     seen_fp.add(fp)
 
@@ -1888,6 +1947,12 @@ def main():
         src["n_sites"] = len(site_list(cfg))
         src["n_new"] = len(merged_sites) - before
 
+    # 显式 key 迁移必须在去重与健康判定之前完成，让新入口完整继承旧入口的
+    # 搜索/播放/规则体检结论；被替换的旧入口仍保留为 legacy 备用站。
+    n_alias = apply_key_aliases(merged_sites, bconf.get("key_aliases"))
+    if n_alias:
+        print("[alias] 已完成 %d 个站点 key 迁移，保留收藏与观看历史" % n_alias)
+
     # 人工下架：域名已注销 / 规则彻底不可用的站，没必要靠两轮体检才沉下去。
     # 放在探活之前，省掉对死站的无谓请求。
     retire = {str(k) for k in (bconf.get("retire_keys") or ())}
@@ -2058,6 +2123,9 @@ def main():
                            strict_play=bool(bconf.get("lite_verified_play", False)),
                            play_min_streak=int(bconf.get("lite_play_min_streak", 2)),
                            play_max_age_hours=int(bconf.get("lite_play_max_age_hours", 36)))
+    n_lite_alias = apply_lite_key_aliases(lite_sites, merged_sites, bconf.get("key_aliases"))
+    if n_lite_alias:
+        print("[alias] 精选仓 %d 个同库入口已继承历史 key" % n_lite_alias)
     lite = {k: v for k, v in merged.items() if k != "sites"}
     lite["sites"] = lite_sites
     write_json(os.path.join(ROOT, "api", "lite.json"), lite)

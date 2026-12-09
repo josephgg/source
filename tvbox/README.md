@@ -98,7 +98,6 @@ tvbox/
 ├── tools/selftest.py   构建规则回归测试（含大响应、XML、缓存与去重边界）
 ├── tools/relite.py     离线预览精选仓（直接复用 build.py 的规则，不用重新抓源）
 ├── tools/probe_search.py   实测各站搜索质量：命中率 / wd 是否生效 / 成人内容
-├── tools/probe_rules.py    规则站（csp/drpy）体检：jar 完整性 / 规则可解析 / 目标站可达
 ├── tools/probe_play.py     播放链路体检：首集是否真出流、默认线路能不能播
 ├── tools/probe_rules.py    规则站（csp/drpy）健康度：jar 完整性 + md5 + 规则目标站可达 + 选择器是否仍命中
 ├── rule_health.json    规则站体检结果（含 dead_streak；ext 为空等离线不可判定的标 unverifiable，不当死站）
@@ -161,6 +160,7 @@ python tools/validate.py  # 可选：额外做网络抽样
 | `drop_hard_failures` | true | 从全量仓实体剔除连续确认失效的规则站与播放硬伤站 |
 | `lite_per_source` | 5 | 精选仓每个顶层源的站点上限 |
 | `pin_keys` | `[]` | 必收录的站点 key（不受配额与单源上限约束） |
+| `key_aliases` | `{}` | `新 key -> 旧 key`；新入口接管旧 key 以保留收藏与观看历史，被替换的旧入口转为 `旧key_legacy` |
 | `override` | 无 | 固定 `name` / `notice` / `wallpaper` / `logo`，覆盖各源自带的值；写空串等于删掉该字段 |
 | `probe_spider` | true | 构建时探活 jar/js 爬虫文件，404/410 的站点移出聚合搜索并沉底 |
 | `probe_cms` | true | 构建时探活 CMS 采集接口（`api?ac=list`），通的加分并按响应速度排序，明确 403 的降权 |
@@ -408,13 +408,13 @@ python tools/build_catalog.py             # 2. 生成 data/catalog.json + candid
 node --test tests/worker.test.mjs         # 3. 回归（含真实上游用例；JOETV_SKIP_LIVE=1 只跑离线集）
 python tools/bundle.py                    # 4. 打 dist/worker.js 单文件
 python tools/make_config.py               # 5. 重写 api/JoeTV.json 与 api/JoeTV-plus-stable.json
-npx wrangler@4 pages deploy dist --project-name joetv-joe --branch main --commit-dirty=true
+node E:/wb_tmp/wr/node_modules/wrangler/bin/wrangler.js pages deploy dist --project-name joetv-joe --branch main --commit-dirty=true
 python tools/verify_online.py             # 6. 线上验收：健康、逐源、搜索排序、详情线路、六类覆盖
 ```
 
 线上自检入口：`/health`（源数量、可搜/可浏览/簇数）、`/diag?wd=繁花`（逐源耗时与条数）。
 
-`api/JoeTV-plus-stable.json` 仍保留「JoeTV + 未被 JoeTV 覆盖的精选站」，现在已经只剩 `影视·ikun`（其余精选站都已被聚进 JoeTV），日常直接用 `api/JoeTV.json` 一个地址即可。
+`api/JoeTV-plus-stable.json` 是兼容旧地址的 JoeTV 单站配置，与 `api/JoeTV.json` 等价；日常直接用 `api/JoeTV.json` 一个地址即可。
 
 ## 已知限制
 

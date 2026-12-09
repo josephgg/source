@@ -3,17 +3,17 @@
   "sites": [
     {
       "key": "s01",
-      "name": "ikun",
+      "name": "如意",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
       "searchable": 1,
       "quickSearch": 1
     },
     {
       "key": "s02",
-      "name": "如意",
+      "name": "ikun",
       "type": 1,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "searchable": 1,
       "quickSearch": 1
     },
@@ -27,14 +27,6 @@
     },
     {
       "key": "s04",
-      "name": "创享",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s05",
       "name": "红牛资源(切)",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
@@ -42,7 +34,7 @@
       "quickSearch": 1
     },
     {
-      "key": "s06",
+      "key": "s05",
       "name": "金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod/",
@@ -50,15 +42,7 @@
       "quickSearch": 0
     },
     {
-      "key": "s07",
-      "name": "弹幕仓",
-      "type": 1,
-      "api": "https://cf.ddngo.space/77",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s08",
+      "key": "s06",
       "name": "牛牛",
       "type": 1,
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
@@ -66,7 +50,7 @@
       "quickSearch": 0
     },
     {
-      "key": "s09",
+      "key": "s07",
       "name": "纯净",
       "type": 1,
       "api": "https://api.wsyzy.net/api.php/provide/vod/",
@@ -74,7 +58,7 @@
       "quickSearch": 0
     },
     {
-      "key": "s10",
+      "key": "s08",
       "name": "丫丫",
       "type": 1,
       "api": "https://yayazy2.com/api.php/provide/vod/",
@@ -82,44 +66,20 @@
       "quickSearch": 0
     },
     {
-      "key": "s11",
-      "name": "创享2",
+      "key": "s09",
+      "name": "弹幕仓",
       "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=4118858385",
+      "api": "https://cf.ddngo.space/77",
       "searchable": 0,
       "quickSearch": 0
     },
     {
-      "key": "s12",
+      "key": "s10",
       "name": "茅台",
       "type": 1,
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/",
       "searchable": 0,
       "quickSearch": 0
-    },
-    {
-      "key": "s13",
-      "name": "魔都",
-      "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s14",
-      "name": "魔都2",
-      "type": 1,
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s15",
-      "name": "创享3",
-      "type": 1,
-      "api": "https://ys.cxkjg.cn/api/provide/vod?source=3764664296",
-      "searchable": 1,
-      "quickSearch": 1
     }
   ]
 }

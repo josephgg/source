@@ -42,6 +42,10 @@
     "pin_keys": [
       "wuxie13_shangtou"
     ],
+    "$key_alias_comment": "站点 key 迁移：新 key -> 旧 key。新入口接管旧 key 以保留收藏与观看历史；同时存在时被替换的旧入口改名为 旧key_legacy。",
+    "key_aliases": {
+      "lxshiguang14_ikun": "lxshiguang22_csp_xml_ikun"
+    },
     "$retire_comment": "人工下架的站点 key。用于「域名已注销 / 页面改成 SPA 只剩空壳」这类回不来的站——靠 rule_health 连续两轮判死要等两个构建周期，这里直接移除。判定依据写进同条目的 note 字段，便于日后复核。",
     "retire_keys": {
       "ivxiaosa_冬日动漫": "drdm.fun NXDOMAIN，DoH 复核无 A 记录（2026-11-12）",

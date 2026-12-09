@@ -253,6 +253,43 @@ class BuildRulesTest(unittest.TestCase):
             server.server_close()
             thread.join(timeout=2)
 
+    def test_key_alias_preserves_history_after_source_migration(self):
+        aliases = {"new_ikun": "old_ikun"}
+        self.assertEqual(build.stable_site_key("new", "ikun", "ikun", aliases, set()),
+                         "old_ikun")
+        built = build.build_site(http_site("ikun", "ikun", "https://ikun.example/api"),
+                                 {"id": "new", "tag": "新"}, set(), set(),
+                                 {"dup": 0}, {"key_aliases": aliases})
+        self.assertEqual(built["key"], "old_ikun")
+
+    def test_key_alias_never_creates_duplicate_client_keys(self):
+        aliases = {"new_ikun": "old_ikun"}
+        used = {"old_ikun"}
+        self.assertEqual(build.stable_site_key("new", "ikun", "ikun", aliases, used),
+                         "new_ikun")
+        used.add("new_ikun")
+        self.assertEqual(build.stable_site_key("new", "ikun", "ikun", aliases, used),
+                         "new_ikun_2")
+
+    def test_key_alias_transfers_ownership_when_both_entries_exist(self):
+        sites = [http_site("old_ikun", "旧入口", "https://old.example/api"),
+                 http_site("new_ikun", "新入口", "https://new.example/api")]
+        moved = build.apply_key_aliases(sites, {"new_ikun": "old_ikun"})
+        by_key = {s["key"]: s for s in sites}
+        self.assertEqual(moved, 1)
+        self.assertEqual(by_key["old_ikun"]["name"], "新入口")
+        self.assertEqual(by_key["old_ikun_legacy"]["name"], "旧入口")
+        self.assertEqual(len(by_key), 2)
+
+    def test_lite_key_alias_follows_library_not_entry(self):
+        canonical = http_site("old_ikun", "新入口", "https://ikun.example/api.php/provide/vod/")
+        backup = http_site("old_ikun_2", "备用入口", "https://www.ikun.example/api.php/provide/vod/?ac=list")
+        picked = [dict(backup, name="影视·ikun")]
+        changed = build.apply_lite_key_aliases(picked, [canonical, backup],
+                                               {"new_ikun": "old_ikun"})
+        self.assertEqual(changed, 1)
+        self.assertEqual(picked[0]["key"], "old_ikun")
+
     def test_bad_site_is_isolated(self):
         stats = {"skip_bad_site": 0}
         result = build.build_site({"key": "bad", "api": {"not": "a url"}}, {},
