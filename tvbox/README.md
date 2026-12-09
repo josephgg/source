@@ -202,6 +202,7 @@ python tools/source_db.py add-vod --source-key manual --source-name 手工源 --
 python tools/source_db.py add-live-source --source-key manual-live --name 手工直播 --url https://example.com/live.m3u
 python tools/source_db.py probe-vod --jobs 16        # 从 DB 取数检测并写回
 python tools/source_db.py probe-live --jobs 64 --per-channel 3 --timeout 5
+python tools/source_db.py normalize-live              # 频道名属性化清洗，幂等；加 --dry-run 只看不落库
 python tools/source_db.py export-all                  # 一次导出有效点播、稳定精选、直播优选
 python tools/source_db.py export-vod --output data/exports/vod-valid.json
 python tools/source_db.py export-vod --lite --output data/exports/vod-lite-valid.json
@@ -210,6 +211,30 @@ python tools/test_source_db.py                       # DB 离线回归
 ```
 
 直播同频道排序：先按来源优先级（数值越小越优先），再按频道类别与线路顺序；检测时除优先级最高的 `--per-channel` 条线路外，还会抽最多两个异源备用，避免首选源失效后无证据。导出时每频道默认最多 2 条，优先选择异源线路，只取 72 小时内检测有效的线路。点播导出只收 36 小时内有效、来源启用的站点，并按内容库指纹去重，保留原客户端配置字段，附带数据库生成时间与口径。
+
+### 频道名只放身份，属性进字段
+
+画质、ISP、来源标记都只是线路属性，不参与频道身份，一律拆到 `live_streams` 的独立字段；`channels.name` 只留频道身份，`channels.raw_name` 与 `live_streams.raw_name` 保留原始名供审计。
+
+| 字段 | 含义 |
+| --- | --- |
+| `live_streams.quality` | 标准画质值：`8K` / `4K` / `蓝光` / `1080P` / `HD` / `720P` / `960P` / `576P` / `SD`，空表示未知 |
+| `live_streams.quality_rank` | 画质排序权重（50/40/35/30/25/20/15/10/5），仅作次级属性优先级 |
+| `live_streams.resolution` | 与 `quality` 同源的标准画质值，历史中文哨兵值 `未知` 已清空 |
+| `live_streams.region` | 地区（HK / Singapore / Netherlands 等），同时保留在频道名里 |
+| `live_streams.isp` | 线路类型（电信 / 直连 / 移动） |
+| `live_streams.flags_json` | 来源标记数组（`backup` / `geo_blocked` / `junk` / `video`） |
+
+口径要点：
+
+- 地区标记（`(HK)`、`(Singapore)`）属于频道身份，保留在名字里，只额外记入 `region` 供筛选。
+- 剥离属性后若只剩通用词，则保留原名，避免把不同频道错并成一个：`CCTV-4K`、`CCTV-8K超高清`、`河北4K`、`苏州4K`、`高清大片`、`纯享4K UHD`。
+- 「画质+序号」不是纯属性，不剥离：`斗鱼搞笑HD1`、`斗鱼搞笑HD5`。
+- 画质词边界按 token 类型分别设定：数字/中文相邻算独立 token（`CCTV-1HD`、`东方卫视4K`、`光明DJ4K` 正常剥离），嵌在字母词内不拆（`XHDPay`），尾部跟字母数字不拆（`HD1`）。
+
+排序键统一为 `priority, quality_rank DESC, line_order, response_ms, id`：`priority` 只编码「来源 > 频道类别」，画质是次级属性优先级，不会盖过来源可靠性。导出 M3U 时频道名保持干净，画质写到 `tvg-rec` 属性，不拼回名字。
+
+`normalize-live` 是幂等清洗入口：逐线路按各自 `raw_name` 回填属性，合并同身份频道时只改 `channel_id`，不删线路、不动 `checks` 历史。建议在 `import-all` 之后、`export-all` 之前执行一次，保持属性口径一致。
 
 常用查数 SQL：
 
