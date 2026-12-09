@@ -75,7 +75,8 @@ CREATE TABLE IF NOT EXISTS live_sources (
 CREATE TABLE IF NOT EXISTS channels (
     id INTEGER PRIMARY KEY, channel_key TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
     normalized_name TEXT NOT NULL, group_title TEXT DEFAULT '', category TEXT DEFAULT '',
-    tvg_id TEXT DEFAULT '', logo TEXT DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+    tvg_id TEXT DEFAULT '', logo TEXT DEFAULT '', created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+    raw_name TEXT DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS live_streams (
     id INTEGER PRIMARY KEY, channel_id INTEGER NOT NULL REFERENCES channels(id),
@@ -83,6 +84,9 @@ CREATE TABLE IF NOT EXISTS live_streams (
     source_id INTEGER NOT NULL REFERENCES sources(id), url TEXT NOT NULL,
     url_key TEXT NOT NULL, priority INTEGER NOT NULL DEFAULT 100, line_order INTEGER NOT NULL DEFAULT 0,
     protocol TEXT DEFAULT '', content_target TEXT DEFAULT '', resolution TEXT DEFAULT '',
+    quality TEXT DEFAULT '', quality_rank INTEGER NOT NULL DEFAULT 0,
+    region TEXT DEFAULT '', isp TEXT DEFAULT '', flags_json TEXT DEFAULT '[]',
+    raw_name TEXT DEFAULT '',
     status TEXT NOT NULL DEFAULT 'unknown', validity TEXT NOT NULL DEFAULT 'unknown',
     last_checked_at TEXT, last_success_at TEXT, check_count INTEGER NOT NULL DEFAULT 0,
     success_count INTEGER NOT NULL DEFAULT 0, fail_count INTEGER NOT NULL DEFAULT 0,
@@ -114,8 +118,9 @@ SELECT v.id,v.site_key,v.name,v.api,v.site_type,v.searchable,v.library_key,v.con
        CASE WHEN v.last_success_at >= datetime('now','+8 hours','-36 hours') THEN 1 ELSE 0 END AS fresh_36h
 FROM vod_sites v JOIN sources s ON s.id=v.source_id;
 CREATE VIEW IF NOT EXISTS v_live_catalog AS
-SELECT ls.id,ls.channel_id,c.name channel_name,c.normalized_name,c.category,c.group_title,c.tvg_id,c.logo,
-       ls.url,ls.protocol,ls.resolution,ls.priority,ls.validity,ls.last_checked_at,ls.last_success_at,
+SELECT ls.id,ls.channel_id,c.name channel_name,c.normalized_name,c.raw_name,c.category,c.group_title,c.tvg_id,c.logo,
+       ls.url,ls.protocol,ls.resolution,ls.quality,ls.quality_rank,ls.region,ls.isp,ls.flags_json,
+       ls.priority,ls.line_order,ls.validity,ls.last_checked_at,ls.last_success_at,
        ls.response_ms,ls.http_status,ls.consecutive_successes,ls.consecutive_failures,ls.evidence_json,
        s.source_key,s.name source_name,s.priority source_priority,s.reliability,s.enabled,
        CASE WHEN ls.last_checked_at >= datetime('now','+8 hours','-72 hours') THEN 1 ELSE 0 END AS fresh_72h
@@ -123,7 +128,7 @@ FROM live_streams ls JOIN channels c ON c.id=ls.channel_id JOIN sources s ON s.i
 CREATE VIEW IF NOT EXISTS v_live_ranked AS
 SELECT *,ROW_NUMBER() OVER (PARTITION BY channel_id ORDER BY
        CASE validity WHEN 'valid' THEN 0 WHEN 'degraded' THEN 1 ELSE 2 END,
-       priority,response_ms,id) AS channel_rank
+       priority,quality_rank DESC,line_order,response_ms,id) AS channel_rank
 FROM v_live_catalog WHERE enabled=1;
 """
 
@@ -140,14 +145,35 @@ def connect(path=DB_PATH):
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA synchronous=NORMAL")
     conn.executescript(SCHEMA)
+    migrate_schema(conn)
+    conn.execute("INSERT OR IGNORE INTO metadata(key,value,updated_at) VALUES('schema_version','2',?)", (now(),))
+    conn.execute("INSERT OR REPLACE INTO metadata(key,value,updated_at) VALUES('db_role','long_term_source_of_truth',?)", (now(),))
+    conn.commit()
+    return conn
+
+
+CHANNEL_COLUMNS = {"raw_name": "TEXT DEFAULT ''"}
+STREAM_COLUMNS = {
+    "quality": "TEXT DEFAULT ''",
+    "quality_rank": "INTEGER NOT NULL DEFAULT 0",
+    "region": "TEXT DEFAULT ''",
+    "isp": "TEXT DEFAULT ''",
+    "flags_json": "TEXT DEFAULT '[]'",
+    "raw_name": "TEXT DEFAULT ''",
+}
+
+
+def migrate_schema(conn):
+    """老库补列。属性字段只新增不删除，历史脏值由 normalize_live_attributes 清洗。"""
+    for table, wanted in (("channels", CHANNEL_COLUMNS), ("live_streams", STREAM_COLUMNS)):
+        existing = {row[1] for row in conn.execute("PRAGMA table_info(%s)" % table)}
+        for column, ddl in wanted.items():
+            if column not in existing:
+                conn.execute("ALTER TABLE %s ADD COLUMN %s %s" % (table, column, ddl))
     columns = {row[1] for row in conn.execute("PRAGMA table_info(checks)")}
     if "run_key" not in columns:
         conn.execute("ALTER TABLE checks ADD COLUMN run_key TEXT NOT NULL DEFAULT ''")
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_checks_run_key ON checks(run_key) WHERE run_key != ''")
-    conn.execute("INSERT OR IGNORE INTO metadata(key,value,updated_at) VALUES('schema_version','1',?)", (now(),))
-    conn.execute("INSERT OR REPLACE INTO metadata(key,value,updated_at) VALUES('db_role','long_term_source_of_truth',?)", (now(),))
-    conn.commit()
-    return conn
 
 
 def load_json(path):
@@ -168,12 +194,148 @@ def parse_ts(value):
         return str(value)
 
 
+# ---------------------------------------------------------------------------
+# 频道名属性解析
+# 画质（1080P/4K/HD…）、ISP 线路、来源标记只是线路属性，不参与频道身份，
+# 一律剥离到 live_streams 的独立字段；地区标记（如 (HK)/(Singapore)）是频道身份
+# 的一部分，保留在名字里；剥离后若剩余名字无法标识频道（如 CCTV-4K → CCTV、
+# 河北4K → 河北）则保留原名，避免把不同频道错并成一个。
+# ---------------------------------------------------------------------------
+BRACKET_RE = re.compile(r"[\[（(【]([^\]）)】]*)[\]）)】]")
+# 画质词边界：中文/数字/标点相邻都算独立 token（如 东方卫视4K、CCTV-1HD、DJ4K），
+# 但不允许嵌在字母词内部（避免 FHD/UHD 被拆、SD 误伤 USD）；尾部要求不是字母数字，
+# 因此 HD1/HD5 这类"画质+序号"保持原样不动。
+QUALITY_TOKEN_RE = re.compile(
+    r"(?i)(?:(?<![0-9a-z])(?:\d{3,4}\s*[x*]\s*\d{3,4}|2160p?|1080p?|960p?|720p?|576p?|480p?)(?![0-9a-z])"
+    r"|(?<![0-9])(?:8k|4k)(?![0-9a-z])"
+    r"|(?<![a-z])(?:uhd|fhd|hd|sd)(?![0-9a-z])"
+    r"|超高清|全高清|高清|超清|标清|蓝光)")
+ISP_TOKEN_RE = re.compile(r"(?i)(?:(?<![0-9a-z])(?:ipv4|ipv6)(?![0-9a-z])|直连|电信|移动|联通)")
+REGION_MAP = {
+    "hk": "HK", "hong kong": "HK", "netherlands": "Netherlands", "uzbekistan": "Uzbekistan",
+    "singapore": "Singapore", "北美": "北美", "usa": "USA", "uk": "UK", "us": "US",
+}
+FLAG_MAP = {
+    "geo-blocked": "geo_blocked", "geo blocked": "geo_blocked", "备份": "backup", "备用": "backup",
+    "视频": "video", "勿": "junk", "址": "junk", "贩": "junk", "已": "junk",
+}
+# 剥离属性后仍能标识频道的标志词；含数字台号也算（如 CCTV16）。
+CHANNEL_MARKER_RE = re.compile(
+    r"(?i)(卫视|电视台|频道|电台|广播|新闻|综合|影视|娱乐|体育|音乐|电影|少儿|科教|财经|生活|公共|国际|"
+    r"都市|乡村|旅游|购物|美食|汽车|房产|健康|法治|军事|农业|气象|交通|教育|纪录|纪实|资讯|直播|剧场|戏曲|影院|台|"
+    r"cctv-?\d|凤凰|翡翠|明珠|tvb)")
+# 剥离属性后只剩通用词，说明属性本身是身份的一部分，必须保留原名。
+BARE_NAME_RE = re.compile(r"(?i)^(cctv|tv|iptv|卫视|电视台|频道|台|河北|江苏|浙江|广东|四川|山东|湖南|湖北|河南|福建|安徽|江西|辽宁|吉林|黑龙江|陕西|山西|云南|贵州|广西|海南|甘肃|青海|宁夏|新疆|西藏|内蒙古|北京|上海|天津|重庆|苏州|广州|深圳|杭州|南京|成都|武汉|西安|青岛|大连|宁波|厦门|长沙|郑州|济南|合肥|福州|南昌|太原|石家庄|哈尔滨|长春|沈阳|昆明|贵阳|南宁|海口|兰州|西宁|银川|乌鲁木齐|拉萨|呼和浩特)$")
+
+
+def quality_of(token):
+    """把画质标记归一为 (标准值, 排序权重)。权重只用于同优先级下的属性排序。"""
+    text = re.sub(r"\s+", "", str(token or "")).lower()
+    if not text:
+        return "", 0
+    size = re.match(r"^(\d{3,4})[x*](\d{3,4})$", text)
+    if size:
+        height = int(size.group(2))
+        if height >= 2000:
+            return "4K", 40
+        if height >= 1000:
+            return "1080P", 30
+        if height >= 700:
+            return "720P", 20
+        if height >= 500:
+            return "576P", 10
+        return "SD", 5
+    if re.search(r"8k|7680", text):
+        return "8K", 50
+    if re.search(r"4k|uhd|2160|超高清", text):
+        return "4K", 40
+    if re.search(r"蓝光|bd", text):
+        return "蓝光", 35
+    if re.search(r"1080|fhd|全高清|超清", text):
+        return "1080P", 30
+    if re.search(r"高清|hd", text):
+        return "HD", 25
+    if re.search(r"720", text):
+        return "720P", 20
+    if re.search(r"960", text):
+        return "960P", 15
+    if re.search(r"576", text):
+        return "576P", 10
+    if re.search(r"480|标清|sd", text):
+        return "SD", 5
+    return "", 0
+
+
+def norm_key(text):
+    """频道身份 key：去掉分隔符与括号字符后小写，不做任何语义剥离。"""
+    value = re.sub(r"[\[\]()（）【】]", "", str(text or ""))
+    return re.sub(r"[\s\-_·|.,，。:：/\\]+", "", value).lower()
+
+
+def parse_channel_name(raw):
+    """把原始频道名拆成 (身份, 属性)。画质/ISP/标记进字段，地区留在名字里。"""
+    text = str(raw or "").strip()
+    attrs = {"quality": "", "quality_rank": 0, "region": "", "isp": "", "flags": []}
+
+    def note_quality(token):
+        label, rank = quality_of(token)
+        if label and rank > attrs["quality_rank"]:
+            attrs["quality"], attrs["quality_rank"] = label, rank
+
+    def take_bracket(match):
+        inner = match.group(1).strip()
+        if not inner:
+            return " "
+        if quality_of(inner)[0]:
+            note_quality(inner)
+            return " "
+        low = inner.lower()
+        if low in REGION_MAP:
+            # 地区是频道身份的一部分：记进字段供筛选，但保留在名字里。
+            attrs["region"] = attrs["region"] or REGION_MAP[low]
+            return match.group(0)
+        if low in FLAG_MAP or "geo-block" in low:
+            flag = FLAG_MAP.get(low, "geo_blocked")
+            if flag not in attrs["flags"]:
+                attrs["flags"].append(flag)
+            return " "
+        return match.group(0)  # 非属性内容（如【完整版】）保留在名字里
+
+    text = BRACKET_RE.sub(take_bracket, text)
+    text = QUALITY_TOKEN_RE.sub(lambda m: (note_quality(m.group(0)), " ")[1], text)
+
+    def take_isp(match):
+        token = match.group(0)
+        attrs["isp"] = attrs["isp"] or ("直连" if token.lower() in ("ipv4", "ipv6", "直连") else token)
+        return " "
+
+    text = ISP_TOKEN_RE.sub(take_isp, text)
+    display = re.sub(r"\s+", " ", text).strip(" -_·|,")
+    display = re.sub(r"\s+(-)", r"\1", display)  # 去掉剥离后残留的空格，如 "咪咕 -1" → "咪咕-1"
+    stripped = bool(attrs["quality"] or attrs["isp"] or attrs["flags"])
+    return {"raw": str(raw or "").strip(), "display": display, "key": norm_key(display),
+            "stripped": stripped, **attrs}
+
+
+def resolve_channel_name(raw, anchor_keys=()):
+    """决定最终频道身份：剥离属性后若无法标识频道，则保留原名（属性仍单独记录）。"""
+    info = parse_channel_name(raw)
+    if not info["stripped"]:
+        return info
+    display, key = info["display"], info["key"]
+    identifiable = bool(key) and not BARE_NAME_RE.match(display) and (
+        key in anchor_keys or CHANNEL_MARKER_RE.search(display) or len(display) >= 3)
+    if identifiable:
+        return info
+    info["display"] = info["raw"]
+    info["key"] = norm_key(info["raw"])
+    info["kept_raw"] = True
+    return info
+
+
 def norm_channel(name):
-    s = re.sub(r"[（(\[【].*?[)）\]】]", "", name or "")
-    s = re.sub(r"(?i)\b(hd|fhd|uhd|4k|8k|sd)\b", "", s)
-    for word in ("高清", "超清", "标清", "蓝光", "hevc", "H265", "h265"):
-        s = s.replace(word, "")
-    return re.sub(r"[\s\-_·|]+", "", s).lower()
+    """兼容旧调用：返回剥离属性后的频道身份 key。"""
+    return parse_channel_name(name)["key"]
 
 
 def channel_category(name, group=""):
@@ -424,35 +586,53 @@ def upsert_live_source(conn, source_id, key, name, url, fmt="m3u", epg="", logo=
 def upsert_streams(conn, live_source_id, source_id, entries, priority_base=100):
     count = 0
     seen_urls = set()
+    # 已有频道身份 + 本批未剥离属性的名字，作为"剥离后仍可标识频道"的判定锚点。
+    anchor_keys = {row[0] for row in conn.execute("SELECT channel_key FROM channels")}
+    anchor_keys |= {info["key"] for info in (parse_channel_name(e.get("name") or "") for e in entries)
+                    if not info["stripped"] and info["key"]}
     for order, entry in enumerate(entries):
         name = (entry.get("name") or "").strip()
         url = (entry.get("url") or "").strip()
-        normalized = norm_channel(name)
+        info = resolve_channel_name(name, anchor_keys)
+        normalized = info["key"]
         if not name or not normalized or not url.startswith("http"):
             continue
         if LIVE_VOD_FILE.search(url.split("|")[0]) or LIVE_VOD_PATH.search(url.split("|")[0]) or LIVE_DENY_HOST.search(url):
             continue
-        category = channel_category(name, entry.get("group", ""))
+        # 分类只看频道身份与分组，不看画质等属性。
+        category = channel_category(info["display"], entry.get("group", ""))
         stamp = now()
-        conn.execute("""INSERT INTO channels(channel_key,name,normalized_name,group_title,category,tvg_id,logo,created_at,updated_at)
-                        VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(channel_key) DO UPDATE SET name=excluded.name,
+        conn.execute("""INSERT INTO channels(channel_key,name,normalized_name,group_title,category,tvg_id,logo,raw_name,created_at,updated_at)
+                        VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT(channel_key) DO UPDATE SET
+                        name=CASE WHEN channels.name='' OR (excluded.name!=excluded.raw_name AND channels.name=channels.raw_name)
+                                  THEN excluded.name ELSE channels.name END,
                         normalized_name=excluded.normalized_name,group_title=excluded.group_title,category=excluded.category,
                         tvg_id=CASE WHEN channels.tvg_id='' THEN excluded.tvg_id ELSE channels.tvg_id END,
-                        logo=CASE WHEN channels.logo='' THEN excluded.logo ELSE channels.logo END,updated_at=excluded.updated_at""",
-                     (normalized, name, normalized, entry.get("group", ""), category, entry.get("tvg_id", ""), entry.get("logo", ""), stamp, stamp))
+                        logo=CASE WHEN channels.logo='' THEN excluded.logo ELSE channels.logo END,
+                        raw_name=CASE WHEN channels.raw_name='' THEN excluded.raw_name ELSE channels.raw_name END,
+                        updated_at=excluded.updated_at""",
+                     (normalized, info["display"], normalized, entry.get("group", ""), category,
+                      entry.get("tvg_id", ""), entry.get("logo", ""), info["raw"], stamp, stamp))
         channel_id = conn.execute("SELECT id FROM channels WHERE channel_key=?", (normalized,)).fetchone()[0]
         parsed = urllib.parse.urlsplit(url.split("|")[0])
         protocol = "hls" if parsed.path.lower().endswith(".m3u8") else ("rtsp" if parsed.scheme == "rtsp" else "http")
-        resolution = "4K" if re.search(r"(?i)(4k|uhd)", name) else ("1080P" if re.search(r"(?i)(1080|fhd)", name) else "未知")
-        priority = priority_base * 1000000 + {"央视": 0, "卫视": 1, "港澳台": 2, "地方台": 3, "其他": 4}[category] * 10000 + min(order, 9999)
+        # 画质/地区/ISP/标记都是线路属性：只进字段，不进频道名，也不改变频道身份。
+        quality, quality_rank = info["quality"], info["quality_rank"]
+        # 优先级只编码"来源 > 频道类别"；画质与源内顺序作为次级排序键，
+        # 因此画质只是属性优先级，不会盖过来源可靠性。
+        priority = priority_base * 1000000 + {"央视": 0, "卫视": 1, "港澳台": 2, "地方台": 3, "其他": 4}[category] * 10000
         url_key = parsed.scheme + "://" + parsed.netloc.lower() + parsed.path
-        conn.execute("""INSERT INTO live_streams(channel_id,live_source_id,source_id,url,url_key,priority,line_order,protocol,content_target,resolution,created_at,updated_at)
-                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(live_source_id,url) DO UPDATE SET channel_id=excluded.channel_id,
+        conn.execute("""INSERT INTO live_streams(channel_id,live_source_id,source_id,url,url_key,priority,line_order,protocol,
+                        content_target,resolution,quality,quality_rank,region,isp,flags_json,raw_name,created_at,updated_at)
+                        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(live_source_id,url) DO UPDATE SET channel_id=excluded.channel_id,
                         source_id=excluded.source_id,url_key=excluded.url_key,priority=excluded.priority,line_order=excluded.line_order,
                         protocol=excluded.protocol,content_target=excluded.content_target,resolution=excluded.resolution,
+                        quality=excluded.quality,quality_rank=excluded.quality_rank,region=excluded.region,isp=excluded.isp,
+                        flags_json=excluded.flags_json,raw_name=excluded.raw_name,
                         status=CASE WHEN live_streams.status='retired' THEN 'unknown' ELSE live_streams.status END,
                         validity=CASE WHEN live_streams.status='retired' THEN 'unknown' ELSE live_streams.validity END,updated_at=excluded.updated_at""",
-                     (channel_id, live_source_id, source_id, url, url_key, priority, order, protocol, parsed.netloc, resolution, stamp, stamp))
+                     (channel_id, live_source_id, source_id, url, url_key, priority, order, protocol, parsed.netloc,
+                      quality, quality, quality_rank, info["region"], info["isp"], jdump(info["flags"]), info["raw"], stamp, stamp))
         seen_urls.add(url)
         count += 1
     # 清单中已消失的线路不删除，保留 checks 历史，但退出有效源与后续检测。
@@ -461,6 +641,84 @@ def upsert_streams(conn, live_source_id, source_id, entries, priority_base=100):
             conn.execute("UPDATE live_streams SET status='retired',validity='invalid',updated_at=? WHERE id=?",
                          (now(), old["id"]))
     return count
+
+
+def normalize_live_attributes(conn):
+    """清洗历史数据：把画质/地区/ISP/标记从频道名搬进线路属性字段，并合并同身份频道。
+
+    幂等：重复执行结果一致。合并只改 channel_id 指向，不删线路、不动 checks 历史。
+    """
+    stamp = now()
+    channels = conn.execute("SELECT * FROM channels ORDER BY id").fetchall()
+    # 锚点只取"本身不含属性"的名字，避免把 CCTV-4K 之类并进光秃秃的 CCTV。
+    anchor_keys = set()
+    for row in channels:
+        info = parse_channel_name(row["raw_name"] or row["name"])
+        if not info["stripped"] and info["key"]:
+            anchor_keys.add(info["key"])
+
+    resolved, target_of = {}, {}
+    for row in channels:
+        raw = row["raw_name"] or row["name"]
+        info = resolve_channel_name(raw, anchor_keys)
+        resolved[row["id"]] = info
+        target_of[row["id"]] = info["key"]
+
+    # 1) 先按线路自己的原始名回填属性，避免合并后画质信息被主频道覆盖。
+    attributed = 0
+    for row in conn.execute("SELECT id,channel_id,raw_name FROM live_streams").fetchall():
+        raw = row["raw_name"] or ""
+        if not raw:
+            channel = conn.execute("SELECT raw_name,name FROM channels WHERE id=?", (row["channel_id"],)).fetchone()
+            raw = (channel["raw_name"] or channel["name"]) if channel else ""
+        info = parse_channel_name(raw)
+        conn.execute("""UPDATE live_streams SET raw_name=?,quality=?,quality_rank=?,region=?,isp=?,flags_json=?,
+                        resolution=?,updated_at=? WHERE id=?""",
+                     (raw, info["quality"], info["quality_rank"], info["region"], info["isp"],
+                      jdump(info["flags"]), info["quality"], stamp, row["id"]))
+        attributed += 1
+
+    # 2) 合并同身份频道：保留线路最多的作为主记录，其余线路改挂后删除冗余频道行。
+    groups = collections.defaultdict(list)
+    for channel_id, key in target_of.items():
+        groups[key].append(channel_id)
+    merged = 0
+    for key, ids in groups.items():
+        if len(ids) < 2:
+            continue
+        counts = {cid: conn.execute("SELECT COUNT(*) FROM live_streams WHERE channel_id=?", (cid,)).fetchone()[0] for cid in ids}
+        keep = max(ids, key=lambda cid: (counts[cid], -cid))
+        for cid in ids:
+            if cid == keep:
+                continue
+            conn.execute("UPDATE live_streams SET channel_id=?,updated_at=? WHERE channel_id=?", (keep, stamp, cid))
+            conn.execute("""UPDATE channels SET
+                            tvg_id=CASE WHEN tvg_id='' THEN (SELECT tvg_id FROM channels WHERE id=?) ELSE tvg_id END,
+                            logo=CASE WHEN logo='' THEN (SELECT logo FROM channels WHERE id=?) ELSE logo END WHERE id=?""",
+                         (cid, cid, keep))
+            conn.execute("DELETE FROM channels WHERE id=?", (cid,))
+            merged += 1
+
+    # 3) 回填频道名（去掉属性后的干净名）与分类。
+    renamed = 0
+    for channel_id, info in resolved.items():
+        row = conn.execute("SELECT name,raw_name,group_title,channel_key FROM channels WHERE id=?", (channel_id,)).fetchone()
+        if not row:
+            continue
+        raw = row["raw_name"] or row["name"]
+        if row["name"] != info["display"] or row["raw_name"] != raw or row["channel_key"] != info["key"]:
+            conn.execute("UPDATE channels SET name=?,normalized_name=?,channel_key=?,raw_name=?,category=?,updated_at=? WHERE id=?",
+                         (info["display"], info["key"], info["key"], raw,
+                          channel_category(info["display"], row["group_title"]), stamp, channel_id))
+            renamed += 1
+
+    # 4) resolution 只保留标准画质值，历史哨兵值（如"未知"）一律清空。
+    cleaned = conn.execute("""UPDATE live_streams SET resolution='' WHERE resolution NOT IN
+                              ('','8K','4K','蓝光','1080P','HD','720P','960P','576P','SD')""").rowcount
+    return {"channels_before": len(channels),
+            "channels_after": conn.execute("SELECT COUNT(*) FROM channels").fetchone()[0],
+            "streams_attributed": attributed, "merged_channels": merged,
+            "renamed_channels": renamed, "cleaned_resolution": cleaned}
 
 
 def normalize_lib_url(url):
@@ -599,7 +857,7 @@ def probe_live(conn, limit=0, jobs=64, per_channel=3, timeout=5, fresh_only=True
         where += " AND (last_checked_at IS NULL OR last_checked_at < datetime('now','+8 hours','-1 day'))"
     rows = conn.execute("""SELECT ls.* FROM live_streams ls JOIN channels c ON c.id=ls.channel_id
                            JOIN sources s ON s.id=ls.source_id
-                           WHERE """ + where + " AND s.enabled=1 ORDER BY c.category,c.name,ls.priority").fetchall()
+                           WHERE """ + where + " AND s.enabled=1 ORDER BY c.category,c.name,ls.priority,ls.quality_rank DESC,ls.line_order").fetchall()
     by_channel = collections.OrderedDict()
     for row in rows:
         by_channel.setdefault(row["channel_id"], []).append(row)
@@ -738,7 +996,7 @@ def export_live(conn, output, per_channel=2, max_age_hours=72):
     sql = """SELECT ls.*,c.name,c.normalized_name,c.group_title,c.category,c.tvg_id,c.logo,s.priority source_priority
              FROM live_streams ls JOIN channels c ON c.id=ls.channel_id JOIN sources s ON s.id=ls.source_id
              WHERE ls.validity='valid' AND s.enabled=1 AND ls.last_checked_at >= datetime('now','+8 hours','-%d hours')
-             ORDER BY c.category,c.name,s.priority,ls.priority,ls.response_ms,ls.id""" % max_age_hours
+             ORDER BY c.category,c.name,s.priority,ls.priority,ls.quality_rank DESC,ls.line_order,ls.response_ms,ls.id""" % max_age_hours
     rows = conn.execute(sql).fetchall()
     grouped = collections.OrderedDict()
     for row in rows:
@@ -763,7 +1021,12 @@ def export_live(conn, output, per_channel=2, max_age_hours=72):
                 seen_urls.add(row["url"])
         for row in chosen:
             escape = lambda value: str(value or "").replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
-            attrs = 'tvg-id="%s" tvg-name="%s" group-title="%s"' % (escape(row["tvg_id"]), escape(row["name"]), escape(row["group_title"] or row["category"]))
+            # 频道名保持干净；画质/地区/ISP 作为独立属性输出，不拼回名字。
+            extra = ""
+            if row["quality"]:
+                extra += ' tvg-rec="%s"' % escape(row["quality"])
+            attrs = 'tvg-id="%s" tvg-name="%s" group-title="%s"%s' % (
+                escape(row["tvg_id"]), escape(row["name"]), escape(row["group_title"] or row["category"]), extra)
             lines.append('#EXTINF:-1 %s,%s' % (attrs, row["name"]))
             lines.append(row["url"])
             selected += 1
@@ -797,6 +1060,8 @@ def main():
     imp = sub.add_parser("import-all")
     imp.add_argument("--no-expand-live", action="store_true")
     sub.add_parser("stats")
+    nl = sub.add_parser("normalize-live", help="把画质/ISP/标记从频道名搬进属性字段并合并同身份频道")
+    nl.add_argument("--dry-run", action="store_true", help="只统计不落库")
     av = sub.add_parser("add-vod")
     av.add_argument("--source-key", required=True)
     av.add_argument("--source-name", default="")
@@ -858,6 +1123,14 @@ def main():
         print(json.dumps(stats(conn), ensure_ascii=False, indent=2))
     elif args.command == "stats":
         print(json.dumps(stats(conn), ensure_ascii=False, indent=2))
+    elif args.command == "normalize-live":
+        result = normalize_live_attributes(conn)
+        if args.dry_run:
+            conn.rollback()
+            print("试运行（未落库）：" + json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            conn.commit()
+            print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "add-vod":
         entity_id = add_vod(conn, args.source_key, args.source_name, args.site_key, args.name, args.api,
                             args.priority, args.jar, args.ext, args.type, args.notes)

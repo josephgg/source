@@ -10,3 +10,4 @@ tvbox/data/*.sqlite3
 tvbox/data/*.sqlite3-wal
 tvbox/data/*.sqlite3-shm
 tvbox/data/*.sqlite3-journal
+tvbox/data/*.sqlite3.bak-*

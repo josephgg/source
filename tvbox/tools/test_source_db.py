@@ -153,6 +153,103 @@ class SourceDbTest(unittest.TestCase):
         self.assertIs(valid, False)
         self.assertEqual(status, 200)
 
+    def test_quality_is_attribute_not_channel_identity(self):
+        m3u = os.path.join(self.tmp.name, "live.m3u")
+        with open(m3u, "w", encoding="utf-8") as handle:
+            handle.write("#EXTM3U\n"
+                         "#EXTINF:-1 group-title=\"卫视\",东方卫视\nhttps://a.example/base.m3u8\n"
+                         "#EXTINF:-1 group-title=\"卫视\",东方卫视4K\nhttps://a.example/4k.m3u8\n"
+                         "#EXTINF:-1 group-title=\"卫视\",东方卫视HD\nhttps://a.example/hd.m3u8\n")
+        db.import_live(self.conn, m3u, self.write("all.json", {"lives": []}), expand=False)
+        # 三个画质变体是同一个频道的三条线路，频道名不带画质。
+        channels = self.conn.execute("SELECT name,raw_name FROM channels").fetchall()
+        self.assertEqual(len(channels), 1)
+        self.assertEqual(channels[0]["name"], "东方卫视")
+        rows = {r["url"]: r for r in self.conn.execute("SELECT * FROM live_streams")}
+        self.assertEqual(rows["https://a.example/4k.m3u8"]["quality"], "4K")
+        self.assertEqual(rows["https://a.example/4k.m3u8"]["quality_rank"], 40)
+        self.assertEqual(rows["https://a.example/hd.m3u8"]["quality"], "HD")
+        self.assertEqual(rows["https://a.example/base.m3u8"]["quality"], "")
+        self.assertEqual(rows["https://a.example/base.m3u8"]["raw_name"], "东方卫视")
+
+    def test_bracket_quality_and_flags_are_extracted(self):
+        info = db.parse_channel_name("RTHK TV 34 (1080p) [Geo-blocked]")
+        self.assertEqual(info["display"], "RTHK TV 34")
+        self.assertEqual(info["quality"], "1080P")
+        self.assertEqual(info["flags"], ["geo_blocked"])
+        info = db.parse_channel_name("CCTV5·IPv4直连")
+        self.assertEqual(info["display"], "CCTV5")
+        self.assertEqual(info["isp"], "直连")
+        info = db.parse_channel_name("TVBS欢乐台(备份)[1920x1080]")
+        self.assertEqual(info["display"], "TVBS欢乐台")
+        self.assertEqual(info["quality"], "1080P")
+        self.assertEqual(info["flags"], ["backup"])
+
+    def test_region_stays_in_name_and_bare_name_keeps_raw(self):
+        # 地区是身份的一部分，保留在名字里，但仍记入字段。
+        info = db.resolve_channel_name("美亞電影台(HK)")
+        self.assertEqual(info["display"], "美亞電影台(HK)")
+        self.assertEqual(info["region"], "HK")
+        # 剥离画质后只剩通用词，保留原名，避免把不同频道并成一个。
+        for raw in ("CCTV-4K", "河北4K", "高清大片"):
+            self.assertTrue(db.resolve_channel_name(raw).get("kept_raw"), raw)
+        # 台号仍可标识频道，正常剥离。
+        self.assertEqual(db.resolve_channel_name("CCTV16-4K超高清", {"cctv16"})["display"], "CCTV16")
+
+    def test_normalize_live_attributes_merges_and_backfills(self):
+        m3u = os.path.join(self.tmp.name, "live.m3u")
+        with open(m3u, "w", encoding="utf-8") as handle:
+            handle.write("#EXTM3U\n#EXTINF:-1 group-title=\"卫视\",东方卫视\nhttps://a.example/base.m3u8\n")
+        db.import_live(self.conn, m3u, self.write("all.json", {"lives": []}), expand=False)
+        # 伪造历史脏数据：画质写在名字上、resolution 用中文哨兵值。
+        self.conn.execute("INSERT INTO channels(channel_key,name,normalized_name,group_title,category,created_at,updated_at)"
+                          " VALUES('东方卫视4k','东方卫视4K','东方卫视4k','卫视','卫视',?,?)", (db.now(), db.now()))
+        dirty_id = self.conn.execute("SELECT id FROM channels WHERE channel_key='东方卫视4k'").fetchone()[0]
+        self.conn.execute("INSERT INTO live_streams(channel_id,live_source_id,source_id,url,url_key,priority,line_order,"
+                          "resolution,created_at,updated_at) VALUES(?,1,1,'https://b.example/4k.m3u8','https://b.example/4k.m3u8',"
+                          "1000000,1,'未知',?,?)", (dirty_id, db.now(), db.now()))
+        self.conn.commit()
+        result = db.normalize_live_attributes(self.conn)
+        self.conn.commit()
+        self.assertEqual(result["merged_channels"], 1)
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM channels").fetchone()[0], 1)
+        row = self.conn.execute("SELECT * FROM live_streams WHERE url='https://b.example/4k.m3u8'").fetchone()
+        self.assertEqual(row["quality"], "4K")
+        self.assertEqual(row["resolution"], "4K")
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM live_streams").fetchone()[0], 2)
+        # 幂等：再跑一次不再变化。
+        before = self.conn.execute("SELECT COUNT(*) FROM channels").fetchone()[0]
+        db.normalize_live_attributes(self.conn)
+        self.conn.commit()
+        self.assertEqual(self.conn.execute("SELECT COUNT(*) FROM channels").fetchone()[0], before)
+
+    def test_quality_breaks_tie_within_same_priority(self):
+        m3u = os.path.join(self.tmp.name, "live.m3u")
+        with open(m3u, "w", encoding="utf-8") as handle:
+            handle.write("#EXTM3U\n"
+                         "#EXTINF:-1 group-title=\"卫视\",东方卫视\nhttps://a.example/base.m3u8\n"
+                         "#EXTINF:-1 group-title=\"卫视\",东方卫视4K\nhttps://a.example/4k.m3u8\n")
+        db.import_live(self.conn, m3u, self.write("all.json", {"lives": []}), expand=False)
+        for row in self.conn.execute("SELECT id FROM live_streams").fetchall():
+            db.update_live_result(self.conn, row[0], True, 200, 10, {"hls": True})
+        self.conn.commit()
+        ranked = self.conn.execute("SELECT url,channel_rank FROM v_live_ranked ORDER BY channel_rank").fetchall()
+        self.assertEqual(ranked[0]["url"], "https://a.example/4k.m3u8")
+
+    def test_quality_token_boundaries(self):
+        # 数字/中文相邻的画质词要剥离。
+        self.assertEqual(db.parse_channel_name("CCTV-1HD")["display"], "CCTV-1")
+        self.assertEqual(db.parse_channel_name("东方卫视4K")["display"], "东方卫视")
+        self.assertEqual(db.parse_channel_name("光明DJ4K")["display"], "光明DJ")
+        # 画质+序号不是纯属性，保持原样。
+        self.assertEqual(db.parse_channel_name("斗鱼搞笑HD1")["display"], "斗鱼搞笑HD1")
+        self.assertEqual(db.parse_channel_name("斗鱼搞笑HD1")["quality"], "")
+        # 嵌在字母词内不误拆（如 XHDPay 不是画质）。
+        self.assertEqual(db.parse_channel_name("XHDPay")["display"], "XHDPay")
+        self.assertEqual(db.parse_channel_name("XHDPay")["quality"], "")
+        # 独立 token 正常剥离。
+        self.assertEqual(db.parse_channel_name("FHD测试")["quality"], "1080P")
+
     def test_checks_are_queryable_and_stats_are_consistent(self):
         m3u = os.path.join(self.tmp.name, "live.m3u")
         with open(m3u, "w", encoding="utf-8") as handle:
