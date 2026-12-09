@@ -169,6 +169,63 @@ python tools/validate.py  # 可选：额外做网络抽样
 
 精选仓类目配额在 `build.py` 的 `CATEGORY_QUOTA` 常量里（键=类目，值=目标占比）。要调整「电影剧集」与「短剧」的比例、或给某类加配额，改这里即可。
 
+## SQLite 长期源库（数据核心）
+
+`data/source_catalog.sqlite3` 是后续新增源、检测和精选输出的基准数据库，点播与直播分表管理：
+
+| 表 | 作用 |
+| --- | --- |
+| `sources` | 顶层来源、类型、优先级、可靠性、启用状态 |
+| `vod_sites` | 点播站完整配置、内容指向、库指纹、有效性、检测时间、连续成败次数、样本内容 |
+| `live_sources` | M3U/直播订阅源及其展开状态 |
+| `channels` | 规范化频道主表，同频道多源在这里归一 |
+| `live_streams` | 同频道的具体线路、来源优先级、协议、分辨率、检测证据 |
+| `checks` | 每次检测的明细历史，可回溯任意时间点的判定依据 |
+| `metadata` | schema 版本、数据库角色与维护元数据 |
+| `v_vod_catalog` | 点播来源、内容指向、健康证据与 36 小时新鲜度视图 |
+| `v_live_catalog` | 频道、线路、来源优先级与 72 小时新鲜度视图 |
+| `v_live_ranked` | 同频道按有效性、优先级、延迟生成的线路排名 |
+
+`data/source_catalog.sqlite3` 是本机长期主库，不随 Git 提交，避免二进制快照覆盖检测历史；工具代码与 `data/exports/` 精选产物入仓。CI 每轮用新证据同步临时 DB 并重新导出点播优选；直播扩展清单依赖境内网络，仍由本机主库检测后导出。`import-all` 只同步静态快照，不清空 `checks`，且不会用较旧的 JSON 证据覆盖较新的 DB 实测结论；同一快照重复导入不会重复记检测历史。
+
+有效性分为 `valid` / `degraded` / `invalid` / `unverifiable` / `unknown`。点播 `valid` 要么来自连续播放证据，要么来自规则站可达证据（`verification_scope` 区分两者）；直播 `valid` 必须通过真实媒体响应检测，HTML、JSON、音频和空响应不算有效。
+
+常用命令：
+
+```bash
+cd tvbox
+python tools/source_db.py import-all                 # 同步现有产物快照，保留 DB 检测历史
+python tools/source_db.py stats                      # 数量与有效性分布
+python tools/source_db.py list --kind vod --validity valid
+python tools/source_db.py candidates --kind vod      # 导出到期/未检测点播候选
+python tools/source_db.py add-vod --source-key manual --source-name 手工源 --site-key manual_site --name 手工站 --api https://example.com/api.php/provide/vod/
+python tools/source_db.py add-live-source --source-key manual-live --name 手工直播 --url https://example.com/live.m3u
+python tools/source_db.py probe-vod --jobs 16        # 从 DB 取数检测并写回
+python tools/source_db.py probe-live --jobs 64 --per-channel 3 --timeout 5
+python tools/source_db.py export-all                  # 一次导出有效点播、稳定精选、直播优选
+python tools/source_db.py export-vod --output data/exports/vod-valid.json
+python tools/source_db.py export-vod --lite --output data/exports/vod-lite-valid.json
+python tools/source_db.py export-live --output data/exports/live-valid.m3u --per-channel 2
+python tools/test_source_db.py                       # DB 离线回归
+```
+
+直播同频道排序：先按来源优先级（数值越小越优先），再按频道类别与线路顺序；检测时除优先级最高的 `--per-channel` 条线路外，还会抽最多两个异源备用，避免首选源失效后无证据。导出时每频道默认最多 2 条，优先选择异源线路，只取 72 小时内检测有效的线路。点播导出只收 36 小时内有效、来源启用的站点，并按内容库指纹去重，保留原客户端配置字段，附带数据库生成时间与口径。
+
+常用查数 SQL：
+
+```sql
+-- 点播：来源、内容指向、检测时间、证据
+SELECT source_key,name,api,content_target,content_summary,validity,verification_scope,last_checked_at
+FROM v_vod_catalog WHERE enabled=1 ORDER BY priority,last_checked_at DESC;
+
+-- 直播：同频道排名与优先级
+SELECT channel_name,source_name,url,priority,validity,response_ms,last_checked_at
+FROM v_live_ranked WHERE channel_rank<=3 ORDER BY channel_name,channel_rank;
+
+-- 任意实体的检测历史
+SELECT * FROM checks WHERE entity_type='live_stream' AND entity_id=123 ORDER BY checked_at DESC;
+```
+
 ## 直播源
 
 仓库根目录的 `iptv_filtered.m3u` 除原有的央视/卫视清单外，还会并入各影视仓配置里的 `lives` 频道：

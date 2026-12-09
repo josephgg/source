@@ -77,6 +77,19 @@ jobs:
         working-directory: tvbox
         run: python tools/selftest.py
 
+      - name: SQLite 源库回归测试
+        working-directory: tvbox
+        run: python tools/test_source_db.py
+
+      - name: SQLite 点播基准与精选导出
+        working-directory: tvbox
+        # CI 使用本轮刚生成的播放/规则证据同步临时 DB，再导出点播优选。
+        # 直播扩展清单依赖境内网络，保留由本机长期主库检测和导出。
+        run: |
+          python tools/source_db.py import-all --no-expand-live
+          python tools/source_db.py export-vod --output data/exports/vod-valid.json
+          python tools/source_db.py export-vod --lite --output data/exports/vod-lite-valid.json
+
       - name: 产物严格验收
         working-directory: tvbox
         # 字段合法不等于成品可用：同时检查核心类目、重复资源库和首页搜索。

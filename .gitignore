@@ -6,3 +6,7 @@ tvbox/joetv/node_modules/
 tvbox/joetv/.wrangler/
 tvbox/joetv/tools/__pycache__/
 tvbox/joetv/data/live_verify.json
+tvbox/data/*.sqlite3
+tvbox/data/*.sqlite3-wal
+tvbox/data/*.sqlite3-shm
+tvbox/data/*.sqlite3-journal
