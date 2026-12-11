@@ -22,6 +22,38 @@ def load(name):
         return json.load(f)
 
 
+def play_evidence_map(lite_sites, all_sites, aliases, ph, min_streak=2, max_age_hours=36):
+    """key 迁移后，找回构建精选时实际通过播放门槛的同库入口。
+
+    apply_key_aliases 可能已把全量仓的新 key 也改成历史 key，因此不能只按
+    aliases 的 new_key 反查。构建精选本来就会在同库入口中挑选代表；审计同样
+    在该库候选中找有实测证据的入口，优先连续稳定、再比较检测时间与连续轮次。
+    """
+    by_key = {s.get("key"): s for s in all_sites}
+    out = {}
+    for new_key, old_key in (aliases or {}).items():
+        source = by_key.get(new_key) or by_key.get(old_key)
+        if not source:
+            continue
+        library = build.lib_of(source)
+        candidates = [s for s in all_sites if build.lib_of(s) == library]
+        for site in lite_sites:
+            if site.get("key") != old_key or build.lib_of(site) != library:
+                continue
+            scored = []
+            for candidate in candidates:
+                rec = build.play_record(candidate, ph)
+                if not rec:
+                    continue
+                score = (build.play_stable(candidate, ph, min_streak, max_age_hours),
+                         int(rec.get("tested_at") or 0), int(rec.get("ok_streak") or 0),
+                         rec.get("verdict") in ("ok", "direct"))
+                scored.append((score, candidate))
+            if scored:
+                out[old_key] = max(scored, key=lambda item: item[0])[1]
+    return out
+
+
 def main():
     allconf = load("api/all.json")
     liteconf = load("api/lite.json")
@@ -120,14 +152,22 @@ def main():
     # （客户端拼 URL 直接抛异常）、首集/分片 4xx（播几秒就断）。
     ph = build.load_play_health()
     if ph:
-        pbad = [(s["name"], (build.play_record(s, ph) or {}).get("verdict"))
-                for s in sites if build.play_bad(s, ph, for_lite=True)]
+        play_views = play_evidence_map(
+            sites, allconf.get("sites") or [], bconf.get("key_aliases"), ph,
+            int(bconf.get("lite_play_min_streak", 2)),
+            int(bconf.get("lite_play_max_age_hours", 36)))
+
+        def pview(site):
+            return play_views.get(site.get("key"), site)
+
+        pbad = [(s["name"], (build.play_record(pview(s), ph) or {}).get("verdict"))
+                for s in sites if build.play_bad(pview(s), ph, for_lite=True)]
         if pbad:
             errors.append("精选含播放链路不可用的站：%s" % pbad)
-        pflaky = [(s["name"], (build.play_record(s, ph) or {}).get("verdict"))
+        pflaky = [(s["name"], (build.play_record(pview(s), ph) or {}).get("verdict"))
                   for s in sites
-                  if (build.play_record(s, ph) or {}).get("verdict") in build.PLAY_FLAKY
-                  and not build.play_bad(s, ph)]
+                  if (build.play_record(pview(s), ph) or {}).get("verdict") in build.PLAY_FLAKY
+                  and not build.play_bad(pview(s), ph)]
         if pflaky:
             warns.append("精选含播放待观察的站（首轮异常，若下轮复现将自动移出）：%s" % pflaky)
         xml = [s["name"] for s in sites
@@ -135,11 +175,11 @@ def main():
         if xml:
             errors.append("精选仍有 XML 端点（应改写为 JSON）：%s" % xml)
         print("播放体检：命中 %d/%d 站，硬伤 %d，待观察 %d" % (
-            sum(1 for s in sites if build.play_record(s, ph)),
+            sum(1 for s in sites if build.play_record(pview(s), ph)),
             len(sites), len(pbad), len(pflaky)))
         if strict:
             unproven = [s["name"] for s in sites if not build.play_stable(
-                s, ph, int(bconf.get("lite_play_min_streak", 2)),
+                pview(s), ph, int(bconf.get("lite_play_min_streak", 2)),
                 int(bconf.get("lite_play_max_age_hours", 36)))]
             if unproven:
                 errors.append("稳定精选含未连续通过多分片实测的站：%s" % unproven)

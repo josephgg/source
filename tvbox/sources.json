@@ -395,9 +395,9 @@
       "tag": "创享",
       "url": "https://ys.cxkjg.cn/api/provide/tvbox",
       "priority": 132,
-      "enabled": true,
+      "enabled": false,
       "timeout": 40,
-      "note": "来自 laoma528/awesome-zhuiju-free"
+      "note": "来自 laoma528/awesome-zhuiju-free；2026-12-09 构建连续读超时 176s、贡献 0 站，2026-12-11 本地复核仍连续超时，停用以免拖慢全量构建。恢复后改回 enabled:true。"
     },
     {
       "id": "lx-yingcang",
@@ -488,6 +488,26 @@
       "enabled": true,
       "timeout": 40,
       "note": "8 个 CMS 采集站，与主流站重复度高，去重后增量有限；来自 huangshaoze37-tech/hotel-tv"
+    },
+    {
+      "id": "np-niubihu",
+      "name": "牛虎精选",
+      "tag": "牛虎",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json",
+      "priority": 150,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-11 核验：仓库当日仍更新，每日两次自动巡检；196 站中本轮指纹去重前有 29 个未收录 CMS 入口。脚本与 jar 由上游自托管，仍须通过本仓体检。"
+    },
+    {
+      "id": "np-qist",
+      "name": "qist 家庭电视",
+      "tag": "qist",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
+      "priority": 151,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-11 核验：jsm.json 当日更新，js.json + 0826.json 合集；152 站中本轮指纹去重前有 23 个未收录 CMS 入口。规则站仍需本仓连续两轮体检。"
     }
   ]
 }

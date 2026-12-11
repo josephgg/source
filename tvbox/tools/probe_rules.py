@@ -471,6 +471,8 @@ def main():
     ap.add_argument("--no-doh", action="store_true", help="跳过 DoH 复核（不降级疑似 DNS 污染）")
     ap.add_argument("--max-age", type=float, default=0,
                     help="已有 rule_health.json 未超过该小时数就跳过（CI 用来每天只跑一次）")
+    ap.add_argument("--only-new", action="store_true",
+                    help="只测 rule_health.json 中尚无 key 记录的规则站，旧记录原样保留；可与 --max-age 配合使用")
     ap.add_argument("--batch", type=int, default=600,
                     help="每批站点数，每批结束落盘断点；进程被杀后重跑自动续跑（0=不分批）")
     ap.add_argument("--fresh", action="store_true", help="丢弃已有断点，从零重测")
@@ -481,7 +483,7 @@ def main():
 
     out = a.out or os.path.join(ROOT, "rule_health.json")
     partial = os.path.splitext(out)[0] + ".partial.jsonl"
-    if a.max_age and os.path.exists(out):
+    if a.max_age and not a.only_new and os.path.exists(out):
         try:
             age_h = (time.time() - float(json.load(open(out, encoding="utf-8")).get("tested_at") or 0)) / 3600
         except Exception:  # noqa: BLE001
@@ -490,9 +492,22 @@ def main():
             print("跳过：rule_health.json 生成于 %.1f 小时前（阈值 %.0f 小时）" % (age_h, a.max_age))
             return
 
+    prev = {}
+    if os.path.exists(out):
+        try:
+            prev = json.load(open(out, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            prev = {}
+
     name = "all.json" if a.all else "lite.json"
     data = json.load(open(os.path.join(ROOT, "api", name), encoding="utf-8"))
     sites = [s for s in data["sites"] if kind_of(s) != "cms"]
+    if a.only_new:
+        known_keys = {r.get("key") for r in (prev.get("sites") or []) if isinstance(r, dict)}
+        sites = [s for s in sites if s.get("key") not in known_keys]
+        if not sites:
+            print("增量体检：没有新的规则站，保留现有 rule_health.json")
+            return
     if a.limit and len(sites) > a.limit:
         random.seed(7)
         sites = random.sample(sites, a.limit)
@@ -538,12 +553,6 @@ def main():
     if not a.no_doh:
         refine_dns(res)
 
-    prev = {}
-    if os.path.exists(out):
-        try:
-            prev = json.load(open(out, encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            prev = {}
     stamp = time.strftime("%Y-%m-%d %H:%M:%S")
     for r in res:
         r["tested_at_str"] = stamp
@@ -573,7 +582,10 @@ def main():
             if isinstance(r, dict) and r.get("key") and r["key"] not in tested:
                 merged.append(r)
         hard = [r for r in merged if r["level"] == "dead" and int(r.get("dead_streak") or 1) >= 2]
-        json.dump({"generated_at": stamp, "tested_at": int(time.time()), "scope": name,
+        # 增量补测不能刷新全量体检时间，否则每次补测都会让 --max-age 的全量复检
+        # 永远跳过、旧记录也永远不触发 21 天过期。全量时间只由非增量检测推进。
+        tested_at = int(prev.get("tested_at") or time.time()) if a.only_new else int(time.time())
+        json.dump({"generated_at": stamp, "tested_at": tested_at, "scope": name,
                    "summary": dict(collections.Counter(r["level"] for r in merged)),
                    "hard_dead": len(hard),
                    "sites": merged},

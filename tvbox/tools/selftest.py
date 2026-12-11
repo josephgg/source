@@ -195,6 +195,16 @@ class BuildRulesTest(unittest.TestCase):
         self.assertEqual(build.play_bad(site, dead), "")
         self.assertEqual(build.play_bad(site, twice), "structural")
 
+    def test_play_health_key_match_requires_same_backend(self):
+        site = http_site("old_ikun", "新入口", "https://new.example/api.php/provide/vod/")
+        stale = {"key": "old_ikun", "api": "https://old.example/api.php/provide/vod/",
+                 "kind": "cms", "verdict": "search_fail"}
+        current = {"key": "new_ikun", "api": site["api"], "kind": "cms", "verdict": "ok"}
+        ph = {"old_ikun": stale, "api#" + build.play_sig(site): current}
+        self.assertIs(build.play_record(site, ph), current)
+        same = dict(stale, api=site["api"])
+        self.assertIs(build.play_record(site, {"old_ikun": same}), same)
+
     def test_play_stable_requires_fresh_multisegment_streak(self):
         site = http_site("stable", "稳定站", "https://stable.example/api.php/provide/vod")
         rec = {"key": "stable", "kind": "cms", "verdict": "ok", "ok_streak": 2,
@@ -289,6 +299,24 @@ class BuildRulesTest(unittest.TestCase):
                                                {"new_ikun": "old_ikun"})
         self.assertEqual(changed, 1)
         self.assertEqual(picked[0]["key"], "old_ikun")
+
+    def test_lite_play_audit_uses_stable_alias_library_entry(self):
+        import audit_lite
+        canonical = http_site("old_ikun", "历史入口", "https://ikun.example/api.php/provide/vod/")
+        backup = http_site("backup_ikun", "同库新入口", "https://ikun.example/api.php/provide/vod/")
+        picked = [dict(canonical, name="影视·ikun")]
+        now = int(__import__("time").time())
+        base = {"kind": "cms", "verdict": "ok", "tested_at": now, "segments_total": 5,
+                "segments_checked": 3, "playlists_checked": 1, "bytes_checked": 3072,
+                "codec_unsafe": False, "requires_referer": False}
+        old_rec = dict(base, key="old_ikun", api=canonical["api"], ok_streak=1)
+        new_rec = dict(base, key="backup_ikun", api=backup["api"], ok_streak=9)
+        views = audit_lite.play_evidence_map(
+            picked, [canonical, backup], {"new_ikun": "old_ikun"},
+            {"old_ikun": old_rec, "backup_ikun": new_rec})
+        self.assertEqual(views["old_ikun"]["key"], "backup_ikun")
+        self.assertTrue(build.play_stable(views["old_ikun"],
+                                          {"backup_ikun": new_rec}))
 
     def test_bad_site_is_isolated(self):
         stats = {"skip_bad_site": 0}

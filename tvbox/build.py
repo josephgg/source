@@ -999,10 +999,14 @@ def load_play_health(ttl_days=PLAY_TTL_DAYS):
 
 
 def play_record(site, ph):
-    """取播放体检记录：先按 key，再按归一化 api（换皮站共享结论）。"""
+    """取播放体检记录：key 仅在仍指向同一后端时优先，否则按归一化 API。
+
+    key 迁移或上游换接口后，旧 key 可能留着前一个域名的失败结论；不能让它
+    覆盖新入口当前的真实播放证据，也不能让旧成功结论给新接口背书。
+    """
     ph = ph or {}
     rec = ph.get(site.get("key"))
-    if rec:
+    if rec and (not rec.get("api") or play_sig(rec) == play_sig(site)):
         return rec
     return ph.get("api#" + play_sig(site))
 

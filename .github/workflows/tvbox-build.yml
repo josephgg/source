@@ -50,6 +50,11 @@ jobs:
         # 结果里的 dead_streak 是「连续轮次」，构建只认 >=2，单轮超时不会误杀站点。
         run: python tools/probe_rules.py --all --jobs 24 --write --max-age 20
 
+      - name: 新增规则站增量体检
+        working-directory: tvbox
+        # 缓存未到期时也不能漏掉上一轮构建新出现的源；只测没有历史 key 的站并合并旧记录。
+        run: python tools/probe_rules.py --all --jobs 24 --write --only-new
+
       - name: 播放链路体检（多分片实测，连续两轮才进稳定精选）
         working-directory: tvbox
         # 接口通不等于能播：首集是网盘分享页、分集地址带中文、分片 404 都会让用户

@@ -11,7 +11,7 @@
 | 仓 | 地址后缀 | 站点 | 适合 |
 | --- | --- | --- | --- |
 | 稳定精选（推荐） | `api/lite.json` | 以实测为准 | 仅保留连续两轮通过搜索、详情、清单与多分片实测的采集站 |
-| 全部聚合 | `api/all.json` | 3400+ | 找冷门资源，一个地址装下 40 个源的全部站点 |
+| 全部聚合 | `api/all.json` | 4200+ | 找冷门资源，一个地址装下全部源的去重站点 |
 | 分源 | `api/src-<id>.json` | 4–298 | 只用某一家 |
 
 稳定精选仓（主地址。数量不凑数，未通过或无法完成播放实测的站不进入）：
@@ -67,7 +67,7 @@ https://ghfast.top/https://raw.githubusercontent.com/josephgg/source/main/tvbox/
 2. **类目配额**：名额按 `CATEGORY_QUOTA` 分到各内容类型，电影剧集约占 40%、动漫 17%、4K 14%，72 站的目标约为影视 29–31、动漫 12、4K 10。类目由**站名信号优先**判定，分类清单兜底；综合采集站里的「动漫片」分类不能替代独立动漫库。
 3. **单源上限**：同一顶层源最多 `lite_per_source` 个（多仓按父源算），避免一家吃满；小众类目（少儿/戏曲/综艺/纪录片/音乐）豁免。同一作者的系列站同类目最多 3 个，同名品牌只在同类目内去重，不跨类目误删。
 4. **必收录白名单**：`sources.json` 的 `build.pin_keys` 里的站点会先钉进精选仓、占掉对应类目名额，再走常规选站。想指定某个库入选时改这里，别去动其它规则。
-5. **首页与站名**：首页优先选「电影、电视剧、动漫三类齐全 + CMS 当前可访问 + 搜索实测合格」的综合库。客户端看到 `类目·品牌`，去掉来源前缀、emoji 和营销词；**`key` 不变**，收藏和播放历史不受影响。
+5. **首页与站名**：首页优先选「电影、电视剧、动漫三类齐全 + CMS 当前可访问 + 搜索实测合格」的综合库。客户端看到 `类目·品牌`，去掉来源前缀、emoji 和营销词；**`key` 不变**，收藏和播放历史不受影响。发生显式 key 迁移时，审计会回溯同库实际入选入口的播放证据，不会误用旧 key 的另一条历史记录；同一 key 若已换到不同后端，则禁止继承旧播放结论。
 
 `all.json` 仍保留「源前缀·原名」，方便排查「这个站是谁给的」；`lite.json` 是给用户看的成品，两者刻意不同名。
 
@@ -272,7 +272,7 @@ python tools/mix_lives_ext.py --probe-limit 700            # 先看统计
 python tools/mix_lives_ext.py --write --probe-limit 700    # 探活后增量追加
 ```
 
-与上面的区别：增量追加，上一轮写入的频道原样保留；URL 与频道名双向去重（外部源与本仓现有清单重复率实测 72%）；按分组限量后再探活，避免地方台淹没央视/卫视名额。
+与上面的区别：增量追加，上一轮写入的频道原样保留；URL 与频道名双向去重（外部源与本仓现有清单重复率实测 72%）；按分组限量后再探活，避免地方台淹没央视/卫视名额。本机/私网/组播占位地址不进入候选，HTTP 200 但返回 HTML、JSON、XML、音频或无效 HLS 清单的伪视频响应也不会写入。
 
 ## 数据来源
 
@@ -281,6 +281,9 @@ python tools/mix_lives_ext.py --write --probe-limit 700    # 探活后增量追�
 | 高天流云 / 老刘备 / 分享者 / 王二小 / 香雅晴 / 短剧专线 / 俊佬 / 无邪 / 肥猫 | 直接接入的独立仓 |
 | [kimwang1978/tvbox](https://github.com/kimwang1978/tvbox) | `play.iptv365.org` 多仓，22 家厂商配置逐个接入（该仓 `tvbox.txt` 本身 JSON 有语法错误，无法整体引用） |
 | [laoma528/awesome-zhuiju-free](https://github.com/laoma528/awesome-zhuiju-free) | 资源目录，取其中 `tvbox_config` 分类里可解析的 9 个配置；`伦理接口`、图片伪装配置（`.webp`/`.jpg`）不收 |
+| [niubihu1/tvbox](https://github.com/niubihu1/tvbox) | 2026-12-11 接入 `1.json`；上游每日两次巡检，脚本与爬虫自托管，本站仍独立去重和体检 |
+| [qist/tvbox](https://github.com/qist/tvbox) | 2026-12-11 接入电视端 `jsm.json`，跟随上游当日更新；不直接采信上游可用性结论 |
+| [Lightconer/TVBox-Sources](https://github.com/Lightconer/TVBox-Sources) / [iptv-org/iptv](https://github.com/iptv-org/iptv) | 独立 M3U 直播清单，由 `mix_lives_ext.py` 去重、过滤私网占位条目并做真实媒体响应探测 |
 
 ## 合并规则
 
@@ -353,8 +356,11 @@ python tools/probe_rules.py --all --limit 300    # 全量抽样
 python tools/probe_rules.py --all --limit 300 --write   # 写 rule_health.json
 python tools/probe_rules.py --all --jobs 24 --write     # 本机全量：自动分批 + 断点
 python tools/probe_rules.py --all --jobs 24 --write --max-age 20   # CI：全量，每天只跑一次
+python tools/probe_rules.py --all --jobs 24 --write --only-new      # 缓存未到期时补测新接入的规则站
 python tools/probe_rules.py --all --write --fresh       # 丢弃断点，从零重测
 ```
+
+`--only-new` 只补测历史文件中没有相同 key 的规则站，旧记录原样保留，且**不会刷新全量体检的 `tested_at`**；因此定时全量复检和 21 天过期机制不会被增量补测无限推迟。它解决的是新增源等待问题，不替代周期全检。
 
 **全量跑会被中断，用断点续跑兜住。** 4026 个规则站单轮约需 20 分钟，本机会在 6 分钟左右把长任务静默杀掉（退出码 127、日志只有首行、无 traceback）。`--write` 时脚本按 `--batch`（默认 600）分批，每批结束把结果追加到 `rule_health.partial.jsonl`；被杀后用**同一条命令**重跑即从断点继续，全部测完才做 DoH 复核、接连续轮次并合并写盘，成功后自动删除断点文件。断点记录按 `tested_at` 判有效期（`--partial-max-age`，默认 24 小时），重建 all.json 后对不上的站点会被丢弃，不会串用旧结论。CI 是一次跑完，不受影响。
 

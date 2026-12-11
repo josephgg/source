@@ -3,9 +3,9 @@
   "sites": [
     {
       "key": "s01",
-      "name": "如意",
+      "name": "360",
       "type": 1,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "api": "https://360zy.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1
     },
@@ -19,11 +19,11 @@
     },
     {
       "key": "s03",
-      "name": "360",
+      "name": "弹幕仓",
       "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1
+      "api": "https://cf.ddngo.space/77",
+      "searchable": 0,
+      "quickSearch": 0
     },
     {
       "key": "s04",
@@ -43,6 +43,14 @@
     },
     {
       "key": "s06",
+      "name": "如意",
+      "type": 1,
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s07",
       "name": "牛牛",
       "type": 1,
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
@@ -50,7 +58,7 @@
       "quickSearch": 0
     },
     {
-      "key": "s07",
+      "key": "s08",
       "name": "纯净",
       "type": 1,
       "api": "https://api.wsyzy.net/api.php/provide/vod/",
@@ -58,18 +66,10 @@
       "quickSearch": 0
     },
     {
-      "key": "s08",
+      "key": "s09",
       "name": "丫丫",
       "type": 1,
       "api": "https://yayazy2.com/api.php/provide/vod/",
-      "searchable": 0,
-      "quickSearch": 0
-    },
-    {
-      "key": "s09",
-      "name": "弹幕仓",
-      "type": 1,
-      "api": "https://cf.ddngo.space/77",
       "searchable": 0,
       "quickSearch": 0
     },

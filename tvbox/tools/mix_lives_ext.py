@@ -14,12 +14,14 @@
 """
 import argparse
 import concurrent.futures
+import ipaddress
 import json
 import os
 import re
 import ssl
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +46,16 @@ EXT_SOURCES = [
         "id": "hotel-tv",
         "name": "huangshaoze37-tech/hotel-tv",
         "url": "https://raw.githubusercontent.com/huangshaoze37-tech/hotel-tv/main/live_all.m3u",
+    },
+    {
+        "id": "lightconer",
+        "name": "Lightconer/TVBox-Sources",
+        "url": "https://raw.githubusercontent.com/Lightconer/TVBox-Sources/main/output/live.m3u",
+    },
+    {
+        "id": "iptv-org-cn",
+        "name": "iptv-org/iptv 中国频道",
+        "url": "https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/cn.m3u",
     },
 ]
 
@@ -87,12 +99,48 @@ def group_of(name):
     return "其他"
 
 
+def public_http_url(url):
+    """只探测可跨设备访问的 HTTP(S) 公网地址。
+
+    上游常用 127.0.0.1 放“更新时间”公告，IPTV 清单也会混入局域网/组播线路；
+    这些地址即使本机探测成功，订阅到其他设备也不能播放。
+    """
+    try:
+        parsed = urllib.parse.urlsplit(url.split("|", 1)[0])
+        host = (parsed.hostname or "").strip("[]")
+        if parsed.scheme not in ("http", "https") or not host:
+            return False
+        if host.lower().rstrip(".") == "localhost":
+            return False
+        try:
+            return ipaddress.ip_address(host).is_global
+        except ValueError:
+            return True  # 域名是否可达交给真实媒体探测判断
+    except Exception:
+        return False
+
+
 def probe(url, timeout=6):
-    req = urllib.request.Request(url.split("|")[0], headers={
+    clean_url = url.split("|", 1)[0]
+    req = urllib.request.Request(clean_url, headers={
         "User-Agent": UA, "Range": "bytes=0-2047"})
     try:
         with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
-            return r.status in (200, 206) and len(r.read(64)) > 0
+            if r.status not in (200, 206):
+                return False
+            content_type = (r.headers.get("Content-Type") or "").lower()
+            head = r.read(512)
+            stripped = head.lstrip().lower()
+            if not head or "text/html" in content_type or "application/json" in content_type:
+                return False
+            if stripped.startswith((b"<!doctype", b"<html", b"<?xml", b"{", b"[")):
+                return False
+            is_playlist = "mpegurl" in content_type or ".m3u8" in urllib.parse.urlsplit(clean_url).path.lower()
+            if is_playlist:
+                return stripped.startswith(b"#extm3u")
+            if content_type.startswith("audio/"):
+                return False
+            return True
     except Exception:  # noqa: BLE001
         return False
 
@@ -184,7 +232,7 @@ def main():
     cand, seen_k, seen_n = [], set(), set()
     dup_url = dup_name = 0
     for title, url, sid in all_chan:
-        if not url.startswith("http"):
+        if not public_http_url(url):
             continue
         if JUNK.search(title) or JUNK.search(url):
             continue
