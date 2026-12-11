@@ -11,22 +11,22 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "lxshiguang14_金鹰",
+      "a": "lxshiguang14_金鹰",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
+      "a": "nptp_s_77dpwqy",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 0.67
+    },
+    {
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 0.67
+    },
+    {
       "a": "npniubihu_金鹰资源",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.67
-    },
-    {
-      "a": "lxshiguang14_金鹰",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
@@ -1022,22 +1022,6 @@
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（not-json/not-json）"
   },
-  "npniubihu_U酷资源風": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
-    "hit_rate": 1.0,
-    "ms": 12005,
-    "n1": 0,
-    "n2": 0,
-    "name": "牛虎·影视 • 尤酷[直连]",
-    "tested_at": 1796979777,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "unknown",
-    "why": "两次都没拿到 JSON（URLError/URLError）"
-  },
   "npniubihu_大众影视": {
     "action": "keep",
     "adult": [],
@@ -1080,22 +1064,6 @@
     ],
     "verdict": "good",
     "why": "命中率 100% / 100%，重合 0%"
-  },
-  "npniubihu_西瓜资源": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://xiguazy.tv/api.php/provide/vod/",
-    "hit_rate": 1.0,
-    "ms": 12066,
-    "n1": 0,
-    "n2": 0,
-    "name": "牛虎·西瓜资源",
-    "tested_at": 1796979779,
-    "titles1": [],
-    "titles2": [],
-    "verdict": "unknown",
-    "why": "两次都没拿到 JSON（URLError/URLError）"
   },
   "npniubihu_金鹰资源": {
     "action": "keep",
