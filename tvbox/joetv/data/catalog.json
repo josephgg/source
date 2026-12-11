@@ -1,11 +1,7 @@
 {
-<<<<<<< Updated upstream
-  "generated_at": "2026-12-11T10:00:51+0000",
-=======
-  "generated_at": "2026-12-11T18:18:03+0800",
+  "generated_at": "2026-12-11T18:25:02+0800",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
->>>>>>> Stashed changes
   "source_count": 10,
   "stats": {
     "searchable": 6,
@@ -87,7 +83,7 @@
       "latency_ms": 492,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 3,
+      "play_streak": 4,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-2db9d9d19adc",
