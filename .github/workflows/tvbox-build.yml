@@ -161,7 +161,8 @@ jobs:
       - name: 提交 JoeTV 产物
         id: joetv
         run: |
-          git add tvbox/api tvbox/joetv/data
+          # make_config.py 还会同步 index.json 的入口数量与说明，必须一起提交。
+          git add tvbox/api tvbox/joetv/data tvbox/index.json
           if git diff --cached --quiet; then
             echo "JoeTV 产物无变化"
             echo "changed=false" >> "$GITHUB_OUTPUT"
