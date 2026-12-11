@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:42:08+0000",
+  "generated_at": "2026-12-11T09:50:55+0000",
   "source_count": 10,
   "stats": {
     "searchable": 4,
@@ -33,6 +33,61 @@
     }
   ],
   "sources": [
+    {
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "name": "拾光·如意｜采集",
+      "categories": {
+        "movie": [
+          "7",
+          "6",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "20",
+          "34",
+          "45",
+          "47"
+        ],
+        "tv": [
+          "13",
+          "14",
+          "15",
+          "16",
+          "21",
+          "22",
+          "23",
+          "24",
+          "46"
+        ],
+        "anime": [
+          "29",
+          "30",
+          "31",
+          "32",
+          "33"
+        ],
+        "variety": [
+          "25",
+          "26",
+          "27",
+          "28"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 40,
+      "latency_ms": 695,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 2,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-17da8037207f",
+      "id": "s01",
+      "label": "如意",
+      "rank": 1
+    },
     {
       "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "name": "拾光·❤ikun资源",
@@ -85,13 +140,13 @@
       "latency_ms": 752,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 2,
+      "play_streak": 3,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
-      "id": "s01",
+      "id": "s02",
       "label": "ikun",
-      "rank": 1
+      "rank": 2
     },
     {
       "api": "https://360zy.com/api.php/provide/vod/",
@@ -154,13 +209,13 @@
       "latency_ms": 2543,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 31,
+      "play_streak": 32,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
-      "id": "s02",
+      "id": "s03",
       "label": "360",
-      "rank": 2
+      "rank": 3
     },
     {
       "api": "https://cf.ddngo.space/77",
@@ -187,67 +242,12 @@
       "latency_ms": 1738,
       "hit_rate": 0.0,
       "play_verdict": "ok",
-      "play_streak": 2,
+      "play_streak": 3,
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-cf.ddngo.space/77",
-      "id": "s03",
-      "label": "弹幕仓",
-      "rank": 3
-    },
-    {
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
-      "name": "拾光·如意｜采集",
-      "categories": {
-        "movie": [
-          "7",
-          "6",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12",
-          "20",
-          "34",
-          "45",
-          "47"
-        ],
-        "tv": [
-          "13",
-          "14",
-          "15",
-          "16",
-          "21",
-          "22",
-          "23",
-          "24",
-          "46"
-        ],
-        "anime": [
-          "29",
-          "30",
-          "31",
-          "32",
-          "33"
-        ],
-        "variety": [
-          "25",
-          "26",
-          "27",
-          "28"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 40,
-      "latency_ms": 695,
-      "hit_rate": 1.0,
-      "play_verdict": "ok",
-      "play_streak": 1,
-      "skip_first_line": false,
-      "no_search": false,
-      "cluster": "c-17da8037207f",
       "id": "s04",
-      "label": "如意",
+      "label": "弹幕仓",
       "rank": 4
     },
     {
