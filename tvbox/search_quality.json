@@ -1,52 +1,32 @@
 {
   "_dups": [
     {
-      "a": "npniubihu_cms_subo",
-      "b": "npniubihu_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "npniubihu_cms_subo",
+      "a": "npniubihu_金鹰资源",
       "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
-      "a": "npniubihu_cms_subo",
+      "a": "npniubihu_金鹰资源",
       "b": "lxshiguang14_金鹰",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "npniubihu_金鹰资源",
       "jaccard": 1.0
     },
     {
       "a": "lxxiaoma_红牛资源",
       "b": "lxshiguang14_金鹰",
       "jaccard": 1.0
+    },
+    {
+      "a": "npniubihu_金鹰资源",
+      "b": "nptp_s_77dpwqy",
+      "jaccard": 0.67
+    },
+    {
+      "a": "lxxiaoma_红牛资源",
+      "b": "nptp_s_77dpwqy",
+      "jaccard": 0.67
     },
     {
       "a": "lxshiguang14_金鹰",
-      "b": "npniubihu_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "npniubihu_金鹰资源",
-      "jaccard": 0.67
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxxiaoma_红牛资源",
-      "jaccard": 0.67
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 0.67
-    },
-    {
-      "a": "npniubihu_cms_subo",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
@@ -1057,52 +1037,6 @@
     "titles2": [],
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（URLError/URLError）"
-  },
-  "npniubihu_cms_subo": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://subocj.com/api.php/provide/vod/",
-    "hit_rate": 1.0,
-    "ms": 284,
-    "n1": 8,
-    "n2": 20,
-    "name": "牛虎·速播┃资源",
-    "tested_at": 1796979751,
-    "titles1": [
-      "庆余年 第二季",
-      "庆余年之风起沧州",
-      "庆余年之帝王业",
-      "庆余年之少年风流",
-      "庆余年，全世界都以为我是废物太子（庆余年之大凉太子爷）",
-      "庆余年第一季 特别版",
-      "庆余年之大赵逍遥王",
-      "庆余年 第一季"
-    ],
-    "titles2": [
-      "熊出没之神奇宝物第二季",
-      "熊出没·原始时代",
-      "熊出没·变形记",
-      "熊出没·年年有熊",
-      "熊出没之神奇宝物",
-      "熊出没第一季",
-      "熊出没·重启未来",
-      "熊出没之小小世界 第二季",
-      "熊出没 重启未来",
-      "熊出没之环球大冒险",
-      "熊出没之冬日乐翻天",
-      "熊出没之怪兽计划",
-      "熊出没·逆转时空",
-      "熊出没之小小世界",
-      "熊出没·奇幻空间",
-      "熊出没注意",
-      "熊出没之雪岭熊风",
-      "熊出没之夺宝熊兵",
-      "熊出没之年货",
-      "熊出没之熊心归来"
-    ],
-    "verdict": "good",
-    "why": "命中率 100% / 100%，重合 0%"
   },
   "npniubihu_大众影视": {
     "action": "keep",
