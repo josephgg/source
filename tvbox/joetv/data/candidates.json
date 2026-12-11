@@ -3,17 +3,17 @@
   "sites": [
     {
       "key": "s01",
-      "name": "360",
+      "name": "ikun",
       "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod/",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "searchable": 1,
       "quickSearch": 1
     },
     {
       "key": "s02",
-      "name": "ikun",
+      "name": "360",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "api": "https://360zy.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1
     },
@@ -27,6 +27,14 @@
     },
     {
       "key": "s04",
+      "name": "如意",
+      "type": 1,
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s05",
       "name": "红牛资源(切)",
       "type": 1,
       "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
@@ -34,20 +42,12 @@
       "quickSearch": 1
     },
     {
-      "key": "s05",
+      "key": "s06",
       "name": "金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod/",
       "searchable": 0,
       "quickSearch": 0
-    },
-    {
-      "key": "s06",
-      "name": "如意",
-      "type": 1,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
-      "searchable": 1,
-      "quickSearch": 1
     },
     {
       "key": "s07",
