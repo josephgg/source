@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import worker, { __test__, handle } from "../src/index.js";
+import { CATALOG } from "../data/catalog.js";
 
 const {
   encodeId,
@@ -10,6 +11,8 @@ const {
   normalizePlayLines,
   parsePayload,
   normalizeTitle,
+  yearOf,
+  resolveGroupKey,
   scoreTitle,
 } = __test__;
 
@@ -19,8 +22,33 @@ test("资源 ID 可逆且不含 URL 危险字符", () => {
     { sourceIndex: 17, id: "abc/def?x=1" },
   ];
   const id = encodeId(routes);
-  assert.match(id, /^J[A-Za-z0-9_-]+$/);
+  assert.match(id, /^K[A-Za-z0-9_-]+$/);
   assert.deepEqual(decodeId(id), routes);
+});
+
+test("旧索引资源 ID 保持兼容", () => {
+  const legacy = "J" + Buffer.from("0:12345,17:abc%2Fdef%3Fx%3D1").toString("base64url");
+  assert.deepEqual(decodeId(legacy), [
+    { sourceIndex: 0, id: "12345" },
+    { sourceIndex: 17, id: "abc/def?x=1" },
+  ]);
+});
+
+test("稳定源 key 在目录重排后仍指向原上游", () => {
+  assert.ok(CATALOG.sources.length > 1);
+  assert.ok(CATALOG.sources[0].key, "构建目录必须包含稳定 source key");
+  const original = [...CATALOG.sources];
+  const expectedKey = original[0].key;
+  const id = encodeId([{ sourceIndex: 0, id: "stable-id" }]);
+  try {
+    CATALOG.sources.reverse();
+    const decoded = decodeId(id);
+    assert.equal(decoded.length, 1);
+    assert.equal(decoded[0].sourceIndex, original.length - 1);
+    assert.equal(CATALOG.sources[decoded[0].sourceIndex].key, expectedKey);
+  } finally {
+    CATALOG.sources.splice(0, CATALOG.sources.length, ...original);
+  }
 });
 
 test("网盘页与裸中文地址被剔除", () => {
@@ -63,8 +91,40 @@ test("XML CMS 搜索响应可解析", () => {
   assert.match(data.list[0].vod_play_url, /cdn\.example\.com/);
 });
 
-test("标题归一化能合并标点差异", () => {
+test("标题归一化合并标点但保留季号", () => {
   assert.equal(normalizeTitle(" 庆余年：第二季 "), normalizeTitle("庆余年第二季"));
+  assert.notEqual(normalizeTitle("庆余年第二季"), normalizeTitle("庆余年"));
+});
+
+test("内容归并区分季号和同名年份", () => {
+  const groups = new Map();
+  const first = { name: "庆余年", year: "2019" };
+  const second = { name: "庆余年第二季", year: "2024" };
+  const firstKey = resolveGroupKey(groups, first);
+  groups.set(firstKey, first);
+  const secondKey = resolveGroupKey(groups, second);
+  groups.set(secondKey, second);
+  assert.notEqual(firstKey, secondKey, "不同季不能合并");
+  assert.equal(resolveGroupKey(groups, { name: "庆余年", year: "2019" }), firstKey);
+
+  const remake = { name: "庆余年", year: "2021" };
+  const remakeKey = resolveGroupKey(groups, remake);
+  assert.notEqual(remakeKey, firstKey, "同名不同年份不能合并");
+  groups.set(remakeKey, remake);
+  assert.equal(yearOf({ year: "2024 年" }), "2024");
+});
+
+test("缺少年份时只在候选唯一的情况下合并", () => {
+  const groups = new Map();
+  const unknownKey = resolveGroupKey(groups, { name: "测试剧", year: "" });
+  groups.set(unknownKey, { name: "测试剧" });
+  const knownKey = resolveGroupKey(groups, { name: "测试剧", year: "2024" });
+  assert.ok(groups.has(knownKey), "明确年份到达后接管唯一的无年份分组");
+  assert.equal(groups.size, 1);
+
+  groups.set(resolveGroupKey(groups, { name: "测试剧", year: "2020" }), { name: "测试剧" });
+  const ambiguous = resolveGroupKey(groups, { name: "测试剧", year: "" });
+  assert.notEqual(ambiguous, knownKey, "存在多个年份时不能猜测归属");
 });
 
 test("根路径返回状态，未知路径返回 404", async () => {
@@ -73,6 +133,9 @@ test("根路径返回状态，未知路径返回 404", async () => {
   const body = await home.json();
   assert.equal(body.name, "JoeTV");
   assert.ok(body.sources >= 1);
+  assert.ok(body.evidence_at, "健康状态必须暴露上游实测证据时间");
+  assert.ok(body.evidence_age_hours >= 0);
+  assert.equal(body.detail_budget_ms, 5000);
 
   const missing = await handle(new Request("https://joetv.example/nope"));
   assert.equal(missing.status, 404);
@@ -90,11 +153,11 @@ test("真实上游：分类、搜索、详情和播放地址", { timeout: 60000,
   const search = await (await handle(new Request(base + "?ac=videolist&wd=庆余年"))).json();
   assert.equal(search.code, 1);
   assert.ok(search.list.length > 0, "至少一个上游应返回搜索结果");
-  const names = search.list.map((x) => normalizeTitle(x.vod_name));
-  assert.equal(names.length, new Set(names).size, "聚合搜索不应出现重复片名");
+  const identities = search.list.map((x) => `${normalizeTitle(x.vod_name)}@@${x.vod_year || ""}`);
+  assert.equal(identities.length, new Set(identities).size, "同一标题与年份不应重复；不同季/年份可以并存");
 
   const first = search.list[0];
-  assert.ok(first.vod_id.startsWith("J"));
+  assert.ok(first.vod_id.startsWith("K"));
   const detail = await (await handle(new Request(base + "?ac=detail&ids=" + encodeURIComponent(first.vod_id)))).json();
   assert.equal(detail.code, 1);
   assert.ok(detail.list.length === 1);
@@ -107,7 +170,7 @@ test("真实上游：电影分类可返回列表", { timeout: 60000, skip: SKIP_
   const data = await (await handle(new Request(url))).json();
   assert.equal(data.code, 1);
   assert.ok(data.list.length > 0, "电影分类至少应有一个上游返回数据");
-  assert.ok(data.list.every((x) => String(x.vod_id).startsWith("J")));
+  assert.ok(data.list.every((x) => String(x.vod_id).startsWith("K")));
 });
 
 test("同名搜索：版本条目优先于共享前缀的其他作品", () => {
@@ -157,6 +220,31 @@ test("详情抽检：限流/超时不算坏线路，HTML 播放页才算", async
 
     globalThis.fetch = stub(new Uint8Array([0x47, 0x40, 0x11, 0x10]), 200, "video/mp2t");
     assert.equal(await probeMediaState("https://cdn.example/e/index.ts"), "ok");
+
+    let called = false;
+    globalThis.fetch = async () => { called = true; return new Response(""); };
+    assert.equal(await probeMediaState("https://cdn.example/f/index.m3u8", 0), "unknown");
+    assert.equal(called, false, "整体预算耗尽后不能再发起媒体探测");
+  } finally {
+    globalThis.fetch = orig;
+  }
+});
+
+test("冷启动慢详情受整体预算约束", { timeout: 8000 }, async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (_url, options) => new Promise((_resolve, reject) => {
+    options.signal.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+  });
+  try {
+    const id = encodeId([{ sourceIndex: 0, id: "slow-detail" }]);
+    const started = Date.now();
+    const response = await handle(new Request(
+      "https://joetv.example/api.php/provide/vod/?ac=detail&ids=" + encodeURIComponent(id),
+    ));
+    const elapsed = Date.now() - started;
+    const data = await response.json();
+    assert.equal(data.code, 0);
+    assert.ok(elapsed >= 2800 && elapsed < 5500, `详情应及时降级返回，实际 ${elapsed}ms`);
   } finally {
     globalThis.fetch = orig;
   }

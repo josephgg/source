@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-09T16:43:07+0800",
- "ts": 1796805787,
+ "generated_at": "2026-12-11T18:12:39+0800",
+ "ts": 1796983959,
  "scope": "all.json + lite.json / type=1 CMS",
  "keywords": [
   "庆余年",
@@ -311,12 +311,12 @@
     "short": 20
    },
    "browse_total": 60,
-   "latency_ms": 2543,
+   "latency_ms": 1223,
    "ok": true,
    "hit_rate": 1.0,
    "kw_overlap": 0.0,
    "searchable": true,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "6.qqqtv.top/provide/vod": {
    "lib": "6.qqqtv.top/provide/vod",
@@ -332,7 +332,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "7.qqqtv.top/provide/vod": {
    "lib": "7.qqqtv.top/provide/vod",
@@ -348,7 +348,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "911ysw.top/tianyi.php/provide/vod": {
    "lib": "911ysw.top/tianyi.php/provide/vod",
@@ -364,7 +364,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "api.foxzyapi.com/provide/vod": {
    "lib": "api.foxzyapi.com/provide/vod",
@@ -380,7 +380,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "api.niuniuzy.me/provide/vod": {
    "lib": "api.niuniuzy.me/provide/vod",
@@ -713,12 +713,12 @@
     "short": 20
    },
    "browse_total": 20,
-   "latency_ms": 412,
+   "latency_ms": 425,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "api.wsyzy.net/provide/vod": {
    "lib": "api.wsyzy.net/provide/vod",
@@ -1056,12 +1056,12 @@
     "short": 9
    },
    "browse_total": 9,
-   "latency_ms": 441,
+   "latency_ms": 483,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "api.wwzy.tv/provide/vod": {
    "lib": "api.wwzy.tv/provide/vod",
@@ -1077,7 +1077,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "api.yzzy-api.com/inc/api.php": {
    "lib": "api.yzzy-api.com/inc/api.php",
@@ -1093,7 +1093,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "banyeomni.780420.xyz:17777/api/tvbox/source/2070335664787820544?token=banye666": {
    "lib": "banyeomni.780420.xyz:17777/api/tvbox/source/2070335664787820544?token=banye666",
@@ -1109,7 +1109,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "caiji.dbzy.tv/provide/vod": {
    "lib": "caiji.dbzy.tv/provide/vod",
@@ -1125,7 +1125,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "caiji.dbzy5.com/provide/vod": {
    "lib": "caiji.dbzy5.com/provide/vod",
@@ -1141,7 +1141,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "caiji.kuaichezy.org/provide/vod": {
    "lib": "caiji.kuaichezy.org/provide/vod",
@@ -1157,7 +1157,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "caiji.maotaizy.cc/provide/vod": {
    "lib": "caiji.maotaizy.cc/provide/vod",
@@ -1467,12 +1467,228 @@
     "short": 20
    },
    "browse_total": 60,
-   "latency_ms": 1831,
+   "latency_ms": 1853,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
+  },
+  "cdn.dzzyapi.com/provide/vod": {
+   "lib": "cdn.dzzyapi.com/provide/vod",
+   "urls": [
+    "https://cdn.dzzyapi.com/api.php/provide/vod/"
+   ],
+   "aliases": 1,
+   "names": [
+    "牛虎·大众影视",
+    "影视·大众"
+   ],
+   "name": "牛虎·大众影视",
+   "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
+   "classes": 32,
+   "class_list": [
+    {
+     "type_id": "1",
+     "type_name": "电影",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "2",
+     "type_name": "电视剧",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "3",
+     "type_name": "综艺",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "4",
+     "type_name": "动漫",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "6",
+     "type_name": "剧情片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "7",
+     "type_name": "爱情片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "8",
+     "type_name": "喜剧片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "9",
+     "type_name": "恐怖片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "10",
+     "type_name": "科幻片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "11",
+     "type_name": "战争片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "12",
+     "type_name": "惊悚片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "13",
+     "type_name": "国产剧",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "14",
+     "type_name": "港台剧",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "15",
+     "type_name": "欧美剧",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "16",
+     "type_name": "日剧",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "17",
+     "type_name": "子类12",
+     "type_pid": "5"
+    },
+    {
+     "type_id": "18",
+     "type_name": "子类113",
+     "type_pid": "5"
+    },
+    {
+     "type_id": "20",
+     "type_name": "伦理",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "21",
+     "type_name": "体育",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "22",
+     "type_name": "短剧",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "23",
+     "type_name": "动画片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "24",
+     "type_name": "纪录片",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "25",
+     "type_name": "韩剧",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "26",
+     "type_name": "泰剧",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "30",
+     "type_name": "国产动漫",
+     "type_pid": "4"
+    },
+    {
+     "type_id": "31",
+     "type_name": "日本动漫",
+     "type_pid": "4"
+    },
+    {
+     "type_id": "32",
+     "type_name": "欧美动漫",
+     "type_pid": "4"
+    },
+    {
+     "type_id": "40",
+     "type_name": "动作片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "41",
+     "type_name": "犯罪片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "42",
+     "type_name": "奇幻片",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "43",
+     "type_name": "海外动漫",
+     "type_pid": "4"
+    },
+    {
+     "type_id": "44",
+     "type_name": "海外剧",
+     "type_pid": "2"
+    }
+   ],
+   "search": {
+    "庆余年": {
+     "count": 5,
+     "hit": 5,
+     "rate": 1.0,
+     "fp": "2db9d9d19adc",
+     "sample": [
+      "庆余年第二季粤语",
+      "庆余年第一季特别篇",
+      "庆余年 第二季",
+      "庆余年 第一季",
+      "庆余年之大赵逍遥王"
+     ]
+    },
+    "繁花": {
+     "count": 20,
+     "hit": 20,
+     "rate": 1.0,
+     "fp": "aa476f019e6f",
+     "sample": [
+      "情似繁花渐落",
+      "繁花落尽终是悔",
+      "繁花落尽故人殇",
+      "繁花盛意难平",
+      "旧规碎繁花开"
+     ]
+    }
+   },
+   "browse": {
+    "movie": 20,
+    "tv": 20,
+    "short": 20
+   },
+   "browse_total": 60,
+   "latency_ms": 492,
+   "ok": true,
+   "hit_rate": 1.0,
+   "kw_overlap": 0.0,
+   "searchable": true,
+   "ts": 1796983959
   },
   "cf.ddngo.space/77": {
    "lib": "cf.ddngo.space/77",
@@ -1481,7 +1697,8 @@
    ],
    "aliases": 1,
    "names": [
-    "探针·🔥弹幕仓┃腾讯B站"
+    "探针·🔥弹幕仓┃腾讯B站",
+    "动漫·仓腾讯B站"
    ],
    "name": "探针·🔥弹幕仓┃腾讯B站",
    "api": "https://cf.ddngo.space/77",
@@ -1515,32 +1732,44 @@
    ],
    "search": {
     "庆余年": {
-     "count": 0,
-     "hit": 0,
-     "rate": 0.0,
-     "fp": "da39a3ee5e6b",
-     "sample": []
+     "count": 12,
+     "hit": 12,
+     "rate": 1.0,
+     "fp": "01168d412392",
+     "sample": [
+      "庆余年第一季特别版",
+      "庆余年第二季",
+      "庆余年",
+      "庆余年 第一季",
+      "庆余年第一季 特别版"
+     ]
     },
     "繁花": {
-     "count": 0,
-     "hit": 0,
-     "rate": 0.0,
-     "fp": "da39a3ee5e6b",
-     "sample": []
+     "count": 20,
+     "hit": 20,
+     "rate": 1.0,
+     "fp": "f41be777d6fc",
+     "sample": [
+      "一路繁花相送繁花纯享版",
+      "一路繁花相送 繁花纯享版",
+      "海上繁花 峥苏夫妇篇",
+      "繁花",
+      "繁花[沪语版]"
+     ]
     }
    },
    "browse": {
-    "movie": 92,
-    "tv": 87,
+    "movie": 89,
+    "tv": 85,
     "short": 96
    },
-   "browse_total": 275,
-   "latency_ms": 1738,
+   "browse_total": 270,
+   "latency_ms": 1854,
    "ok": true,
-   "hit_rate": 0.0,
-   "kw_overlap": null,
-   "searchable": false,
-   "ts": 1796805787
+   "hit_rate": 1.0,
+   "kw_overlap": 0.0,
+   "searchable": true,
+   "ts": 1796983959
   },
   "cj.rycjapi.com/provide/vod": {
    "lib": "cj.rycjapi.com/provide/vod",
@@ -1552,246 +1781,14 @@
    "names": [
     "拾光·如意｜采集",
     "分享·💖分享如意",
-    "影视·如意"
+    "牛虎·如意资源"
    ],
    "name": "拾光·如意｜采集",
-   "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
-   "classes": 39,
-   "class_list": [
-    {
-     "type_id": "1",
-     "type_name": "电影片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "2",
-     "type_name": "连续剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "3",
-     "type_name": "综艺片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "4",
-     "type_name": "动漫片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "7",
-     "type_name": "喜剧片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "6",
-     "type_name": "动作片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "8",
-     "type_name": "爱情片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "9",
-     "type_name": "科幻片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "10",
-     "type_name": "恐怖片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "11",
-     "type_name": "剧情片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "12",
-     "type_name": "战争片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "13",
-     "type_name": "国产剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "14",
-     "type_name": "香港剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "15",
-     "type_name": "韩国剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "16",
-     "type_name": "欧美剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "20",
-     "type_name": "记录片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "21",
-     "type_name": "台湾剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "22",
-     "type_name": "日本剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "23",
-     "type_name": "海外剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "24",
-     "type_name": "泰国剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "25",
-     "type_name": "大陆综艺",
-     "type_pid": "3"
-    },
-    {
-     "type_id": "26",
-     "type_name": "港台综艺",
-     "type_pid": "3"
-    },
-    {
-     "type_id": "27",
-     "type_name": "日韩综艺",
-     "type_pid": "3"
-    },
-    {
-     "type_id": "28",
-     "type_name": "欧美综艺",
-     "type_pid": "3"
-    },
-    {
-     "type_id": "29",
-     "type_name": "国产动漫",
-     "type_pid": "4"
-    },
-    {
-     "type_id": "30",
-     "type_name": "日韩动漫",
-     "type_pid": "4"
-    },
-    {
-     "type_id": "31",
-     "type_name": "欧美动漫",
-     "type_pid": "4"
-    },
-    {
-     "type_id": "32",
-     "type_name": "港台动漫",
-     "type_pid": "4"
-    },
-    {
-     "type_id": "33",
-     "type_name": "海外动漫",
-     "type_pid": "4"
-    },
-    {
-     "type_id": "34",
-     "type_name": "伦理片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "35",
-     "type_name": "电影解说",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "36",
-     "type_name": "体育",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "37",
-     "type_name": "足球",
-     "type_pid": "36"
-    },
-    {
-     "type_id": "38",
-     "type_name": "篮球",
-     "type_pid": "36"
-    },
-    {
-     "type_id": "39",
-     "type_name": "网球",
-     "type_pid": "36"
-    },
-    {
-     "type_id": "40",
-     "type_name": "斯诺克",
-     "type_pid": "36"
-    },
-    {
-     "type_id": "45",
-     "type_name": "预告片",
-     "type_pid": "1"
-    },
-    {
-     "type_id": "46",
-     "type_name": "短剧",
-     "type_pid": "2"
-    },
-    {
-     "type_id": "47",
-     "type_name": "动画电影",
-     "type_pid": "1"
-    }
-   ],
-   "search": {
-    "庆余年": {
-     "count": 3,
-     "hit": 3,
-     "rate": 1.0,
-     "fp": "17da8037207f",
-     "sample": [
-      "庆余年之风起沧州",
-      "庆余年第二季",
-      "庆余年第一季"
-     ]
-    },
-    "繁花": {
-     "count": 20,
-     "hit": 20,
-     "rate": 1.0,
-     "fp": "395163fba5c1",
-     "sample": [
-      "卸下枷锁见繁花",
-      "繁花小店与迟来真心",
-      "繁花1990",
-      "重生八零，我和我妈共赴繁花",
-      "一路繁花2（加更版）"
-     ]
-    }
-   },
-   "browse": {
-    "movie": 20,
-    "tv": 20,
-    "short": 0
-   },
-   "browse_total": 40,
-   "latency_ms": 695,
-   "ok": true,
-   "hit_rate": 1.0,
-   "kw_overlap": 0.0,
-   "searchable": true,
-   "ts": 1796805787
+   "ok": false,
+   "classes": 0,
+   "search": {},
+   "error": "unreachable",
+   "ts": 1796983959
   },
   "ckzy.me/provide/vod": {
    "lib": "ckzy.me/provide/vod",
@@ -1839,12 +1836,12 @@
     "short": 0
    },
    "browse_total": 0,
-   "latency_ms": 434,
+   "latency_ms": 446,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "collect.wolongzy.cc/provide/vod": {
    "lib": "collect.wolongzy.cc/provide/vod",
@@ -1860,7 +1857,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "collect.wolongzyw.com/provide/vod": {
    "lib": "collect.wolongzyw.com/provide/vod",
@@ -1897,12 +1894,12 @@
     "short": 0
    },
    "browse_total": 0,
-   "latency_ms": 1019,
+   "latency_ms": 1030,
    "ok": false,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "haiwaikan.com/provide/vod": {
    "lib": "haiwaikan.com/provide/vod",
@@ -1918,7 +1915,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "hongniuzy2.com/provide/vod": {
    "lib": "hongniuzy2.com/provide/vod",
@@ -2188,12 +2185,12 @@
     "short": 0
    },
    "browse_total": 2,
-   "latency_ms": 375,
+   "latency_ms": 382,
    "ok": true,
    "hit_rate": 1.0,
    "kw_overlap": 0.0,
    "searchable": true,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "huawei8.live/provide/vod": {
    "lib": "huawei8.live/provide/vod",
@@ -2209,7 +2206,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "ikunzyapi.com/provide/vod": {
    "lib": "ikunzyapi.com/provide/vod",
@@ -2527,12 +2524,287 @@
     "short": 0
    },
    "browse_total": 40,
-   "latency_ms": 752,
+   "latency_ms": 841,
    "ok": true,
    "hit_rate": 1.0,
    "kw_overlap": 0.0,
    "searchable": true,
-   "ts": 1796805787
+   "ts": 1796983959
+  },
+  "jinyingzy.com/provide/vod": {
+   "lib": "jinyingzy.com/provide/vod",
+   "urls": [
+    "http://jinyingzy.com/provide/vod"
+   ],
+   "aliases": 1,
+   "names": [
+    "牛虎·金鹰资源(切)"
+   ],
+   "name": "牛虎·金鹰资源(切)",
+   "api": "http://jinyingzy.com/provide/vod",
+   "classes": 44,
+   "class_list": [
+    {
+     "type_id": "1",
+     "type_name": "电视剧",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "2",
+     "type_name": "电影",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "3",
+     "type_name": "欧美剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "4",
+     "type_name": "香港剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "5",
+     "type_name": "韩剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "6",
+     "type_name": "日剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "7",
+     "type_name": "马泰剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "8",
+     "type_name": "伦理片",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "9",
+     "type_name": "动作片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "10",
+     "type_name": "爱情片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "11",
+     "type_name": "喜剧片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "12",
+     "type_name": "科幻片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "13",
+     "type_name": "恐怖片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "14",
+     "type_name": "剧情片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "15",
+     "type_name": "战争片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "16",
+     "type_name": "记录片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "17",
+     "type_name": "动漫",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "20",
+     "type_name": "内地剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "23",
+     "type_name": "动画片",
+     "type_pid": "2"
+    },
+    {
+     "type_id": "24",
+     "type_name": "中国动漫",
+     "type_pid": "17"
+    },
+    {
+     "type_id": "25",
+     "type_name": "日本动漫",
+     "type_pid": "17"
+    },
+    {
+     "type_id": "26",
+     "type_name": "欧美动漫",
+     "type_pid": "17"
+    },
+    {
+     "type_id": "27",
+     "type_name": "综艺",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "28",
+     "type_name": "台湾剧",
+     "type_pid": "1"
+    },
+    {
+     "type_id": "29",
+     "type_name": "体育赛事",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "30",
+     "type_name": "短剧",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "31",
+     "type_name": "预告片",
+     "type_pid": "0"
+    },
+    {
+     "type_id": "32",
+     "type_name": "足球",
+     "type_pid": "29"
+    },
+    {
+     "type_id": "33",
+     "type_name": "篮球",
+     "type_pid": "29"
+    },
+    {
+     "type_id": "34",
+     "type_name": "台球",
+     "type_pid": "29"
+    },
+    {
+     "type_id": "35",
+     "type_name": "其他赛事",
+     "type_pid": "29"
+    },
+    {
+     "type_id": "36",
+     "type_name": "大陆综艺",
+     "type_pid": "27"
+    },
+    {
+     "type_id": "37",
+     "type_name": "日韩综艺",
+     "type_pid": "27"
+    },
+    {
+     "type_id": "38",
+     "type_name": "港台综艺",
+     "type_pid": "27"
+    },
+    {
+     "type_id": "39",
+     "type_name": "欧美综艺",
+     "type_pid": "27"
+    },
+    {
+     "type_id": "40",
+     "type_name": "古装仙侠",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "41",
+     "type_name": "现代都市",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "42",
+     "type_name": "穿越年代",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "43",
+     "type_name": "言情总裁",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "44",
+     "type_name": "重生民国",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "45",
+     "type_name": "反转爽剧",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "46",
+     "type_name": "脑洞悬疑",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "47",
+     "type_name": "擦边短剧",
+     "type_pid": "30"
+    },
+    {
+     "type_id": "48",
+     "type_name": "AI漫剧",
+     "type_pid": "30"
+    }
+   ],
+   "search": {
+    "庆余年": {
+     "count": 8,
+     "hit": 8,
+     "rate": 1.0,
+     "fp": "1ceb5b8275f1",
+     "sample": [
+      "庆余年 第二季",
+      "庆余年之风起沧州",
+      "庆余年之帝王业",
+      "庆余年之少年风流",
+      "庆余年，全世界都以为我是废物太子（庆余年之大凉太子爷）"
+     ]
+    },
+    "繁花": {
+     "count": 20,
+     "hit": 20,
+     "rate": 1.0,
+     "fp": "300929b79c9a",
+     "sample": [
+      "嫡女医心：逆袭繁花",
+      "繁花照春晚",
+      "她说繁花已落幕（AI短剧）",
+      "一路繁花",
+      "繁花烬处，恩断义绝"
+     ]
+    }
+   },
+   "browse": {
+    "movie": 20,
+    "tv": 20,
+    "short": 20
+   },
+   "browse_total": 60,
+   "latency_ms": 433,
+   "ok": true,
+   "hit_rate": 1.0,
+   "kw_overlap": 0.0,
+   "searchable": true,
+   "ts": 1796983959
   },
   "json.heimuer.xyz/provide/vod": {
    "lib": "json.heimuer.xyz/provide/vod",
@@ -2548,7 +2820,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "json02.heimuer.xyz/provide/vod": {
    "lib": "json02.heimuer.xyz/provide/vod",
@@ -2566,7 +2838,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "jyzyapi.com/provide/vod": {
    "lib": "jyzyapi.com/provide/vod",
@@ -2836,12 +3108,12 @@
     "short": 20
    },
    "browse_total": 60,
-   "latency_ms": 465,
+   "latency_ms": 422,
    "ok": true,
    "hit_rate": 1.0,
    "kw_overlap": 0.0,
    "searchable": true,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "kuaikan-api.com/provide/vod": {
    "lib": "kuaikan-api.com/provide/vod",
@@ -2857,7 +3129,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "m3u8.apiyhzy.com/provide/vod": {
    "lib": "m3u8.apiyhzy.com/provide/vod",
@@ -2873,7 +3145,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "m3u8.tiankongapi.com/provide/vod": {
    "lib": "m3u8.tiankongapi.com/provide/vod",
@@ -2889,7 +3161,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "mtzy.me/provide/vod": {
    "lib": "mtzy.me/provide/vod",
@@ -2905,7 +3177,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "mv.wogg.link/mv/vod": {
    "lib": "mv.wogg.link/mv/vod",
@@ -2921,7 +3193,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "oknnews.com/provide/vod": {
    "lib": "oknnews.com/provide/vod",
@@ -2937,7 +3209,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "p2100.net/provide/vod": {
    "lib": "p2100.net/provide/vod",
@@ -2953,7 +3225,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "php.doube.eu.org/spider/php/%E7%94%B5%E5%BD%B1%E5%A4%A9%E5%A0%82.php": {
    "lib": "php.doube.eu.org/spider/php/%E7%94%B5%E5%BD%B1%E5%A4%A9%E5%A0%82.php",
@@ -2969,7 +3241,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "py.doube.eu.org/v2/spider?site=6b5899d243816bacb8712de7ab6ceb89": {
    "lib": "py.doube.eu.org/v2/spider?site=6b5899d243816bacb8712de7ab6ceb89",
@@ -2985,7 +3257,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "sdzyapi.com/provide/vod": {
    "lib": "sdzyapi.com/provide/vod",
@@ -3321,12 +3593,12 @@
     "short": 1
    },
    "browse_total": 1,
-   "latency_ms": 416,
+   "latency_ms": 429,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "suoniapi.com/provide/vod": {
    "lib": "suoniapi.com/provide/vod",
@@ -3346,7 +3618,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "tyyszy.com/provide/vod": {
    "lib": "tyyszy.com/provide/vod",
@@ -3581,12 +3853,12 @@
     "short": 0
    },
    "browse_total": 0,
-   "latency_ms": 358,
+   "latency_ms": 421,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "tyyszyapi.com/provide/vod": {
    "lib": "tyyszyapi.com/provide/vod",
@@ -3819,12 +4091,12 @@
     "short": 0
    },
    "browse_total": 0,
-   "latency_ms": 417,
+   "latency_ms": 458,
    "ok": true,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "video.adminqt.cn/provide/vod": {
    "lib": "video.adminqt.cn/provide/vod",
@@ -3840,7 +4112,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "xn--ihqu10cn4c.xn--v4q818bf34b.com/api/yyutx.php": {
    "lib": "xn--ihqu10cn4c.xn--v4q818bf34b.com/api/yyutx.php",
@@ -3877,12 +4149,12 @@
     "short": 0
    },
    "browse_total": 0,
-   "latency_ms": 526,
+   "latency_ms": 533,
    "ok": false,
    "hit_rate": 0.0,
    "kw_overlap": null,
    "searchable": false,
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "xzcjz.com/provide/vod": {
    "lib": "xzcjz.com/provide/vod",
@@ -3898,7 +4170,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "yayazy2.com/provide/vod": {
    "lib": "yayazy2.com/provide/vod",
@@ -3910,333 +4182,11 @@
     "拾光·丫丫｜采集"
    ],
    "name": "拾光·丫丫｜采集",
-   "api": "https://yayazy2.com/api.php/provide/vod/",
-   "classes": 59,
-   "class_list": [
-    {
-     "type_id": "1",
-     "type_name": "电影",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "2",
-     "type_name": "电视剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "3",
-     "type_name": "综艺",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "4",
-     "type_name": "动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "6",
-     "type_name": "动作片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "7",
-     "type_name": "喜剧片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "8",
-     "type_name": "爱情片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "9",
-     "type_name": "科幻片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "10",
-     "type_name": "恐怖片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "11",
-     "type_name": "剧情片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "12",
-     "type_name": "战争片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "13",
-     "type_name": "国产剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "14",
-     "type_name": "欧美剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "15",
-     "type_name": "韩剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "16",
-     "type_name": "日剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "17",
-     "type_name": "港剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "18",
-     "type_name": "台剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "19",
-     "type_name": "泰剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "20",
-     "type_name": "纪录片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "23",
-     "type_name": "海外剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "25",
-     "type_name": "大陆综艺",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "26",
-     "type_name": "日韩综艺",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "27",
-     "type_name": "港台综艺",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "28",
-     "type_name": "欧美综艺",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "29",
-     "type_name": "国产动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "30",
-     "type_name": "日韩动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "31",
-     "type_name": "欧美动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "39",
-     "type_name": "动画片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "44",
-     "type_name": "港台动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "45",
-     "type_name": "海外动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "47",
-     "type_name": "演唱会",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "48",
-     "type_name": "体育赛事",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "49",
-     "type_name": "篮球",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "50",
-     "type_name": "足球",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "51",
-     "type_name": "预告片",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "52",
-     "type_name": "斯诺克",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "53",
-     "type_name": "影视解说",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "54",
-     "type_name": "爽文短剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "55",
-     "type_name": "伦理",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "56",
-     "type_name": "港台三级",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "57",
-     "type_name": "韩国伦理",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "58",
-     "type_name": "西方伦理",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "59",
-     "type_name": "日本伦理",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "60",
-     "type_name": "两性课堂",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "61",
-     "type_name": "写真热舞",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "62",
-     "type_name": "4K电影",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "63",
-     "type_name": "有声动漫",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "64",
-     "type_name": "女频恋爱",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "65",
-     "type_name": "反转爽剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "66",
-     "type_name": "古装仙侠",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "67",
-     "type_name": "年代穿越",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "68",
-     "type_name": "脑洞悬疑",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "69",
-     "type_name": "现代都市",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "70",
-     "type_name": "邵氏电影",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "71",
-     "type_name": "Netflix电影",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "72",
-     "type_name": "Netflix自制剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "73",
-     "type_name": "擦边短剧",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "74",
-     "type_name": "科普学习",
-     "type_pid": "0"
-    },
-    {
-     "type_id": "75",
-     "type_name": "漫剧",
-     "type_pid": "0"
-    }
-   ],
-   "search": {
-    "庆余年": {
-     "count": 0,
-     "hit": 0,
-     "rate": 0.0,
-     "fp": "da39a3ee5e6b",
-     "sample": []
-    },
-    "繁花": {
-     "count": 0,
-     "hit": 0,
-     "rate": 0.0,
-     "fp": "da39a3ee5e6b",
-     "sample": []
-    }
-   },
-   "browse": {
-    "movie": 0,
-    "tv": 0,
-    "short": 20
-   },
-   "browse_total": 20,
-   "latency_ms": 552,
-   "ok": true,
-   "hit_rate": 0.0,
-   "kw_overlap": null,
-   "searchable": false,
-   "ts": 1796805787
+   "ok": false,
+   "classes": 0,
+   "search": {},
+   "error": "unreachable",
+   "ts": 1796983959
   },
   "ys.cxkjg.cn/api/provide/vod": {
    "lib": "ys.cxkjg.cn/api/provide/vod",
@@ -4252,7 +4202,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/aigua1.php": {
    "lib": "zhangqun1818.serv00.net/aigua1.php",
@@ -4268,7 +4218,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/js.php": {
    "lib": "zhangqun1818.serv00.net/js.php",
@@ -4284,7 +4234,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/php.php": {
    "lib": "zhangqun1818.serv00.net/php.php",
@@ -4300,7 +4250,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/py.php": {
    "lib": "zhangqun1818.serv00.net/py.php",
@@ -4316,7 +4266,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/yt/yt0021.php": {
    "lib": "zhangqun1818.serv00.net/yt/yt0021.php",
@@ -4332,7 +4282,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/ytlb.php": {
    "lib": "zhangqun1818.serv00.net/ytlb.php",
@@ -4348,7 +4298,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/ytlb1.php": {
    "lib": "zhangqun1818.serv00.net/ytlb1.php",
@@ -4364,7 +4314,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/zh/2242.php": {
    "lib": "zhangqun1818.serv00.net/zh/2242.php",
@@ -4380,7 +4330,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/zh/2243.php": {
    "lib": "zhangqun1818.serv00.net/zh/2243.php",
@@ -4396,7 +4346,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zhangqun1818.serv00.net/zh/yt/2243.php": {
    "lib": "zhangqun1818.serv00.net/zh/yt/2243.php",
@@ -4412,7 +4362,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   },
   "zy.xiaomaomi.cc/provide/vod": {
    "lib": "zy.xiaomaomi.cc/provide/vod",
@@ -4428,7 +4378,7 @@
    "classes": 0,
    "search": {},
    "error": "unreachable",
-   "ts": 1796805787
+   "ts": 1796983959
   }
  }
 }

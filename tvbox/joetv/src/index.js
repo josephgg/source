@@ -20,6 +20,10 @@ const MAX_LINES_PER_SOURCE = 3;
 // 到达预算就先回已经拿到的结果，慢源下次再补。
 const SEARCH_BUDGET_MS = 2800;
 const CATEGORY_BUDGET_MS = 3200;
+// 详情是「上游详情 + 媒体抽检」两阶段，不能只给单源设置超时而没有整体预算。
+// 快速源先返回；超过预算的慢源不阻塞本次点击，失败详情也不会写入长缓存。
+const DETAIL_FETCH_BUDGET_MS = 3000;
+const DETAIL_TOTAL_BUDGET_MS = 5000;
 const CACHE_SECONDS = 60;
 const UA = "Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 JoeTV/1.0";
 
@@ -386,14 +390,43 @@ function normalizeItem(raw, source, sourceIndex) {
 function normalizeTitle(value) {
   return cleanText(value)
     .toLowerCase()
-    .replace(/[\s·:：\-—_.,，。!！?？'"“”‘’()[\]【】《》/\\]+/g, "")
-    .replace(/第[一二三四五六七八九十\d]+季$/, "");
+    .replace(/[\s·:：\-—_.,，。!！?？'"“”‘’()[\]【】《》/\\]+/g, "");
 }
 
 function titleKey(item) {
-  // 不同上游经常只有一部分带年份；按名称合并能避免同片重复出现。
-  // 真正的同名不同版本仍可由多线路之间的年份信息区分，不丢内容。
+  // 季号属于内容身份，不能在归并时删掉，否则不同季的资源 ID 和线路会混在一起。
   return normalizeTitle(item.name);
+}
+
+function yearOf(item) {
+  return asString(item?.year).match(/(?:19|20)\d{2}/)?.[0] || "";
+}
+
+function resolveGroupKey(groups, item) {
+  const title = titleKey(item);
+  const year = yearOf(item);
+  const prefix = `${title}@@`;
+  const unknown = `${prefix}`;
+  const exact = `${prefix}${year}`;
+  if (groups.has(exact)) return exact;
+
+  const knownYears = [...groups.keys()].filter((key) =>
+    key.startsWith(prefix) && key !== unknown,
+  );
+  if (year) {
+    // 先到的是无年份条目、随后只出现一个明确年份时，可以安全接管原分组；
+    // 已存在其他年份时则独立成组，绝不能把同名翻拍或多个年份合并。
+    if (groups.has(unknown) && knownYears.length === 0) {
+      const group = groups.get(unknown);
+      groups.delete(unknown);
+      groups.set(exact, group);
+      return exact;
+    }
+    return exact;
+  }
+  // 缺少年份的条目只在候选年份唯一时合并；存在多个年份时保留独立分组，
+  // 宁可少去重，也不能把线路挂到无法判断的年份上。
+  return knownYears.length === 1 ? knownYears[0] : unknown;
 }
 
 // 关键词后面紧跟这些词，说明是同一部片的版本条目（「繁花 普通话」「繁花 沪语版」），
@@ -421,20 +454,33 @@ function scoreTitle(item, keyword) {
   return 0;
 }
 
+function sourceRouteKey(index) {
+  return CATALOG.sources[index]?.key || `i${index}`;
+}
+
+function sourceIndexForKey(key) {
+  const index = CATALOG.sources.findIndex((source, i) => (source.key || `i${i}`) === key);
+  if (index >= 0) return index;
+  // 无 key 的旧目录及离线测试仍可按索引回退；新目录全部使用内容稳定的 key。
+  const fallback = key.match(/^i(\d+)$/);
+  return fallback ? Number(fallback[1]) : -1;
+}
+
 function encodeId(routes) {
   const text = routes
     .slice(0, MAX_DETAIL_ROUTES)
-    .map((r) => `${r.sourceIndex}:${encodeURIComponent(r.id)}`)
+    .map((r) => `${sourceRouteKey(r.sourceIndex)}:${encodeURIComponent(r.id)}`)
     .join(",");
   const bytes = new TextEncoder().encode(text);
   let binary = "";
   for (const b of bytes) binary += String.fromCharCode(b);
-  return "J" + btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return "K" + btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
 }
 
 function decodeId(value) {
   const text = asString(value).trim();
-  if (!text.startsWith("J")) return [];
+  const version = text[0];
+  if (!["J", "K"].includes(version)) return [];
   try {
     const b64 = text.slice(1).replace(/-/g, "+").replace(/_/g, "/");
     const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
@@ -446,8 +492,10 @@ function decodeId(value) {
       .map((part) => {
         const mark = part.indexOf(":");
         if (mark <= 0) return null;
+        const sourceKey = part.slice(0, mark);
+        const sourceIndex = version === "J" ? Number(sourceKey) : sourceIndexForKey(sourceKey);
         return {
-          sourceIndex: Number(part.slice(0, mark)),
+          sourceIndex,
           id: decodeURIComponent(part.slice(mark + 1)),
         };
       })
@@ -520,9 +568,10 @@ function normalizePlayLines(item, source) {
   return lines;
 }
 
-async function fetchHead(url, maxBytes = 4096) {
+async function fetchHead(url, maxBytes = 4096, timeoutMs = 3500) {
+  if (timeoutMs <= 0) return null;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3500);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
       headers: { "User-Agent": UA, Range: `bytes=0-${Math.max(31, maxBytes - 1)}` },
@@ -571,8 +620,8 @@ function looksLikeHtml(probe) {
 //   unknown = 探测失败（超时、403、CDN 限流、空响应体），内容未知
 // 早先把 unknown 和 bad 一并丢弃，结果是同一部片第一次点「暂不可用」、
 // 再点一次又正常 —— 限流误杀被用户读成「不稳定」，代价比多一条可疑线路更大。
-async function probeMediaState(url) {
-  const probe = await fetchHead(url, 8192);
+async function probeMediaState(url, timeoutMs = 3500) {
+  const probe = await fetchHead(url, 8192, timeoutMs);
   if (!probe) return "unknown";
   if (probe.head.includes("#EXTM3U")) return "ok";
   if (isDirectMedia(probe)) return "ok";
@@ -627,7 +676,7 @@ async function search(keyword, page) {
     for (const raw of result.items) {
       const item = normalizeItem(raw, result.source, sources.indexOf(result.source));
       if (!item) continue;
-      const key = titleKey(item);
+      const key = resolveGroupKey(groups, item);
       let group = groups.get(key);
       if (!group) {
         group = {
@@ -699,7 +748,7 @@ async function category(typeId, page) {
     for (const raw of result.items) {
       const item = normalizeItem(raw, result.source, sourceIndex);
       if (!item || !categoryMatches(typeId, item, allowedIds)) continue;
-      const key = titleKey(item);
+      const key = resolveGroupKey(groups, item);
       let group = groups.get(key);
       if (!group) {
         group = {
@@ -740,8 +789,9 @@ async function category(typeId, page) {
 
 async function detail(routeList) {
   if (!routeList.length) return emptyResult("无效的资源 ID");
+  const started = Date.now();
   const ordered = rankRoutes(routeList, CATALOG.sources);
-  const results = await mapLimit(ordered, MAX_DETAIL_ROUTES, (route) => {
+  const results = await fanout(ordered, DETAIL_FETCH_BUDGET_MS, (route) => {
     const source = sourceByIndex(route.sourceIndex);
     if (!source) return Promise.resolve({ ok: false, source: null, items: [] });
     return fetchUpstream(source, { ac: "detail", ids: route.id });
@@ -798,7 +848,8 @@ async function detail(routeList) {
   const checked = await mapLimit(lines, 8, async (line) => {
     const first = line.episodes[0];
     const url = first.slice(first.indexOf("$") + 1);
-    return { line, state: await probeMediaState(url) };
+    const remaining = Math.max(0, DETAIL_TOTAL_BUDGET_MS - (Date.now() - started));
+    return { line, state: await probeMediaState(url, remaining) };
   });
   const confirmedLines = checked.filter((x) => x.state === "ok").map((x) => x.line);
   const unprovenLines = checked.filter((x) => x.state === "unknown").map((x) => x.line);
@@ -896,12 +947,17 @@ export async function handle(request, ctx = null) {
     return jsonResponse({
       code: 1,
       name: "JoeTV",
-      version: "1.1",
+      version: "1.2",
       sources: CATALOG.source_count,
       searchable: CATALOG.stats?.searchable ?? null,
       browse_only: CATALOG.stats?.browse_only ?? null,
       clusters: CATALOG.stats?.clusters ?? null,
       generated_at: CATALOG.generated_at,
+      evidence_at: CATALOG.evidence_at || null,
+      evidence_age_hours: CATALOG.evidence_ts
+        ? Math.max(0, Math.round((Date.now() / 1000 - CATALOG.evidence_ts) / 360) / 10)
+        : null,
+      detail_budget_ms: DETAIL_TOTAL_BUDGET_MS,
       endpoint: `${url.origin}/api.php/provide/vod/`,
     });
   }
@@ -974,6 +1030,8 @@ export const __test__ = {
   parsePayload,
   normalizeTitle,
   titleKey,
+  yearOf,
+  resolveGroupKey,
   scoreTitle,
   probeMediaState,
   rankRoutes,

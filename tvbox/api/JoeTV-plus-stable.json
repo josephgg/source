@@ -711,14 +711,14 @@
       "timeout": 20
     },
     {
-      "key": "npniubihu_大众影视",
-      "name": "影视·大众",
+      "key": "lxshiguang1_如意采集资源",
+      "name": "影视·如意",
       "type": 1,
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "playerType": 1,
       "searchable": 1,
-      "quickSearch": 1,
       "changeable": 1,
-      "jar": "https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261209/6c06/0X0/easy12.09.png;md5;1c169bc3ea15f0f09425ccf883bff015"
+      "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar"
     }
   ]
 }

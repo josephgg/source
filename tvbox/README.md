@@ -464,7 +464,7 @@ python tools/probe_play.py --all --write       # 写 play_health.json
 https://joetv-joe.pages.dev/api.php/provide/vod/
 ```
 
-Worker 跑在 Cloudflare Pages（`dist/_worker.js` 高级模式），只中转 JSON、不碰视频流。搜索时并发查全部可搜上游、按片名归一化去重；分类按 `t=` 扇出后二次校验 `type_name`；详情把同名资源的多条上游路由合并成多线路，返回前对每条线路首地址做一次 `HEAD`/`#EXTM3U` 探测。
+Worker 跑在 Cloudflare Pages（`dist/_worker.js` 高级模式），只中转 JSON、不碰视频流。搜索时并发查全部可搜上游，按片名去重但保留季号和年份边界，避免不同季或同名翻拍混合线路；分类按 `t=` 扇出后二次校验 `type_name`；详情只合并同一内容的上游路由，返回前对每条线路首地址做一次 `HEAD`/`#EXTM3U` 探测。详情上游请求预算 3 秒、含媒体抽检的总预算 5 秒，慢源不再无限拖住冷启动。资源 ID 使用由归一化接口生成的稳定源 key，目录重排后仍指向原上游，同时兼容旧索引格式。
 
 ### 只能聚合 CMS，不能聚合规则站
 
@@ -500,9 +500,9 @@ node E:/wb_tmp/wr/node_modules/wrangler/bin/wrangler.js pages deploy dist --proj
 python tools/verify_online.py             # 6. 线上验收：健康、逐源、搜索排序、详情线路、六类覆盖
 ```
 
-线上自检入口：`/health`（源数量、可搜/可浏览/簇数）、`/diag?wd=繁花`（逐源耗时与条数）。
+线上自检入口：`/health`（源数量、可搜/可浏览/簇数、目录生成时间、`evidence_at` 实测证据时间、证据年龄与详情预算）、`/diag?wd=繁花`（逐源耗时与条数）。`generated_at` 只表示目录打包时间，不代表上游刚刚完成实测。
 
-`api/JoeTV-plus-stable.json` 是兼容旧地址的 JoeTV 单站配置，与 `api/JoeTV.json` 等价；日常直接用 `api/JoeTV.json` 一个地址即可。
+`api/JoeTV-plus-stable.json` 由 `make_config.py` 生成，包含 JoeTV 单站和尚未被聚合的精选补充，入口数随本轮目录变化；日常直接用 `api/JoeTV.json` 一个地址即可。
 
 ## 已知限制
 

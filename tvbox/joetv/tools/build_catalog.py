@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -83,7 +84,7 @@ def endpoint_base(api: str) -> str:
 
 TAG_WORDS = {
     "分享", "拾光", "探针", "老刘", "老刘备", "小马", "云镜", "欧歌", "天微", "香雅",
-    "菜妮丝", "摸鱼儿", "潇洒", "小盒4K", "小盒仓", "PG", "OK",
+    "菜妮丝", "摸鱼儿", "潇洒", "小盒4K", "小盒仓", "PG", "OK", "牛虎",
 }
 TYPE_WORDS = {"影视", "动漫", "采集", "资源", "4K", "高清"}
 
@@ -242,6 +243,8 @@ def main() -> int:
         rows.append(
             {
                 "lib": lib,
+                # 资源 ID 在客户端会跨部署保留，不能用随排序变化的数组位置标识上游。
+                "key": "src-" + hashlib.sha256(lib.encode("utf-8")).hexdigest()[:12],
                 "api": api,
                 "name": rec.get("name") or lib,
                 "categories": categories,
@@ -274,6 +277,11 @@ def main() -> int:
 
     data = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        # generated_at 只表示目录打包时间；上游可用性的真实证据时间单独暴露，
+        # 避免 CI 反复读取旧 live.json 时把旧实测包装成“刚刚检查”。
+        "evidence_at": live.get("generated_at") or time.strftime(
+            "%Y-%m-%dT%H:%M:%S%z", time.localtime(float(live.get("ts") or 0))),
+        "evidence_ts": int(live.get("ts") or 0),
         "source_count": len(rows),
         "stats": {
             "searchable": sum(1 for r in rows if not r["no_search"]),
