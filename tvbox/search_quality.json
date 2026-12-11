@@ -6,38 +6,33 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "npniubihu_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "npniubihu_cms_subo",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "npniubihu_金鹰资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
-      "b": "npniubihu_cms_subo",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxshiguang14_金鹰",
+      "a": "npniubihu_cms_subo",
       "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
-      "a": "nptp_s_77dpwqy",
+      "a": "npniubihu_cms_subo",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxxiaoma_红牛资源",
       "b": "npniubihu_金鹰资源",
-      "jaccard": 0.67
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxxiaoma_红牛资源",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxshiguang14_金鹰",
+      "b": "npniubihu_金鹰资源",
+      "jaccard": 1.0
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "npniubihu_cms_subo",
+      "b": "npniubihu_金鹰资源",
       "jaccard": 0.67
     },
     {
@@ -46,7 +41,12 @@
       "jaccard": 0.67
     },
     {
-      "a": "lxshiguang14_金鹰",
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 0.67
+    },
+    {
+      "a": "npniubihu_cms_subo",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
@@ -1208,25 +1208,6 @@
     ],
     "verdict": "good",
     "why": "命中率 100% / 100%，重合 0%"
-  },
-  "npqist_xkyk_4k_pan": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://xkykmovie.com/api/maccms",
-    "hit_rate": 1.0,
-    "ms": 720,
-    "n1": 2,
-    "n2": 0,
-    "name": "qist·影视 • 星光4K[直连]",
-    "tested_at": 1796979752,
-    "titles1": [
-      "庆余年第二季",
-      "庆余年 第一季"
-    ],
-    "titles2": [],
-    "verdict": "ok",
-    "why": "命中率 100% / 0%，重合 0%"
   },
   "nptp_s_77dpwqy": {
     "action": "keep",
