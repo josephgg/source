@@ -11,14 +11,9 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxshiguang14_金鹰",
-      "b": "lxxiaoma_红牛资源",
+      "a": "lxxiaoma_红牛资源",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 1.0
-    },
-    {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxxiaoma_红牛资源",
-      "jaccard": 0.67
     },
     {
       "a": "nptp_s_77dpwqy",
@@ -27,6 +22,11 @@
     },
     {
       "a": "npniubihu_金鹰资源",
+      "b": "nptp_s_77dpwqy",
+      "jaccard": 0.67
+    },
+    {
+      "a": "lxxiaoma_红牛资源",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.67
     }
