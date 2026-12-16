@@ -1,8 +1,8 @@
 {
   "_dups": [
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "npniubihu_金鹰资源",
+      "a": "npniubihu_金鹰资源",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
@@ -17,11 +17,11 @@
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "npniubihu_金鹰资源",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 0.73
     },
     {
-      "a": "lxxiaoma_红牛资源",
+      "a": "npniubihu_金鹰资源",
       "b": "nptp_s_77dpwqy",
       "jaccard": 0.73
     },
