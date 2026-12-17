@@ -1,15 +1,37 @@
 {
- "generated_at": "2026-12-17 01:23:52",
+ "generated_at": "2026-12-17 07:57:59",
  "tested_at": 1797470632,
  "scope": "all.json",
  "summary": {
+  "unverifiable": 2797,
   "ok": 1044,
-  "unverifiable": 2796,
   "dead": 729,
   "weak": 413
  },
  "hard_dead": 677,
  "sites": [
+  {
+   "key": "lxshiguang19_XfdjAmns",
+   "name": "拾光·🎬欢喜短剧",
+   "api": "csp_XfdjAmns",
+   "sig": "b5d0e54118383adc",
+   "kind": "csp",
+   "jar": "OK",
+   "jar_b": 22979,
+   "ext": "空",
+   "shape": "空",
+   "home": "-",
+   "home_ms": 2109,
+   "home_url": "",
+   "search": "-",
+   "sel": "-",
+   "level": "unverifiable",
+   "why": "ext 为空，目标站写在 jar 内",
+   "tested_at": 1797494279,
+   "tested_at_str": "2026-12-17 07:57:59",
+   "dead_streak": 0,
+   "ok_streak": 0
+  },
   {
    "key": "laoliu_zxzj",
    "name": "老刘·🍊┃在线┃外剧",
