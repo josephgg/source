@@ -1,23 +1,13 @@
 {
   "_dups": [
     {
-      "a": "npniubihu_金鹰资源",
-      "b": "lxxiaoma_红牛资源",
-      "jaccard": 1.0
-    },
-    {
-      "a": "npniubihu_金鹰资源",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 1.0
-    },
-    {
-      "a": "npniubihu_金鹰资源",
-      "b": "lxshiguang14_极速",
-      "jaccard": 1.0
-    },
-    {
       "a": "lxxiaoma_红牛资源",
-      "b": "lxshiguang14_极速",
+      "b": "npniubihu_金鹰资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxshiguang14_金鹰",
+      "b": "npniubihu_金鹰资源",
       "jaccard": 1.0
     },
     {
@@ -26,8 +16,18 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxshiguang14_金鹰",
-      "b": "lxshiguang14_极速",
+      "a": "lxshiguang14_极速",
+      "b": "npniubihu_金鹰资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxshiguang14_极速",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "lxshiguang14_极速",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 1.0
     },
     {
@@ -46,8 +46,8 @@
       "jaccard": 0.73
     },
     {
-      "a": "nptp_s_77dpwqy",
-      "b": "lxshiguang14_极速",
+      "a": "lxshiguang14_极速",
+      "b": "nptp_s_77dpwqy",
       "jaccard": 0.73
     }
   ],
@@ -786,6 +786,176 @@
     "titles2": [],
     "verdict": "unknown",
     "why": "两次都没拿到 JSON（URLError/URLError）"
+  },
+  "lxshiguang54_php集合": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/php.php",
+    "hit_rate": 1.0,
+    "ms": 643,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·php集合",
+    "tested_at": 1797519283,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（http502/http502）"
+  },
+  "lxshiguang54_python集合": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/py.php",
+    "hit_rate": 1.0,
+    "ms": 619,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·python集合",
+    "tested_at": 1797519283,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（http502/http502）"
+  },
+  "lxshiguang54_影视文件播放": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/zh/2242.php",
+    "hit_rate": 1.0,
+    "ms": 12494,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·影视文件播放",
+    "tested_at": 1797519295,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（TimeoutError/http502）"
+  },
+  "lxshiguang54_服务器油管": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/yt/yt0021.php",
+    "hit_rate": 1.0,
+    "ms": 12492,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·服务器油管",
+    "tested_at": 1797519295,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（TimeoutError/http502）"
+  },
+  "lxshiguang54_油管播放列表1": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/ytlb.php",
+    "hit_rate": 1.0,
+    "ms": 644,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·油管播放列表1",
+    "tested_at": 1797519283,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（http502/http502）"
+  },
+  "lxshiguang54_油管播放列表2": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/ytlb1.php",
+    "hit_rate": 1.0,
+    "ms": 12492,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·油管播放列表2",
+    "tested_at": 1797519295,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（TimeoutError/http502）"
+  },
+  "lxshiguang54_油管清单播放": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/zh/yt/2243.php",
+    "hit_rate": 1.0,
+    "ms": 633,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·油管清单播放",
+    "tested_at": 1797519283,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（http502/http502）"
+  },
+  "lxshiguang54_清单播放": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/zh/2243.php",
+    "hit_rate": 1.0,
+    "ms": 634,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·清单播放",
+    "tested_at": 1797519283,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（http502/http502）"
+  },
+  "lxshiguang54_爱瓜TV": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://zhangqun1818.serv00.net/aigua1.php",
+    "hit_rate": 1.0,
+    "ms": 12492,
+    "n1": 0,
+    "n2": 0,
+    "name": "拾光·爱瓜TV",
+    "tested_at": 1797519295,
+    "titles1": [],
+    "titles2": [],
+    "verdict": "unknown",
+    "why": "两次都没拿到 JSON（TimeoutError/http502）"
+  },
+  "lxshiguang8_pansou": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://so.yinpai.xyz/wanpan.php?type=quark%7Cuc%7Cbaidu%7Ctianyi%7Cxunlei%7C123",
+    "hit_rate": 1.0,
+    "ms": 4318,
+    "n1": 4,
+    "n2": 4,
+    "name": "拾光·盘搜|集合",
+    "tested_at": 1797519289,
+    "titles1": [
+      "庆余年",
+      "庆余年",
+      "庆余年",
+      "庆余年"
+    ],
+    "titles2": [
+      "熊出没",
+      "熊出没",
+      "熊出没",
+      "熊出没"
+    ],
+    "verdict": "good",
+    "why": "命中率 100% / 100%，重合 0%"
   },
   "lxxhz4k_初恋资源": {
     "action": "disable",
