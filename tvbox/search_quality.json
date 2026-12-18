@@ -6,28 +6,28 @@
       "jaccard": 1.0
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 1.0
-    },
-    {
       "a": "lxshiguang14_金鹰",
       "b": "npniubihu_金鹰资源",
       "jaccard": 1.0
     },
     {
-      "a": "npniubihu_金鹰资源",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.73
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "nptp_s_77dpwqy",
-      "jaccard": 0.73
-    },
-    {
       "a": "lxshiguang14_金鹰",
-      "b": "nptp_s_77dpwqy",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "nptp_s_77dpwqy",
+      "b": "npniubihu_金鹰资源",
+      "jaccard": 0.73
+    },
+    {
+      "a": "nptp_s_77dpwqy",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 0.73
+    },
+    {
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 0.73
     }
   ],
@@ -227,11 +227,11 @@
     "adult_n": 0,
     "api": "https://cj.yayazy.net/api.php/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 251,
+    "ms": 192,
     "n1": 0,
     "n2": 0,
     "name": "拾光·鸭鸭 | 采集",
-    "tested_at": 1797494275,
+    "tested_at": 1797604565,
     "titles1": [],
     "titles2": [],
     "verdict": "unknown",
