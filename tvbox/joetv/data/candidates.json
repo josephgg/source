@@ -11,17 +11,17 @@
     },
     {
       "key": "s02",
-      "name": "弹幕仓",
+      "name": "ikun",
       "type": 1,
-      "api": "https://cf.ddngo.space/77",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "searchable": 1,
       "quickSearch": 1
     },
     {
       "key": "s03",
-      "name": "ikun",
+      "name": "弹幕仓",
       "type": 1,
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+      "api": "https://cf.ddngo.space/77",
       "searchable": 1,
       "quickSearch": 1
     },

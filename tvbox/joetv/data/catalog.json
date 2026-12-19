@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T23:26:31+0000",
+  "generated_at": "2026-12-19T07:22:55+0000",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
   "source_count": 10,
@@ -92,40 +92,6 @@
       "rank": 1
     },
     {
-      "key": "src-ebfcbaa4ef38",
-      "api": "https://cf.ddngo.space/77",
-      "name": "探针·🔥弹幕仓┃腾讯B站",
-      "categories": {
-        "movie": [
-          "1"
-        ],
-        "tv": [
-          "3"
-        ],
-        "anime": [
-          "2"
-        ],
-        "variety": [
-          "5"
-        ],
-        "short": [
-          "4"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 270,
-      "latency_ms": 1854,
-      "hit_rate": 1.0,
-      "play_verdict": "ok",
-      "play_streak": 17,
-      "skip_first_line": false,
-      "no_search": false,
-      "cluster": "c-01168d412392",
-      "id": "s02",
-      "label": "弹幕仓",
-      "rank": 2
-    },
-    {
       "key": "src-383ce4b52df7",
       "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
       "name": "拾光·❤ikun资源",
@@ -178,12 +144,46 @@
       "latency_ms": 841,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 1,
+      "play_streak": 2,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
-      "id": "s03",
+      "id": "s02",
       "label": "ikun",
+      "rank": 2
+    },
+    {
+      "key": "src-ebfcbaa4ef38",
+      "api": "https://cf.ddngo.space/77",
+      "name": "探针·🔥弹幕仓┃腾讯B站",
+      "categories": {
+        "movie": [
+          "1"
+        ],
+        "tv": [
+          "3"
+        ],
+        "anime": [
+          "2"
+        ],
+        "variety": [
+          "5"
+        ],
+        "short": [
+          "4"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 270,
+      "latency_ms": 1854,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 18,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-01168d412392",
+      "id": "s03",
+      "label": "弹幕仓",
       "rank": 3
     },
     {
