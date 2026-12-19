@@ -31,8 +31,8 @@
       "jaccard": 1.0
     },
     {
-      "a": "npysc_jyzy",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "npysc_jyzy",
       "jaccard": 0.73
     },
     {
@@ -42,12 +42,12 @@
     },
     {
       "a": "nptp_s_77dpwqy",
-      "b": "lxshiguang14_金鹰",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 0.73
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 0.73
     }
   ],
@@ -247,11 +247,11 @@
     "adult_n": 0,
     "api": "https://cj.yayazy.net/api.php/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 192,
+    "ms": 225,
     "n1": 0,
     "n2": 0,
     "name": "拾光·鸭鸭 | 采集",
-    "tested_at": 1797604565,
+    "tested_at": 1797720127,
     "titles1": [],
     "titles2": [],
     "verdict": "unknown",
@@ -1345,38 +1345,6 @@
       "熊出没之怪兽计划2",
       "熊出没之怪兽计划",
       "熊出没之丛林总动员"
-    ],
-    "verdict": "good",
-    "why": "命中率 100% / 100%，重合 0%"
-  },
-  "npysc_zy360": {
-    "action": "keep",
-    "adult": [],
-    "adult_n": 0,
-    "api": "https://360zy5.com/api.php/provide/vod/",
-    "hit_rate": 1.0,
-    "ms": 902,
-    "n1": 3,
-    "n2": 11,
-    "name": "云镜·360资源",
-    "tested_at": 1797664712,
-    "titles1": [
-      "庆余年第二季",
-      "庆余年第一季特别版",
-      "庆余年第一季"
-    ],
-    "titles2": [
-      "熊出没之神奇宝物第二季",
-      "熊出没·年年有熊",
-      "熊出没之神奇宝物",
-      "熊出没·原始时代",
-      "熊出没·狂野大陆",
-      "熊出没·重启未来—抢先版",
-      "熊出没合集",
-      "熊出没·变形记",
-      "熊出没·逆转时空",
-      "熊出没注意",
-      "熊出没·伴我熊芯"
     ],
     "verdict": "good",
     "why": "命中率 100% / 100%，重合 0%"
