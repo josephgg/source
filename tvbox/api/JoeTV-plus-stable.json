@@ -57,11 +57,6 @@
       "url": "https://jx.m3u8.tv/jiexi/?url="
     },
     {
-      "name": "Json轮询",
-      "type": 2,
-      "url": "Sequence"
-    },
-    {
       "name": "冰豆",
       "type": 0,
       "url": "https://bd.jx.cn/?url=",
@@ -77,9 +72,9 @@
       "url": "https://jx.m3u8.pw/?url="
     },
     {
-      "name": "xmflv",
-      "type": 0,
-      "url": "https://jx.xmflv.com/?url="
+      "name": "Json轮询",
+      "type": 2,
+      "url": "Sequence"
     },
     {
       "name": "淘片",
@@ -102,14 +97,14 @@
       }
     },
     {
-      "name": "解析聚合",
-      "type": 3,
-      "url": "Demo"
-    },
-    {
       "name": "CK",
       "type": 0,
       "url": "https://www.ckplayer.vip/jiexi/?url="
+    },
+    {
+      "name": "xmflv",
+      "type": 0,
+      "url": "https://jx.xmflv.com/?url="
     },
     {
       "name": "七七",
@@ -227,6 +222,11 @@
           "YuMi-vip"
         ]
       }
+    },
+    {
+      "name": "解析聚合",
+      "type": 3,
+      "url": "Demo"
     },
     {
       "name": "365",
