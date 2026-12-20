@@ -1,53 +1,53 @@
 {
   "_dups": [
     {
-      "a": "npniubihu_金鹰资源",
-      "b": "npysc_jyzy",
-      "jaccard": 1.0
-    },
-    {
-      "a": "npniubihu_金鹰资源",
-      "b": "lxshiguang14_金鹰",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
-      "b": "npysc_jyzy",
-      "jaccard": 1.0
-    },
-    {
-      "a": "lxxiaoma_红牛资源",
+      "a": "npysc_jyzy",
       "b": "npniubihu_金鹰资源",
       "jaccard": 1.0
     },
     {
-      "a": "lxxiaoma_红牛资源",
+      "a": "npysc_jyzy",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "npysc_jyzy",
+      "b": "lxshiguang14_金鹰",
+      "jaccard": 1.0
+    },
+    {
+      "a": "npniubihu_金鹰资源",
+      "b": "lxxiaoma_红牛资源",
+      "jaccard": 1.0
+    },
+    {
+      "a": "npniubihu_金鹰资源",
       "b": "lxshiguang14_金鹰",
       "jaccard": 1.0
     },
     {
       "a": "lxshiguang14_金鹰",
-      "b": "npysc_jyzy",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 1.0
     },
     {
-      "a": "npysc_jyzy",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "npysc_jyzy",
       "jaccard": 0.73
     },
     {
-      "a": "npniubihu_金鹰资源",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "npniubihu_金鹰资源",
       "jaccard": 0.73
     },
     {
-      "a": "lxxiaoma_红牛资源",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "lxxiaoma_红牛资源",
       "jaccard": 0.73
     },
     {
-      "a": "lxshiguang14_金鹰",
-      "b": "nptp_s_77dpwqy",
+      "a": "nptp_s_77dpwqy",
+      "b": "lxshiguang14_金鹰",
       "jaccard": 0.73
     }
   ],
@@ -247,11 +247,11 @@
     "adult_n": 0,
     "api": "https://cj.yayazy.net/api.php/provide/vod/",
     "hit_rate": 1.0,
-    "ms": 225,
+    "ms": 231,
     "n1": 0,
     "n2": 0,
     "name": "拾光·鸭鸭 | 采集",
-    "tested_at": 1797720127,
+    "tested_at": 1797807570,
     "titles1": [],
     "titles2": [],
     "verdict": "unknown",
@@ -626,6 +626,32 @@
     ],
     "verdict": "ok",
     "why": "命中率 0% / 100%，重合 0%"
+  },
+  "lxshiguang8_pansou": {
+    "action": "keep",
+    "adult": [],
+    "adult_n": 0,
+    "api": "http://so.yinpai.xyz/wanpan.php?type=quark%7Cuc%7Cbaidu%7Ctianyi%7Cxunlei%7C123",
+    "hit_rate": 1.0,
+    "ms": 892,
+    "n1": 4,
+    "n2": 4,
+    "name": "拾光·盘搜|集合",
+    "tested_at": 1797807573,
+    "titles1": [
+      "庆余年",
+      "庆余年",
+      "庆余年",
+      "庆余年"
+    ],
+    "titles2": [
+      "熊出没",
+      "熊出没",
+      "熊出没",
+      "熊出没"
+    ],
+    "verdict": "good",
+    "why": "命中率 100% / 100%，重合 0%"
   },
   "lxxhz4k_初恋资源": {
     "action": "disable",
