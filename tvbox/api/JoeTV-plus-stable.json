@@ -1,7 +1,7 @@
 {
   "spider": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
   "wallpaper": "https://cdn.jsdelivr.net/gh/josephgg/source@main/tvbox/assets/wallpaper.webp",
-  "notice": "数据源更新 12月20日",
+  "notice": "数据源更新 12月21日",
   "parses": [
     {
       "name": "Web聚合",
@@ -77,6 +77,11 @@
       "url": "https://jx.m3u8.pw/?url="
     },
     {
+      "name": "xmflv",
+      "type": 0,
+      "url": "https://jx.xmflv.com/?url="
+    },
+    {
       "name": "淘片",
       "type": 0,
       "url": "https://jx.yparse.com/index.php?url=",
@@ -105,11 +110,6 @@
       "name": "CK",
       "type": 0,
       "url": "https://www.ckplayer.vip/jiexi/?url="
-    },
-    {
-      "name": "xmflv",
-      "type": 0,
-      "url": "https://jx.xmflv.com/?url="
     },
     {
       "name": "七七",
