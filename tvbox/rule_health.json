@@ -1,15 +1,37 @@
 {
- "generated_at": "2026-12-22 02:03:35",
+ "generated_at": "2026-12-22 08:29:18",
  "tested_at": 1797905015,
  "scope": "all.json",
  "summary": {
+  "unverifiable": 2748,
   "ok": 1079,
-  "unverifiable": 2747,
   "weak": 405,
   "dead": 790
  },
  "hard_dead": 694,
  "sites": [
+  {
+   "key": "npqist_赏月动漫",
+   "name": "qist·赏月 • 动漫",
+   "api": "csp_AnimeTsukimi",
+   "sig": "347f148626cd9738",
+   "kind": "csp",
+   "jar": "OK/md5错",
+   "jar_b": 1765652,
+   "ext": "空",
+   "shape": "空",
+   "home": "-",
+   "home_ms": 178,
+   "home_url": "",
+   "search": "-",
+   "sel": "-",
+   "level": "unverifiable",
+   "why": "ext 为空，目标站写在 jar 内",
+   "tested_at": 1797928158,
+   "tested_at_str": "2026-12-22 08:29:18",
+   "dead_streak": 0,
+   "ok_streak": 0
+  },
   {
    "key": "laoliu_zxzj",
    "name": "老刘·🍊┃在线┃外剧",
