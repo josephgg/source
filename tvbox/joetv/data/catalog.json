@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:15:34+0000",
+  "generated_at": "2026-12-24T00:04:58+0000",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
   "source_count": 10,
@@ -35,6 +35,53 @@
     }
   ],
   "sources": [
+    {
+      "key": "src-5d4eb4850515",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "name": "小马·红牛资源(切)",
+      "categories": {
+        "movie": [
+          "1"
+        ],
+        "tv": [
+          "2",
+          "15"
+        ],
+        "anime": [
+          "4",
+          "20",
+          "36",
+          "37",
+          "38"
+        ],
+        "variety": [
+          "3",
+          "39",
+          "40",
+          "41",
+          "42"
+        ],
+        "short": [
+          "30",
+          "50"
+        ],
+        "documentary": [
+          "19"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 2,
+      "latency_ms": 382,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 5,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s01",
+      "label": "红牛资源(切)",
+      "rank": 1
+    },
     {
       "key": "src-be984248f05c",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
@@ -87,9 +134,9 @@
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-2db9d9d19adc",
-      "id": "s01",
+      "id": "s02",
       "label": "大众影视",
-      "rank": 1
+      "rank": 2
     },
     {
       "key": "src-ebfcbaa4ef38",
@@ -117,60 +164,74 @@
       "latency_ms": 1854,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 28,
+      "play_streak": 29,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
-      "id": "s02",
+      "id": "s03",
       "label": "弹幕仓",
-      "rank": 2
+      "rank": 3
     },
     {
-      "key": "src-5d4eb4850515",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
-      "name": "小马·红牛资源(切)",
+      "key": "src-e88f2eb71e48",
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "name": "拾光·金鹰 | 采集",
       "categories": {
         "movie": [
-          "1"
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "23"
         ],
         "tv": [
-          "2",
-          "15"
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "20",
+          "28"
         ],
         "anime": [
-          "4",
-          "20",
-          "36",
-          "37",
-          "38"
+          "24",
+          "25",
+          "26"
         ],
         "variety": [
-          "3",
-          "39",
-          "40",
-          "41",
-          "42"
+          "36",
+          "37",
+          "38",
+          "39"
         ],
         "short": [
-          "30",
-          "50"
-        ],
-        "documentary": [
-          "19"
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48"
         ]
       },
-      "searchable": true,
-      "browse_total": 2,
-      "latency_ms": 382,
+      "searchable": false,
+      "browse_total": 60,
+      "latency_ms": 422,
       "hit_rate": 1.0,
-      "play_verdict": "ok_secondary",
-      "play_streak": 0,
-      "skip_first_line": true,
-      "no_search": false,
+      "play_verdict": "ok",
+      "play_streak": 7,
+      "skip_first_line": false,
+      "no_search": true,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s03",
-      "label": "红牛资源(切)",
-      "rank": 3
+      "id": "s04",
+      "label": "金鹰",
+      "rank": 4
     },
     {
       "key": "src-6615d4570139",
@@ -229,69 +290,8 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s04",
-      "label": "金鹰资源(切)",
-      "rank": 4
-    },
-    {
-      "key": "src-e88f2eb71e48",
-      "api": "https://jyzyapi.com/api.php/provide/vod/",
-      "name": "拾光·金鹰 | 采集",
-      "categories": {
-        "movie": [
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "23"
-        ],
-        "tv": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "20",
-          "28"
-        ],
-        "anime": [
-          "24",
-          "25",
-          "26"
-        ],
-        "variety": [
-          "36",
-          "37",
-          "38",
-          "39"
-        ],
-        "short": [
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48"
-        ]
-      },
-      "searchable": false,
-      "browse_total": 60,
-      "latency_ms": 422,
-      "hit_rate": 1.0,
-      "play_verdict": "ok_secondary",
-      "play_streak": 0,
-      "skip_first_line": true,
-      "no_search": true,
-      "cluster": "c-1ceb5b8275f1",
       "id": "s05",
-      "label": "金鹰",
+      "label": "金鹰资源(切)",
       "rank": 5
     },
     {

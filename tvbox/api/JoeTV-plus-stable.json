@@ -1,7 +1,7 @@
 {
   "spider": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
   "wallpaper": "https://cdn.jsdelivr.net/gh/josephgg/source@main/tvbox/assets/wallpaper.webp",
-  "notice": "数据源更新 12月23日",
+  "notice": "数据源更新 12月24日",
   "parses": [
     {
       "name": "Web聚合",
@@ -507,9 +507,9 @@
       "url": "https://h5.freejson.xyz/player/?url="
     },
     {
-      "name": "parwix",
+      "name": "ikun",
       "type": 0,
-      "url": "https://jx.parwix.com:4433/player/?url="
+      "url": "https://jx.hls.one/?url="
     }
   ],
   "flags": [
