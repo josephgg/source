@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T08:12:18+0000",
+  "generated_at": "2026-12-25T00:02:39+0000",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
   "source_count": 10,
@@ -117,7 +117,7 @@
       "latency_ms": 1854,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 30,
+      "play_streak": 31,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
@@ -234,67 +234,6 @@
       "rank": 4
     },
     {
-      "key": "src-e88f2eb71e48",
-      "api": "https://jyzyapi.com/api.php/provide/vod/",
-      "name": "拾光·金鹰 | 采集",
-      "categories": {
-        "movie": [
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "23"
-        ],
-        "tv": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "20",
-          "28"
-        ],
-        "anime": [
-          "24",
-          "25",
-          "26"
-        ],
-        "variety": [
-          "36",
-          "37",
-          "38",
-          "39"
-        ],
-        "short": [
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48"
-        ]
-      },
-      "searchable": false,
-      "browse_total": 60,
-      "latency_ms": 422,
-      "hit_rate": 1.0,
-      "play_verdict": "ok_secondary",
-      "play_streak": 0,
-      "skip_first_line": true,
-      "no_search": true,
-      "cluster": "c-1ceb5b8275f1",
-      "id": "s05",
-      "label": "金鹰",
-      "rank": 5
-    },
-    {
       "key": "src-fe7b58f44714",
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
       "name": "拾光·牛牛｜采集",
@@ -342,9 +281,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-api.niuniuzy.me/provide/vod",
-      "id": "s06",
+      "id": "s05",
       "label": "牛牛",
-      "rank": 6
+      "rank": 5
     },
     {
       "key": "src-2f4090be57d2",
@@ -394,9 +333,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-api.wsyzy.net/provide/vod",
-      "id": "s07",
+      "id": "s06",
       "label": "纯净",
-      "rank": 7
+      "rank": 6
     },
     {
       "key": "src-632eeef87802",
@@ -461,9 +400,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-caiji.maotaizy.cc/provide/vod",
-      "id": "s08",
+      "id": "s07",
       "label": "茅台",
-      "rank": 8
+      "rank": 7
     },
     {
       "key": "src-383ce4b52df7",
@@ -522,9 +461,9 @@
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
-      "id": "s09",
+      "id": "s08",
       "label": "ikun",
-      "rank": 9
+      "rank": 8
     },
     {
       "key": "src-06ac92f49f67",
@@ -592,8 +531,69 @@
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
-      "id": "s10",
+      "id": "s09",
       "label": "360",
+      "rank": 9
+    },
+    {
+      "key": "src-e88f2eb71e48",
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "name": "拾光·金鹰 | 采集",
+      "categories": {
+        "movie": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "23"
+        ],
+        "tv": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "20",
+          "28"
+        ],
+        "anime": [
+          "24",
+          "25",
+          "26"
+        ],
+        "variety": [
+          "36",
+          "37",
+          "38",
+          "39"
+        ],
+        "short": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48"
+        ]
+      },
+      "searchable": false,
+      "browse_total": 60,
+      "latency_ms": 422,
+      "hit_rate": 1.0,
+      "play_verdict": "direct_invalid",
+      "play_streak": 0,
+      "skip_first_line": false,
+      "no_search": true,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s10",
+      "label": "金鹰",
       "rank": 10
     }
   ]

@@ -1,7 +1,7 @@
 {
   "spider": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar;md5;dffec63fb83a2b31b8606bd4bf6bead9",
   "wallpaper": "https://cdn.jsdelivr.net/gh/josephgg/source@main/tvbox/assets/wallpaper.webp",
-  "notice": "数据源更新 12月24日",
+  "notice": "数据源更新 12月25日",
   "parses": [
     {
       "name": "Web聚合",
@@ -107,16 +107,6 @@
       "url": "https://www.ckplayer.vip/jiexi/?url="
     },
     {
-      "name": "-咸鱼-",
-      "type": 0,
-      "url": "https://jx.xymp4.cc/?url=",
-      "ext": {
-        "header": {
-          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.3124.68"
-        }
-      }
-    },
-    {
       "name": "七七",
       "type": 0,
       "url": "https://jx.77flv.cc/?url=",
@@ -127,11 +117,6 @@
       }
     },
     {
-      "name": "二",
-      "type": 1,
-      "url": "http://110.42.7.182:880/api/?key=7e84f07dc78fbb3406d64a1ab7d966b3&url="
-    },
-    {
       "name": "夜幕",
       "type": 0,
       "url": "https://yemu.xyz/?url=",
@@ -140,6 +125,26 @@
           "user-agent": "Mozilla/5.0 (Linux; Android 13; V2049A Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Mobile Safari/537.36"
         }
       }
+    },
+    {
+      "name": "-咸鱼-",
+      "type": 0,
+      "url": "https://jx.xymp4.cc/?url=",
+      "ext": {
+        "header": {
+          "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36 Edg/134.0.3124.68"
+        }
+      }
+    },
+    {
+      "name": "Json并发",
+      "type": 2,
+      "url": "Parallel"
+    },
+    {
+      "name": "二",
+      "type": 1,
+      "url": "http://110.42.7.182:880/api/?key=7e84f07dc78fbb3406d64a1ab7d966b3&url="
     },
     {
       "name": "小",
@@ -190,11 +195,6 @@
           "YuMi-vip"
         ]
       }
-    },
-    {
-      "name": "Json并发",
-      "type": 2,
-      "url": "Parallel"
     },
     {
       "name": "优选",
@@ -561,6 +561,9 @@
     "FeiYun",
     "feiyun",
     "飞云",
+    "HG独家云",
+    "hgapp",
+    "hgvip",
     "duoduozy",
     "xinluan",
     "tgqp",
@@ -685,26 +688,6 @@
       "searchable": 1,
       "changeable": 1,
       "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar"
-    },
-    {
-      "key": "nptp_s_wsyzy",
-      "name": "影视·无损云",
-      "type": 1,
-      "api": "https://cf.ddngo.space/wsy",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filter": 1,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/10/31/272e922132480799981a031067b6d722.jpg"
-    },
-    {
-      "key": "nptp_s_d8d52255b1",
-      "name": "影视·金鹰",
-      "type": 1,
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filter": 1,
-      "jar": "http://oss4liview.moji.com/thd_file/2026/10/31/272e922132480799981a031067b6d722.jpg"
     }
   ]
 }
