@@ -27,14 +27,6 @@
     },
     {
       "key": "s04",
-      "name": "金鹰资源(切)",
-      "type": 1,
-      "api": "http://jinyingzy.com/provide/vod",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s05",
       "name": "金鹰",
       "type": 1,
       "api": "https://jyzyapi.com/api.php/provide/vod/",
@@ -42,7 +34,7 @@
       "quickSearch": 0
     },
     {
-      "key": "s06",
+      "key": "s05",
       "name": "牛牛",
       "type": 1,
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
@@ -50,7 +42,7 @@
       "quickSearch": 0
     },
     {
-      "key": "s07",
+      "key": "s06",
       "name": "纯净",
       "type": 1,
       "api": "https://api.wsyzy.net/api.php/provide/vod/",
@@ -58,12 +50,20 @@
       "quickSearch": 0
     },
     {
-      "key": "s08",
+      "key": "s07",
       "name": "茅台",
       "type": 1,
       "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/",
       "searchable": 0,
       "quickSearch": 0
+    },
+    {
+      "key": "s08",
+      "name": "金鹰资源(切)",
+      "type": 1,
+      "api": "http://jinyingzy.com/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1
     },
     {
       "key": "s09",

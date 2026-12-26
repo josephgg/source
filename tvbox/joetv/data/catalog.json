@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:49:18+0000",
+  "generated_at": "2026-12-26T08:06:27+0000",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
   "source_count": 10,
@@ -83,7 +83,7 @@
       "latency_ms": 492,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 28,
+      "play_streak": 29,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-2db9d9d19adc",
@@ -117,7 +117,7 @@
       "latency_ms": 1854,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 33,
+      "play_streak": 34,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
@@ -171,67 +171,6 @@
       "id": "s03",
       "label": "红牛资源(切)",
       "rank": 3
-    },
-    {
-      "key": "src-6615d4570139",
-      "api": "http://jinyingzy.com/provide/vod",
-      "name": "牛虎·金鹰资源(切)",
-      "categories": {
-        "movie": [
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "23"
-        ],
-        "tv": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "20",
-          "28"
-        ],
-        "anime": [
-          "24",
-          "25",
-          "26"
-        ],
-        "variety": [
-          "36",
-          "37",
-          "38",
-          "39"
-        ],
-        "short": [
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 60,
-      "latency_ms": 433,
-      "hit_rate": 1.0,
-      "play_verdict": "ok_secondary",
-      "play_streak": 0,
-      "skip_first_line": true,
-      "no_search": false,
-      "cluster": "c-1ceb5b8275f1",
-      "id": "s04",
-      "label": "金鹰资源(切)",
-      "rank": 4
     },
     {
       "key": "src-e88f2eb71e48",
@@ -290,9 +229,9 @@
       "skip_first_line": true,
       "no_search": true,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s05",
+      "id": "s04",
       "label": "金鹰",
-      "rank": 5
+      "rank": 4
     },
     {
       "key": "src-fe7b58f44714",
@@ -342,9 +281,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-api.niuniuzy.me/provide/vod",
-      "id": "s06",
+      "id": "s05",
       "label": "牛牛",
-      "rank": 6
+      "rank": 5
     },
     {
       "key": "src-2f4090be57d2",
@@ -394,9 +333,9 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-api.wsyzy.net/provide/vod",
-      "id": "s07",
+      "id": "s06",
       "label": "纯净",
-      "rank": 7
+      "rank": 6
     },
     {
       "key": "src-632eeef87802",
@@ -461,8 +400,69 @@
       "skip_first_line": false,
       "no_search": true,
       "cluster": "solo-caiji.maotaizy.cc/provide/vod",
-      "id": "s08",
+      "id": "s07",
       "label": "茅台",
+      "rank": 7
+    },
+    {
+      "key": "src-6615d4570139",
+      "api": "http://jinyingzy.com/provide/vod",
+      "name": "牛虎·金鹰资源(切)",
+      "categories": {
+        "movie": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "23"
+        ],
+        "tv": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "20",
+          "28"
+        ],
+        "anime": [
+          "24",
+          "25",
+          "26"
+        ],
+        "variety": [
+          "36",
+          "37",
+          "38",
+          "39"
+        ],
+        "short": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 60,
+      "latency_ms": 433,
+      "hit_rate": 1.0,
+      "play_verdict": "direct_invalid",
+      "play_streak": 0,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s08",
+      "label": "金鹰资源(切)",
       "rank": 8
     },
     {
