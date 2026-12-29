@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:21:23+0000",
+  "generated_at": "2026-12-29T02:57:27+0000",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
   "source_count": 10,
@@ -83,7 +83,7 @@
       "latency_ms": 492,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 33,
+      "play_streak": 34,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-2db9d9d19adc",
@@ -117,13 +117,74 @@
       "latency_ms": 1854,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 38,
+      "play_streak": 39,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
       "id": "s02",
       "label": "弹幕仓",
       "rank": 2
+    },
+    {
+      "key": "src-e88f2eb71e48",
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "name": "拾光·金鹰 | 采集",
+      "categories": {
+        "movie": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "23"
+        ],
+        "tv": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "20",
+          "28"
+        ],
+        "anime": [
+          "24",
+          "25",
+          "26"
+        ],
+        "variety": [
+          "36",
+          "37",
+          "38",
+          "39"
+        ],
+        "short": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48"
+        ]
+      },
+      "searchable": false,
+      "browse_total": 60,
+      "latency_ms": 422,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 0,
+      "skip_first_line": false,
+      "no_search": true,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s03",
+      "label": "金鹰",
+      "rank": 3
     },
     {
       "key": "src-5d4eb4850515",
@@ -168,9 +229,9 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s03",
+      "id": "s04",
       "label": "红牛资源(切)",
-      "rank": 3
+      "rank": 4
     },
     {
       "key": "src-6615d4570139",
@@ -229,69 +290,8 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s04",
-      "label": "金鹰资源(切)",
-      "rank": 4
-    },
-    {
-      "key": "src-e88f2eb71e48",
-      "api": "https://jyzyapi.com/api.php/provide/vod/",
-      "name": "拾光·金鹰 | 采集",
-      "categories": {
-        "movie": [
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "23"
-        ],
-        "tv": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "20",
-          "28"
-        ],
-        "anime": [
-          "24",
-          "25",
-          "26"
-        ],
-        "variety": [
-          "36",
-          "37",
-          "38",
-          "39"
-        ],
-        "short": [
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48"
-        ]
-      },
-      "searchable": false,
-      "browse_total": 60,
-      "latency_ms": 422,
-      "hit_rate": 1.0,
-      "play_verdict": "ok_secondary",
-      "play_streak": 0,
-      "skip_first_line": true,
-      "no_search": true,
-      "cluster": "c-1ceb5b8275f1",
       "id": "s05",
-      "label": "金鹰",
+      "label": "金鹰资源(切)",
       "rank": 5
     },
     {
