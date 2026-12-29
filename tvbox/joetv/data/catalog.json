@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:57:27+0000",
+  "generated_at": "2026-12-29T16:13:31+0000",
   "evidence_at": "2026-12-11T18:12:39+0800",
   "evidence_ts": 1796983959,
   "source_count": 10,
@@ -35,6 +35,53 @@
     }
   ],
   "sources": [
+    {
+      "key": "src-5d4eb4850515",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "name": "小马·红牛资源(切)",
+      "categories": {
+        "movie": [
+          "1"
+        ],
+        "tv": [
+          "2",
+          "15"
+        ],
+        "anime": [
+          "4",
+          "20",
+          "36",
+          "37",
+          "38"
+        ],
+        "variety": [
+          "3",
+          "39",
+          "40",
+          "41",
+          "42"
+        ],
+        "short": [
+          "30",
+          "50"
+        ],
+        "documentary": [
+          "19"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 2,
+      "latency_ms": 382,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 6,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-1ceb5b8275f1",
+      "id": "s01",
+      "label": "红牛资源(切)",
+      "rank": 1
+    },
     {
       "key": "src-be984248f05c",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
@@ -83,13 +130,13 @@
       "latency_ms": 492,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 34,
+      "play_streak": 35,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-2db9d9d19adc",
-      "id": "s01",
+      "id": "s02",
       "label": "大众影视",
-      "rank": 1
+      "rank": 2
     },
     {
       "key": "src-ebfcbaa4ef38",
@@ -117,13 +164,13 @@
       "latency_ms": 1854,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 39,
+      "play_streak": 40,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-01168d412392",
-      "id": "s02",
+      "id": "s03",
       "label": "弹幕仓",
-      "rank": 2
+      "rank": 3
     },
     {
       "key": "src-e88f2eb71e48",
@@ -178,59 +225,12 @@
       "latency_ms": 422,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 0,
+      "play_streak": 1,
       "skip_first_line": false,
       "no_search": true,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s03",
-      "label": "金鹰",
-      "rank": 3
-    },
-    {
-      "key": "src-5d4eb4850515",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
-      "name": "小马·红牛资源(切)",
-      "categories": {
-        "movie": [
-          "1"
-        ],
-        "tv": [
-          "2",
-          "15"
-        ],
-        "anime": [
-          "4",
-          "20",
-          "36",
-          "37",
-          "38"
-        ],
-        "variety": [
-          "3",
-          "39",
-          "40",
-          "41",
-          "42"
-        ],
-        "short": [
-          "30",
-          "50"
-        ],
-        "documentary": [
-          "19"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 2,
-      "latency_ms": 382,
-      "hit_rate": 1.0,
-      "play_verdict": "ok_secondary",
-      "play_streak": 0,
-      "skip_first_line": true,
-      "no_search": false,
-      "cluster": "c-1ceb5b8275f1",
       "id": "s04",
-      "label": "红牛资源(切)",
+      "label": "金鹰",
       "rank": 4
     },
     {
