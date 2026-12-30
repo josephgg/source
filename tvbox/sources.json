@@ -508,6 +508,86 @@
       "enabled": true,
       "timeout": 40,
       "note": "2026-12-11 核验：jsm.json 当日更新，js.json + 0826.json 合集；152 站中本轮指纹去重前有 23 个未收录 CMS 入口。规则站仍需本仓连续两轮体检。"
+    },
+    {
+      "id": "np-inliang",
+      "name": "Inliang 自建综合",
+      "tag": "自建",
+      "url": "https://raw.githubusercontent.com/Inliang/tvbox/main/zijian-full.json",
+      "priority": 152,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：仓库当日推送（48★），zijian-full.json 509 站（zijian.json 为精简子集，不重复接入）；指纹去重前贡献 125 个未收录 CMS 入口。"
+    },
+    {
+      "id": "np-taryn",
+      "name": "影视仓自用多仓",
+      "tag": "自用",
+      "url": "https://raw.githubusercontent.com/tarynwyj/yingshicang-confi-self/main/multi-vod.json",
+      "priority": 153,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：多仓 10 条子线（每轮实时展开），聚合 Qist/高天/合并仓等点播配置；指纹去重前贡献 178 个未收录 CMS 入口。同仓 multi-cn.json 偏小幅增量，本轮未接入。"
+    },
+    {
+      "id": "np-pandora",
+      "name": "TV_Box 996 多仓",
+      "tag": "潘多拉",
+      "url": "https://raw.githubusercontent.com/pandorays/TV_Box/main/996.TV",
+      "priority": 154,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-22 核验：996.TV 为 9 条子线的多仓（AES 加密配置，构建器可解）；其中老刘备/小马/俊佬与既有单源重复，新增主要来自喵喵、4K 小盒子等。指纹去重前贡献 82 个未收录 CMS 入口。"
+    },
+    {
+      "id": "np-jovian",
+      "name": "每日同步聚合",
+      "tag": "同步",
+      "url": "https://raw.githubusercontent.com/jovian-zhibai/tvbox-sync-config/main/output/all.json",
+      "priority": 155,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：27★，Actions 每日重建 output/all.json（单文件聚合 20+ 上游）；指纹去重前贡献 64 个未收录 CMS 入口，规则站占多数。"
+    },
+    {
+      "id": "np-adminccll",
+      "name": "CatTV 自动配置",
+      "tag": "CatTV",
+      "url": "https://raw.githubusercontent.com/adminccll/tvbox-config/main/tvbox.json",
+      "priority": 156,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：自动生成的单仓配置，595 站含 87 个 CMS；指纹去重前贡献 81 个未收录 CMS 入口。"
+    },
+    {
+      "id": "np-fans163",
+      "name": "fans 配置聚合",
+      "tag": "fans",
+      "url": "https://raw.githubusercontent.com/fans163/tvbox-config/main/tvbox.json",
+      "priority": 157,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：多仓引用 sources/ 下 8 个上游快照（qist、lightconer、niubihu1 等）；指纹去重前贡献 49 个未收录 CMS 入口。"
+    },
+    {
+      "id": "np-lyly",
+      "name": "智选多仓线路",
+      "tag": "智选",
+      "url": "https://raw.githubusercontent.com/lylywayr/tvbox-line/main/main.json",
+      "priority": 158,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：单仓 217 站含 43 个 CMS；指纹去重前贡献 35 个未收录 CMS 入口。"
+    },
+    {
+      "id": "np-cinema",
+      "name": "私人影院",
+      "tag": "影院",
+      "url": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/box_config.json",
+      "priority": 159,
+      "enabled": true,
+      "timeout": 40,
+      "note": "2026-12-30 核验：单仓 109 站含 30 个 CMS，自带爬虫脚本；指纹去重前贡献 31 个未收录 CMS 入口。"
     }
   ]
 }
