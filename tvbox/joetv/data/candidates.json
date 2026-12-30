@@ -3,14 +3,6 @@
   "sites": [
     {
       "key": "s01",
-      "name": "红牛资源(切)",
-      "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s02",
       "name": "大众影视",
       "type": 1,
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
@@ -18,7 +10,7 @@
       "quickSearch": 1
     },
     {
-      "key": "s03",
+      "key": "s02",
       "name": "弹幕仓",
       "type": 1,
       "api": "https://cf.ddngo.space/77",
@@ -26,20 +18,28 @@
       "quickSearch": 1
     },
     {
-      "key": "s04",
-      "name": "金鹰",
+      "key": "s03",
+      "name": "红牛资源(切)",
       "type": 1,
-      "api": "https://jyzyapi.com/api.php/provide/vod/",
-      "searchable": 0,
-      "quickSearch": 0
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
     },
     {
-      "key": "s05",
+      "key": "s04",
       "name": "金鹰资源(切)",
       "type": 1,
       "api": "http://jinyingzy.com/provide/vod",
       "searchable": 1,
       "quickSearch": 1
+    },
+    {
+      "key": "s05",
+      "name": "金鹰",
+      "type": 1,
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0
     },
     {
       "key": "s06",

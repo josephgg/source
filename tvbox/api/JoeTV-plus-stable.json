@@ -142,11 +142,6 @@
       "url": "Parallel"
     },
     {
-      "name": "xmflv",
-      "type": 0,
-      "url": "https://jx.xmflv.com/?url="
-    },
-    {
       "name": "二",
       "type": 1,
       "url": "http://110.42.7.182:880/api/?key=7e84f07dc78fbb3406d64a1ab7d966b3&url="
@@ -264,6 +259,11 @@
           "哔哩"
         ]
       }
+    },
+    {
+      "name": "xmflv",
+      "type": 0,
+      "url": "https://jx.xmflv.com/?url="
     },
     {
       "name": "优选",
@@ -711,14 +711,34 @@
       "timeout": 20
     },
     {
-      "key": "maoy_如意资源",
-      "name": "影视·分享如意",
+      "key": "lxshiguang1_如意采集资源",
+      "name": "影视·如意",
       "type": 1,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/",
+      "api": "https://cj.rycjapi.com/api.php/provide/vod/at/json/",
+      "playerType": 1,
+      "searchable": 1,
+      "changeable": 1,
+      "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar"
+    },
+    {
+      "key": "nptp_s_wsyzy",
+      "name": "影视·无损云",
+      "type": 1,
+      "api": "https://cf.ddngo.space/wsy",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 1,
-      "jar": "https://d.kstore.dev/download/4127/Jar/%E5%88%86%E4%BA%AB%E8%80%850.zip;md5;f2f74d72c025a19ba4ade4d148d6d419"
+      "filter": 1,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/10/31/272e922132480799981a031067b6d722.jpg"
+    },
+    {
+      "key": "nptp_s_05b7f2c7da",
+      "name": "影视·A",
+      "type": 1,
+      "api": "https://360zyzz.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filter": 1,
+      "jar": "http://oss4liview.moji.com/thd_file/2026/10/31/272e922132480799981a031067b6d722.jpg"
     }
   ]
 }
