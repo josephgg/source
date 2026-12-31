@@ -214,6 +214,10 @@ def main() -> int:
 
     rows = []
     for lib, rec in libs.items():
+        # 成人库不进 JoeTV（旧 live.json 里可能残留，按站名再兜底一次）
+        if any(str(n or "").startswith("成人·") or build.is_adult_site({"name": n})
+               for n in (rec.get("names") or [])):
+            continue
         if not rec.get("ok") or not rec.get("classes"):
             continue
         searchable = bool(rec.get("searchable"))

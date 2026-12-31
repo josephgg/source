@@ -3,14 +3,6 @@
   "sites": [
     {
       "key": "s01",
-      "name": "红牛资源(切)",
-      "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1
-    },
-    {
-      "key": "s02",
       "name": "大众影视",
       "type": 1,
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
@@ -18,7 +10,7 @@
       "quickSearch": 1
     },
     {
-      "key": "s03",
+      "key": "s02",
       "name": "ikun",
       "type": 1,
       "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
@@ -26,15 +18,63 @@
       "quickSearch": 1
     },
     {
+      "key": "s03",
+      "name": "自用",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
       "key": "s04",
+      "name": "自用2",
+      "type": 1,
+      "api": "https://360zy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s05",
       "name": "360",
+      "type": 1,
+      "api": "https://360zy5.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s06",
+      "name": "自建",
+      "type": 1,
+      "api": "https://360zy.com/api.php/seaxml/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s07",
+      "name": "3602",
       "type": 1,
       "api": "https://360zy.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1
     },
     {
-      "key": "s05",
+      "key": "s08",
+      "name": "同步",
+      "type": 1,
+      "api": "https://ikzy1.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s09",
+      "name": "同步2",
+      "type": 1,
+      "api": "https://ikunzy.net/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s10",
       "name": "弹幕仓",
       "type": 1,
       "api": "https://cf.ddngo.space/77",
@@ -42,15 +82,31 @@
       "quickSearch": 1
     },
     {
-      "key": "s06",
-      "name": "金鹰",
+      "key": "s11",
+      "name": "自用3",
       "type": 1,
-      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "api": "https://360zyzz.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s12",
+      "name": "无损云",
+      "type": 1,
+      "api": "https://cf.ddngo.space/wsy",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s13",
+      "name": "CatTV",
+      "type": 1,
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/",
       "searchable": 0,
       "quickSearch": 0
     },
     {
-      "key": "s07",
+      "key": "s14",
       "name": "金鹰资源(切)",
       "type": 1,
       "api": "http://jinyingzy.com/provide/vod",
@@ -58,7 +114,87 @@
       "quickSearch": 1
     },
     {
-      "key": "s08",
+      "key": "s15",
+      "name": "西瓜",
+      "type": 1,
+      "api": "https://xiguazy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s16",
+      "name": "自用4",
+      "type": 1,
+      "api": "https://www.hongniuzy3.com/api.php/provide/vod/at/josn",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s17",
+      "name": "CatTV2",
+      "type": 1,
+      "api": "https://api.changzhang.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s18",
+      "name": "CatTV3",
+      "type": 1,
+      "api": "https://ww96.taiee.xyz/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s19",
+      "name": "fans",
+      "type": 1,
+      "api": "https://taopianapi.com/cjapi/mc10/vod/json.html",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s20",
+      "name": "潘多拉",
+      "type": 1,
+      "api": "http://www.zitv.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
+    },
+    {
+      "key": "s21",
+      "name": "鸭鸭",
+      "type": 1,
+      "api": "https://cj.yayazy.net/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "s22",
+      "name": "自用5",
+      "type": 1,
+      "api": "https://niuniuzy3.com/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "s23",
+      "name": "丫丫",
+      "type": 1,
+      "api": "https://yayazy2.com/api.php/provide/vod/",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "s24",
+      "name": "自用6",
+      "type": 1,
+      "api": "https://api.wsyzy.net/api.php/provide/vod",
+      "searchable": 0,
+      "quickSearch": 0
+    },
+    {
+      "key": "s25",
       "name": "牛牛",
       "type": 1,
       "api": "https://api.niuniuzy.me/api.php/provide/vod/",
@@ -66,20 +202,28 @@
       "quickSearch": 0
     },
     {
-      "key": "s09",
-      "name": "纯净",
+      "key": "s26",
+      "name": "同步3",
       "type": 1,
-      "api": "https://api.wsyzy.net/api.php/provide/vod/",
+      "api": "https://api.okzyw.net/api.php/provide/vod/",
       "searchable": 0,
       "quickSearch": 0
     },
     {
-      "key": "s10",
+      "key": "s27",
       "name": "茅台",
       "type": 1,
-      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/",
+      "api": "https://caiji.maotaizy.cc/api.php/provide/vod/",
       "searchable": 0,
       "quickSearch": 0
+    },
+    {
+      "key": "s28",
+      "name": "自用7",
+      "type": 1,
+      "api": "http://jhysj.jiaheyy.top/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1
     }
   ]
 }

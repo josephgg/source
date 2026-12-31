@@ -194,6 +194,11 @@ def build_entries() -> list[dict]:
     groups: dict[str, list[str]] = {}
     meta: dict[str, dict] = {}
     for s in sites:
+        # 成人站只留在全量仓的「成人·」分组，不进 JoeTV 聚合
+        if (s.get("adultFlag") or s.get("group") == "成人"
+                or str(s.get("name") or "").startswith("成人·")
+                or build.is_adult_site(s)):
+            continue
         api = str(s.get("api") or "")
         if s.get("type") != 1 or not api.startswith(("http://", "https://")):
             continue
