@@ -24,6 +24,8 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -82,4 +84,13 @@ jobs:
 
       - name: 推送
         if: steps.commit.outputs.changed == 'true'
-        run: git pull --rebase --autostash && git push
+        run: |
+          # 仓库里 3 个 m3u 的 blob 是 CRLF，与 .gitattributes 的 eol=lf 永久冲突，CI 检出后
+          # 工作区天生「已修改」，git pull --rebase 会直接报 unstaged changes（2026-12-31 踩过）。
+          # 与本地 .git/info/attributes 一致：标 -text 后还原这三个文件，再同步远端。
+          printf 'iptv_index_full.m3u -text\nlang_eng.m3u -text\nlang_zho.m3u -text\n' >> .git/info/attributes
+          git checkout -- iptv_index_full.m3u lang_eng.m3u lang_zho.m3u
+          if ! git push; then
+            git pull --rebase --autostash
+            git push
+          fi
