@@ -422,6 +422,11 @@
       "url": "https://huayong.net/999/?v="
     },
     {
+      "name": "Json并发",
+      "type": 2,
+      "url": "Parallel"
+    },
+    {
       "name": "无上",
       "type": 1,
       "url": "https://mfjx.iwsyy.xyz/?url=",
@@ -459,11 +464,6 @@
       "name": "A6",
       "type": 0,
       "url": "https://pl.a6club.com/player/analysis.php?v="
-    },
-    {
-      "name": "Json并发",
-      "type": 2,
-      "url": "Parallel"
     },
     {
       "name": "qiyi[官源]",
@@ -546,6 +546,9 @@
     "migu",
     "seven",
     "m78",
+    "HG独家云",
+    "hgapp",
+    "hgvip",
     "duoduozy",
     "xinluan",
     "tgqp",
