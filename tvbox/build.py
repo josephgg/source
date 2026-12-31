@@ -1163,7 +1163,8 @@ def apply_search_quality(sites, sq, block_hosts=()):
       · 不认 wd、回整库列表的站，用户看到「搜什么都一堆不相关」→ searchable=0
       · 相关性差但还能用的站 → quickSearch=0（不进首页快速搜索，完整搜索保留）
 
-    成人内容站直接剔除，并按域名记住，避免上游换个 key 又回来。
+    成人内容站不在这里剔除（action=adult 直接跳过），由 mark_adult_sites 单列到
+    「成人·」分组：留在全量仓、退出聚合搜索、不进精选。
     匹配口径：key 精确匹配 → API 归一化匹配（覆盖同后端的其他入口）。
     """
     by_norm = index_search_quality(sq)
@@ -1176,14 +1177,13 @@ def apply_search_quality(sites, sq, block_hosts=()):
     # http://127.0.0.1:10079/p/0/proxy/<真实地址>），装到手机/盒子上必然打不开。
     # 而且它们和正常站重复（PG·暴風 == 暴风），留着只会白占搜索线程。
     local = ("127.0.0.1", "localhost", "0.0.0.0", "[::1]")
-    drop, n_adult, n_host, n_local, n_off, n_quick = set(), 0, 0, 0, 0, 0
+    drop, n_host, n_local, n_off, n_quick = set(), 0, 0, 0, 0
     for s in sites:
         api = (s.get("api") or "").lower()
         r = rec_of(s)
         act = (r or {}).get("action")
         if act == "adult":
-            drop.add(s["key"])
-            n_adult += 1
+            # 成人站不再在此处剔除：mark_adult_sites 会把它单列到「成人·」分组
             continue
         if any(h in api for h in local):
             drop.add(s["key"])
@@ -1204,8 +1204,121 @@ def apply_search_quality(sites, sq, block_hosts=()):
             n_quick += 1
     if drop:
         sites[:] = [s for s in sites if s["key"] not in drop]
-    return {"adult": n_adult, "host": n_host, "local": n_local,
+    return {"adult": 0, "host": n_host, "local": n_local,
             "off": n_off, "quick": n_quick}
+
+
+# 成人站判定：不再从全量仓剔除，而是单列到「成人·」分组（见 mark_adult_sites）。
+# 三类证据任一命中即可：
+#   1) 上游配置自带 adultFlag（taryn 等多仓会把成人子线标出来）
+#   2) 搜索实测记录：action=adult，或采样标题里出现明确成人特征词（一条即可，
+#      不能再用「多条+占比」门槛——CI 海外采样常常只拿到 1 条标题）
+#   3) 站名里的成人标记词（刻意不含「骚」这类泛词，避免误伤骚火影视等正常站）
+_ADULT_STRONG_WORDS = (
+    "无码", "步兵", "赤裸", "啪啪", "性爱", "三级片", "口交", "乱伦",
+    "幼齿", "porn", "av女", "女优", "里番", "h漫", "约炮", "情色", "自慰",
+)
+_ADULT_NAME_WORDS = (
+    "成人", "麻豆", "杏吧", "色逼", "色情", "情色", "奶子", "淫水", "淫妻",
+    "黄仓", "番号", "里番", "女优", "无码", "约炮", "黑料", "老色", "🔞",
+)
+# 标题里的泛词：单条可能是正常片名，要多条且占比明显才定性
+_ADULT_TITLE_WEAK = ("成人", "诱惑", "偷拍", "裸体")
+# CMS 分类名里的成人标签（如「国产自拍 / 日韩无码 / 里番」）
+_ADULT_CLASS_WORDS = ("无码", "有码", "自拍", "女优", "里番", "成人动漫",
+                      "情色", "色情", "偷拍", "人妻", "巨乳", "自慰")
+
+
+def _adult_titles_hit(titles):
+    """采样标题里成人信号：明确特征词 1 条即定性，泛词要求多条且占比明显。"""
+    titles = [str(t) for t in (titles or []) if t]
+    if not titles:
+        return False
+    strong, weak = 0, 0
+    for t in titles:
+        low = t.lower()
+        if any(w in low for w in _ADULT_STRONG_WORDS):
+            strong += 1
+        elif any(w in low for w in _ADULT_TITLE_WEAK):
+            weak += 1
+    hits = strong + weak
+    return (strong >= 1
+            or (hits >= 2 and (hits >= 4 or hits / len(titles) >= 0.10)))
+
+
+def _adult_classes(site, alive):
+    """cms 探活拿到的分类清单里出现成人标签。"""
+    rec = (alive or {}).get(site.get("key"))
+    cls = rec.get("cls") if isinstance(rec, dict) else None
+    if not cls:
+        return False
+    joined = " ".join(str(c) for c in cls).lower()
+    return any(w in joined for w in _ADULT_CLASS_WORDS)
+
+
+def is_adult_site(site, sq=None, sq_by_norm=None):
+    """判断站点是否成人内容（只做归类依据，不再整站剔除）。"""
+    flag = site.get("adultFlag")
+    if flag is True or (isinstance(flag, (int, str)) and
+                        str(flag).strip().lower() in ("1", "true", "yes")):
+        return True
+    if sq:
+        rec = search_record(site, sq, sq_by_norm)
+        if isinstance(rec, dict):
+            if rec.get("action") == "adult":
+                return True
+            if int(rec.get("adult_n") or 0) >= 1:
+                words = " ".join(str(w).lower() for w in (rec.get("adult") or []))
+                if any(w in words for w in _ADULT_STRONG_WORDS):
+                    return True
+            # 直接扫采样标题：兼容旧版 probe_search 只记 keep、未判 action 的记录
+            if _adult_titles_hit(
+                list(rec.get("titles1") or []) + list(rec.get("titles2") or [])
+                + list(rec.get("titles_latest") or [])
+            ):
+                return True
+    name = str(site.get("name") or "")
+    _, sep, rest = name.partition("·")
+    body = rest if sep and rest else name
+    low = body.lower()
+    return any(w in low for w in _ADULT_NAME_WORDS)
+
+
+def mark_adult_sites(sites, sq=None, alive=None):
+    """成人站单列成「成人·」分组：留在全量仓，但退出聚合搜索、不进精选。
+
+    组内保留原始品牌名，name 前缀统一换成「成人」，group 设为「成人」，
+    便于客户端（若支持 group）单独成组；返回成人站 key 集合，供排序时
+    统一挪到列表末尾、以及精选环节硬排除。
+    """
+    sq = sq or {}
+    by_norm = index_search_quality(sq)
+    direct, adult_norms = set(), set()
+    for s in sites:
+        if is_adult_site(s, sq, by_norm) or _adult_classes(s, alive):
+            direct.add(s["key"])
+            # 只有 HTTP CMS 后端才按 api_norm 归并传播：JS/规则站常共用同一个
+            # drpy/gh-proxy 脚本地址（如 drpy2.min.js），按 api_norm 传播会把
+            # 五百多个正常 JS 站一起误判。
+            if api_kind(s) == "http":
+                adult_norms.add(api_norm(s))
+    keys = set()
+    for s in sites:
+        # 同一 CMS 后端换个前缀/线路还是同一个内容库：只要有一个入口判成
+        # 成人，同 api_norm 的其他入口一并归类（否则「番号资源」的换皮入口
+        # 混在正常列表里，甚至因为名字正常反而进了精选）。
+        same_backend = api_kind(s) == "http" and api_norm(s) in adult_norms
+        if s["key"] not in direct and not same_backend:
+            continue
+        keys.add(s["key"])
+        name = s.get("name") or ""
+        _, sep, rest = name.partition("·")
+        s["name"] = "成人·" + (rest if sep and rest else name)
+        s["group"] = "成人"
+        s["adultFlag"] = 1
+        s["searchable"] = 0
+        s["quickSearch"] = 0
+    return keys
 
 
 def load_alive():
@@ -2006,16 +2119,21 @@ def main():
         except Exception as e:  # noqa: BLE001
             print("[probe] CMS 探活跳过：%s" % e)
 
-    # 搜索质量实测（tools/probe_search.py）：关掉搜不到/搜不准的站，剔除成人内容
+    # 搜索质量实测（tools/probe_search.py）：关掉搜不到/搜不准的站；
+    # 成人站不再整站剔除，由 mark_adult_sites 单列到「成人·」分组
     sq = load_search_quality()
     if sq:
         st = apply_search_quality(merged_sites, sq, bconf.get("block_hosts") or [])
-        print("[search] 实测 %d 站：剔除 %d（成人 %d / 域名黑名单 %d / 本机代理 %d），"
+        print("[search] 实测 %d 站：剔除 %d（域名黑名单 %d / 本机代理 %d），"
               "关搜索 %d，仅关快速搜索 %d"
-              % (len(sq), st["adult"] + st["host"] + st["local"],
-                 st["adult"], st["host"], st["local"], st["off"], st["quick"]))
+              % (len(sq), st["host"] + st["local"],
+                 st["host"], st["local"], st["off"], st["quick"]))
     else:
         st = {"adult": 0, "host": 0, "local": 0, "off": 0, "quick": 0}
+    adult_keys = mark_adult_sites(merged_sites, sq, alive)
+    if adult_keys:
+        print("[adult] 成人站 %d 个单列「成人·」分组：保留在全量仓、退出聚合搜索、不进精选"
+              % len(adult_keys))
 
     # 规则站（jar/drpy）体检：连续两轮判死的移出聚合搜索
     rh = load_rule_health()
@@ -2056,9 +2174,13 @@ def main():
         dropped_hard = before - len(merged_sites)
         print("[clean] 从全量仓实体剔除 %d 个连续确认失效/播放硬伤站" % dropped_hard)
 
-    # 质量排序：首页取第一个站点，站点列表与搜索也按这个顺序
+    # 质量排序：首页取第一个站点，站点列表与搜索也按这个顺序。
+    # 成人站单独排到列表末尾的「成人·」区块，不混进正常站点之间。
     ranked = rank_sites(merged_sites, prio_map, consensus, dead, alive, sq, rh, ph)
-    merged_sites = [item[3] for item in ranked]
+    ranked_normal = [item for item in ranked if item[3]["key"] not in adult_keys]
+    ranked_adult = [item for item in ranked if item[3]["key"] in adult_keys]
+    merged_sites = [item[3] for item in ranked_normal] + [item[3] for item in ranked_adult]
+    st["adult"] = len(ranked_adult)
 
     merged = {}
     if first_spider:
@@ -2120,7 +2242,8 @@ def main():
     # 只留参与聚合搜索的站点——精选的意义就是「点开能搜到」
     lite_size = int(bconf.get("lite_size", 72))
     tags = {s.get("tag") for s in sources} | {s.get("name") for s in sources}
-    lite_sites = pick_lite([s for s in merged_sites if is_searchable(s)],
+    lite_sites = pick_lite([s for s in merged_sites
+                            if is_searchable(s) and s["key"] not in adult_keys],
                            lite_size, int(bconf.get("lite_per_source", 5)),
                            bucket_of, alive, tags=tags, sq=sq, rh=rh, ph=ph,
                            pin=bconf.get("pin_keys") or (),
@@ -2267,7 +2390,7 @@ def main():
         "stats": stats,
     }
     write_json(os.path.join(ROOT, "status.json"), status)
-    write_report(status, merged, sources, top=ranked[:20], demoted=demoted,
+    write_report(status, merged, sources, top=ranked_normal[:20], demoted=demoted,
                  lite_sites=lite_sites, ph=ph)
 
     # 地址清单：手机端按顺序试，主地址用 CDN
@@ -2324,7 +2447,7 @@ def write_report(status, merged, sources, top=None, demoted=0, lite_sites=None, 
     if sqs:
         lines.append("| 搜索实测：关搜索 | %d |" % sqs.get("off", 0))
         lines.append("| 搜索实测：仅关快速搜索 | %d |" % sqs.get("quick", 0))
-        lines.append("| 剔除：成人内容 | %d |" % sqs.get("adult", 0))
+        lines.append("| 成人内容（单列「成人·」分组，仅全量） | %d |" % sqs.get("adult", 0))
         lines.append("| 剔除：域名黑名单 | %d |" % sqs.get("host", 0))
         lines.append("| 剔除：本机代理地址 | %d |" % sqs.get("local", 0))
     lines.append("")

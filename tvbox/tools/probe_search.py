@@ -64,6 +64,17 @@ def search_url(api, kw, page=1):
     return u
 
 
+def latest_url(api, page=1):
+    """最近更新列表（不带 wd）：用来识别「片子全是成人内容」的站。"""
+    u = api.strip()
+    if re.search(r"[?&]ac=", u):
+        u = re.sub(r"([?&]ac=)[^&]*", r"\1videolist", u)
+    else:
+        u += ("&" if "?" in u else "?") + "ac=videolist"
+    u += "&pg=%d" % page
+    return u
+
+
 def parse_names(txt):
     """把 CMS 搜索响应解成标题列表；支持 JSON 与 type=0 的 MacCMS XML。"""
     txt = txt.strip()
@@ -125,6 +136,18 @@ def fetch(api, kw, timeout):
                 "err": type(e).__name__}
 
 
+def fetch_latest(api, timeout):
+    """抓一页最近更新，返回标题列表；失败返回空列表。"""
+    try:
+        req = urllib.request.Request(ascii_url(latest_url(api)), headers={
+            "User-Agent": UA, "Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+            body = r.read(1024 * 1024)
+        return parse_names(body.decode("utf-8", "replace")) or []
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def overlap(a, b, n=20):
     sa, sb = set(a[:n]), set(b[:n])
     if not sa or not sb:
@@ -138,6 +161,13 @@ ADULT_WORDS = (
     "无码", "步兵", "骑兵", "赤裸", "裸体", "啪啪", "性爱", "三级片",
     "成人", "诱惑", "偷拍", "自慰", "口交", "乱伦", "幼齿", "porn",
     "av女", "女优", "里番", "h漫", "约炮", "情色",
+)
+
+# 明确指向成人内容的关键词：采样只拿到 1 条标题也足以定性。
+# 「成人」「诱惑」「偷拍」这类普通片名也可能出现，仍按多条+占比判定。
+ADULT_STRONG = (
+    "无码", "步兵", "赤裸", "啪啪", "性爱", "三级片", "口交", "乱伦",
+    "幼齿", "porn", "av女", "女优", "里番", "h漫", "约炮", "情色", "自慰",
 )
 
 
@@ -195,7 +225,7 @@ def suggest(verdict, why, adult, hit_rate):
     keep     : 不动
     quick_off: 退出首页快速搜索（返回一堆但相关性差），完整搜索仍保留
     disable  : 退出聚合搜索（接口不支持/返回非 JSON/wd 无效），浏览仍可用
-    adult    : 成人内容，整站剔除
+    adult    : 成人内容，全量仓单列「成人·」分组并退出聚合搜索（不进精选）
     """
     if adult:
         return "adult"
@@ -287,9 +317,22 @@ def main():
                 rates.append(sum(1 for x in names if kw in x) / len(names))
         rate = min(rates) if rates else 1.0
 
-        # 单个标题偶然命中特征词不应整站剔除；多条且达到明显占比才判成人站。
+        # 单个标题偶然命中泛词不应整站定性；但命中明确的成人特征词时，
+        # 即便海外采样只拿到 1 条标题（n1=1）也直接判成人。
         total_titles = max(1, len(titles1) + len(titles2))
-        adult_confident = acnt >= 2 and (acnt >= 4 or acnt / total_titles >= 0.10)
+        adult_search = ((acnt >= 2 and (acnt >= 4 or acnt / total_titles >= 0.10))
+                        or (acnt >= 1 and any(w in ADULT_STRONG for w in awords)))
+
+        # 最近更新列表：成人站的片库几乎全是成人标题，正常站不会命中。
+        # 只靠搜索采样会漏掉「庆余年等热门检索正常、但整站卖成人片」的库。
+        latest = fetch_latest(api, args.timeout)[:30]
+        lwords, lcnt = adult_hits(latest)
+        ltotal = max(1, len(latest))
+        adult_latest = bool(latest) and (
+            (lcnt >= 2 and (lcnt >= 4 or lcnt / ltotal >= 0.10))
+            or (lcnt >= 1 and any(w in ADULT_STRONG for w in lwords))
+            or (lcnt >= 3 and lcnt / ltotal >= 0.25))
+        adult_confident = adult_search or adult_latest
 
         return s["key"], {
             "name": s.get("name"),
@@ -305,6 +348,12 @@ def main():
             "adult_n": acnt,
             "titles1": titles1,
             "titles2": titles2,
+            "latest_n": len(latest),
+            "latest_adult": lwords,
+            "latest_adult_n": lcnt,
+            "titles_latest": latest[:20],
+            "adult_search": adult_search,
+            "adult_latest": adult_latest,
             "tested_at": int(time.time()),
         }
 
@@ -316,7 +365,10 @@ def main():
     for key in sorted(res, key=lambda k: (order.index(res[k]["verdict"]),
                                           -(res[k]["n1"] or 0))):
         r = res[key]
-        flag = "  ⚠成人(%s)" % "/".join(r["adult"][:3]) if r["adult"] else ""
+        flag = ""
+        adw = list(r.get("adult") or []) + list(r.get("latest_adult") or [])
+        if adw:
+            flag = "  ⚠成人(%s)" % "/".join(adw[:3])
         print("  %-9s %-10s %-18s n=%-4s %s%s"
               % (r["action"], r["verdict"], (r["name"] or "")[:18],
                  r["n1"], r["why"], flag))
@@ -327,13 +379,14 @@ def main():
     print("[probe] 处置分布:",
           dict(Counter(r["action"] for r in res.values() if "action" in r)))
 
-    # 成人内容站点：搜索结果里成片出现特征词
-    bad_adult = [r for r in res.values() if r["adult"]]
+    # 成人内容站点：搜索结果或最近更新列表里成片出现特征词
+    bad_adult = [r for r in res.values() if r.get("adult") or r.get("latest_adult")]
     if bad_adult:
         print("[probe] 疑似成人内容站点 %d 个:" % len(bad_adult))
         for r in bad_adult:
-            print("   - %-18s 命中 %d 条 / 特征词 %s"
-                  % ((r["name"] or "")[:18], r["adult_n"], "/".join(r["adult"][:4])))
+            print("   - %-18s 搜索命中 %d 条 / 特征词 %s；最近列表命中 %s 条"
+                  % ((r["name"] or "")[:18], r.get("adult_n", 0), "/".join(r.get("adult") or [])[:4],
+                     r.get("latest_adult_n", 0)))
 
     # 站间重复：同一关键词下标题集合高度重合 → 同一个内容库的不同外壳
     keys = [k for k in res if len(res[k]["titles1"]) >= 5]

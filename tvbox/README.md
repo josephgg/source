@@ -11,7 +11,7 @@
 | 仓 | 地址后缀 | 站点 | 适合 |
 | --- | --- | --- | --- |
 | 稳定精选（推荐） | `api/lite.json` | 以实测为准 | 仅保留连续两轮通过搜索、详情、清单与多分片实测的采集站 |
-| 全部聚合 | `api/all.json` | 6200+ | 找冷门资源，一个地址装下全部源的去重站点 |
+| 全部聚合 | `api/all.json` | 5900+ | 找冷门资源，一个地址装下全部源的去重站点 |
 | 分源 | `api/src-<id>.json` | 4–298 | 只用某一家 |
 
 稳定精选仓（主地址。数量不凑数，未通过或无法完成播放实测的站不进入）：
@@ -317,7 +317,7 @@ python tools/mix_lives_ext.py --write --probe-limit 700    # 探活后增量追�
 | 搜什么都返回一堆无关内容 | 站点不认 `wd` 参数，直接回整库/热播列表 | `searchable: 0` |
 | 同一批结果重复十几遍 | 不同域名挂着同一个内容库（实测 8 个站搜「庆余年」返回**一模一样**的 8 条） | 搜索指纹去重，精选仓只留一个入口 |
 | 搜出来是网页或一片空白 | 搜索接口已返回 HTML（域名被劫持、CF 挑战）或明确提示「暂不支持搜索」 | `searchable: 0`，浏览保留 |
-| 结果里混进成人内容 | 上游把成人站塞进了影视库 | 整站剔除 + 域名黑名单 |
+| 结果里混进成人内容 | 上游把成人站塞进了影视库 | 全量仓末尾单列「成人·」分组并退出聚合搜索，精简仓不收录 |
 | 站点点开就报错 | `api` 指向 `127.0.0.1:10079/p/0/proxy/...`，靠本机代理程序工作 | 整站剔除 |
 
 判定不靠猜，由 `tools/probe_search.py` 实测：用两个语义无关的词（庆余年 / 熊出没）各搜一次，看四个指标——
@@ -325,7 +325,7 @@ python tools/mix_lives_ext.py --write --probe-limit 700    # 探活后增量追�
 - **命中率**：标题真的含关键词的比例。低于 70% 说明塞了大量无关结果 → 只关快速搜索（`quickSearch: 0`），完整搜索保留
 - **两次结果重合度**：≥ 50% 说明 `wd` 根本没生效、返回的是固定列表 → 关搜索
 - **是不是有效响应**：支持 CMS JSON 与 `type=0` 的 MacCMS XML；HTML/脚本等客户端无法解析的响应才关搜索，`py_`/JS 爬虫不直接套用 CMS 测法
-- **成人特征词**：多条命中且达到明显占比才整站剔除，避免单个普通影片标题造成误杀
+- **成人特征词**：命中明确特征词（无码/步兵/口交/女优等）时采样到 1 条标题即可定性；泛词（成人/诱惑/偷拍）仍要求多条且达到明显占比，避免普通影片标题误杀
 
 ```bash
 cd tvbox
@@ -336,11 +336,13 @@ python tools/probe_search.py --file api/all.json --merge --max-age 86400  # CI�
 
 构建时自动读 `search_quality.json`：`disable` / `quick_off` / `adult` 三种动作分别处置；`build.block_hosts` 里的域名无条件剔除（换 key 也拦得住）。
 
+**成人内容不再整站剔除**：成人站仍留在 `api/all.json`，但会统一归到列表末尾的「成人·」分组——名称前缀改为 `成人·`、`group` 设为 `成人`、`adultFlag: 1`、`searchable/quickSearch: 0`（可按需浏览，不参与聚合搜索）；精选仓与 JoeTV 永不收录。判定信号任一命中（`build.is_adult_site` / `mark_adult_sites`）：上游 `adultFlag`、搜索采样标题或「最近更新列表」里出现明确成人特征词（1 条即可；泛词仍要求多条且占比明显）、CMS 分类清单出现成人标签（如「日韩无码 / 国产自拍 / 里番动漫」）、站名含成人标记词（刻意不含「骚」等泛词，避免误伤骚火影视这类正常站）；同一 HTTP CMS 后端（`api_norm` 相同）只要有一个入口定性为成人，其余换皮入口一并归类。JoeTV 的 `probe_live.py` / `build_catalog.py` 会跳过「成人·」分组站点。
+
 **一个后端只认一个入口**：同一个 CMS 后端常被几十个源收录，key 和 api 写法各不相同（尾斜杠、`?ac=list`、`/from/xxx`）。质检结论和搜索指纹都按 `api_norm()` 归一化继承；同 key 换 API 时则拒绝复用旧结论。探活缓存同样绑定 API，避免旧分类与速度错套到新站。发布前 `audit_lite.py` 会再次检查重复资源库、核心类目数量及首页三类覆盖，未通过则 CI 不提交产物。
 
 ## 规则站体检（csp / drpy）
 
-全量 6255 站里，规则站占 93%（5804 站：csp/py、drpy JS 等），它们没法用 `ac=videolist&wd=` 验活。`tools/probe_rules.py` 用四件事替代执行：
+全量 5923 站里，规则站占 90%（5330 站：csp/py 3755、drpy JS 1575），它们没法用 `ac=videolist&wd=` 验活。`tools/probe_rules.py` 用四件事替代执行：
 
 1. **jar 完整性**：能不能下载（失败重试一次）、是不是合法 ZIP、里面有没有 `classes.dex` 或 `.class`
 2. **md5 一致性**：`jar;md5;xxx` 声明的值与实际文件是否相符（不符会让客户端缓存键错位）
@@ -476,7 +478,7 @@ Worker 跑在 Cloudflare Pages（`dist/_worker.js` 高级模式），只中转 J
 
 ### 只能聚合 CMS，不能聚合规则站
 
-全仓 6200+ 站里 93% 是 `csp_*`/`jar`/JS 规则站，解析在 Android 客户端里用 DexClassLoader 执行，服务端拿不到可播放地址。所以 JoeTV 的池子是 `type=1` 的 HTTP CMS 库（全量约 440 个入口，归并后端后的可用库以 `joetv/data/live.json` 实测结果为准），规则站继续走 `api/lite.json` / `api/all.json`。
+全仓 5900+ 站里 90% 是 `csp_*`/`jar`/JS 规则站，解析在 Android 客户端里用 DexClassLoader 执行，服务端拿不到可播放地址。所以 JoeTV 的池子是 `type=1` 的 HTTP CMS 库（全量 296 个入口，归并后端后的可用库以 `joetv/data/live.json` 实测结果为准），规则站继续走 `api/lite.json` / `api/all.json`。
 
 ### 选源口径：以本地直连实测为准
 
@@ -518,8 +520,8 @@ python tools/verify_online.py             # 6. 线上验收：健康、逐源、
 - **同名站点会并存。** 不同源提供的「同一个」站点接口实现往往不同，去重只认完全一致的 `api + ext`，其余按不同站点保留。
 - **图片化与加密配置。** 部分源把配置伪装成 `.jpg/.png`，或返回 `2423` 开头的 AES-CBC 密文体。后者构建器已内置解密（依赖 `cryptography`）；前者能直接下载，但内容若是真图片则无法解析，记为抓取失败。
 - **CDN 有缓存。** jsDelivr 对 `@main` 最长缓存 12 小时，workflow 推送后会主动调用 purge 接口清理；若手机端仍拿到旧配置，把地址里的 `@main` 换成具体 commit hash 即可锁版。
-- **站点数量多 ≠ 加载慢，但会让聚合搜索变慢。** 配置原文约 2.61 MB（6255 站）、gzip 后约 376 KB；`VodConfig.initSite()` 只做本地反序列化，`BaseLoader.parseJar()` 也只登记 jar 的 md5，真正的 `DexClassLoader` 等点进站点才加载，首页只加载 `home` 一个站点——所以 6255 站的启动开销仍在百毫秒量级。真正的代价在聚合搜索：`CollectActivity` 把所有 `searchable` 站点一次性提交给 `Task.largeExecutor()`（`newFixedThreadPool(20)`，单站超时 30 s），当前约 5376 个可搜站点，意味着 **269 轮排队**，全量搜索会明显变慢。日常建议直接用 `api/lite.json`（当前 6 站，一轮内），或在搜索页先勾选常用站点再搜。
-- **站点列表长。** 6255 项靠 RecyclerView 回收，滑动不卡，但翻找费劲；直接配 `api/lite.json` 只有 6 个，或在「站点管理」里收藏常用站点。
+- **站点数量多 ≠ 加载慢，但会让聚合搜索变慢。** 配置原文约 2.49 MB（5923 站）、gzip 后约 358 KB；`VodConfig.initSite()` 只做本地反序列化，`BaseLoader.parseJar()` 也只登记 jar 的 md5，真正的 `DexClassLoader` 等点进站点才加载，首页只加载 `home` 一个站点——所以 5923 站的启动开销仍在百毫秒量级。真正的代价在聚合搜索：`CollectActivity` 把所有 `searchable` 站点一次性提交给 `Task.largeExecutor()`（`newFixedThreadPool(20)`，单站超时 30 s），当前约 4959 个可搜站点，意味着 **248 轮排队**，全量搜索会明显变慢。日常建议直接用 `api/lite.json`（当前 9 站，一轮内），或在搜索页先勾选常用站点再搜。
+- **站点列表长。** 5923 项靠 RecyclerView 回收，滑动不卡，但翻找费劲；直接配 `api/lite.json` 只有 9 个，或在「站点管理」里收藏常用站点。
 - **稳定精选是网络与容器链路的强校验，不是所有影片、所有设备的绝对保证。** 每个入选站已连续两轮抽验同一播放链路的子清单、首/中/尾分片和密钥，能显著拦截闪退型坏源；但片源会更换，单部影片仍可能有独立故障，设备解码能力也有差异。jar/JS 规则站必须依赖 Android 运行时，因此只留在全量仓，不进入稳定精选。
 
 ## 免责声明

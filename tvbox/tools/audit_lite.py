@@ -98,10 +98,13 @@ def main():
         if not build.is_searchable(s):
             errors.append("精选站被客户端排除在搜索之外：%s" % s.get("name"))
         rec = build.search_record(s, sq, sq_by_norm)
-        if rec:
+        if build.is_adult_site(s, sq, sq_by_norm):
+            errors.append("成人站进入精选：%s" % s.get("name"))
+        elif rec:
             quality[rec.get("action") or "unknown"] += 1
-            if rec.get("action") in ("disable", "adult"):
-                errors.append("禁用/成人站进入精选：%s" % s.get("name"))
+            if rec.get("action") == "disable":
+                errors.append("禁用站进入精选：%s" % s.get("name"))
+        if rec:
             titles = rec.get("titles1") or []
             if len(titles) >= 5:
                 sig = hashlib.md5("\n".join(sorted(titles)).encode("utf-8")).hexdigest()
