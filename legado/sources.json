@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "name": "legado-book-sources",
+    "version": 1,
+    "description": "阅读（Legado）书源聚合：抓取公开书源仓库→字段清洗→按地址+名称去重→分级输出 all/lite 双档",
+    "cdn_base": "https://cdn.jsdelivr.net/gh/josephgg/source@main/legado",
+    "raw_base": "https://raw.githubusercontent.com/josephgg/source/main/legado",
+    "repo": "https://github.com/josephgg/source"
+  },
+  "build": {
+    "min_retain_ratio": 0.8,
+    "all_part_max_mb": 12,
+    "http_timeout": 60,
+    "type_labels": {
+      "0": "小说",
+      "1": "听书",
+      "2": "漫画",
+      "3": "文件",
+      "4": "视频"
+    },
+    "adult_keywords": [
+      "成人",
+      "18禁",
+      "18+",
+      "色情",
+      "情色",
+      "porn",
+      "nsfw",
+      "里番",
+      "福利姬",
+      "约炮",
+      "H小说",
+      "R18",
+      "禁漫",
+      "无遮挡",
+      "av女优"
+    ],
+    "lite_tiers": ["verified", "curated"]
+  },
+  "tiers": {
+    "verified": {
+      "label": "实测",
+      "description": "上游逐条做过 搜索→目录→正文 全链路实测并周期复验"
+    },
+    "curated": {
+      "label": "精选",
+      "description": "作者长期维护、人工筛选或社区口碑好的小集合"
+    },
+    "community": {
+      "label": "社区",
+      "description": "大合集/备份仓，数量大、失效与重复比例高，只做清洗去重"
+    }
+  },
+  "sources": [
+    {
+      "id": "tickmao_verified",
+      "name": "tickmao/Novel 实测书源",
+      "repo": "https://github.com/tickmao/Novel",
+      "tier": "verified",
+      "weight": 100,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/tickmao/Novel/master/sources/legado/full.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/tickmao/Novel@master/sources/legado/full.json"
+      ]
+    },
+    {
+      "id": "xiu2",
+      "name": "XIU2/Yuedu 精品书源",
+      "repo": "https://github.com/XIU2/Yuedu",
+      "tier": "curated",
+      "weight": 90,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/XIU2/Yuedu/master/shuyuan",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/XIU2/Yuedu@master/shuyuan",
+        "https://bitbucket.org/xiu2/yuedu/raw/master/shuyuan"
+      ]
+    },
+    {
+      "id": "pobing",
+      "name": "破冰书源",
+      "repo": "https://github.com/PB-pobing/pobing",
+      "tier": "curated",
+      "weight": 85,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/PB-pobing/pobing/pb/sy.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/PB-pobing/pobing@pb/sy.json"
+      ]
+    },
+    {
+      "id": "guaner",
+      "name": "关耳女频书源",
+      "repo": "https://yuedu.miaogongzi.net/gx.html",
+      "tier": "curated",
+      "weight": 80,
+      "enabled": true,
+      "url": "https://legado.aoaostar.com/sources/e3e5d620.json",
+      "fallback": []
+    },
+    {
+      "id": "jiwangyihao_bilinovel",
+      "name": "轻小说·哔哩轻小说",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 75,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/bilinovel.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/bilinovel.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_bilinovel_like",
+      "name": "轻小说·哔哩轻小说备用",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 74,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/bilinovel-like.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/bilinovel-like.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_esjzone",
+      "name": "轻小说·ESJ Zone",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 73,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/esjzone.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/esjzone.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_fishhawk",
+      "name": "轻小说·Fishhawk",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 72,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/fishhawk.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/fishhawk.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_fqweb",
+      "name": "轻小说·FQWeb",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 71,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/fqweb.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/fqweb.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_lk",
+      "name": "轻小说·LK LightNovel",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 70,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/lk-lightnovel-us.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/lk-lightnovel-us.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_masiro",
+      "name": "轻小说·真白萌",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 69,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/masiro.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/masiro.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_rezero",
+      "name": "轻小说·Re:Zero",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 68,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/rezero.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/rezero.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_wenku",
+      "name": "轻小说·文库",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 67,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/wenku.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/wenku.json"
+      ]
+    },
+    {
+      "id": "jiwangyihao_zaimanhua",
+      "name": "轻小说·再漫画",
+      "repo": "https://github.com/jiwangyihao/source-j-legado",
+      "tier": "curated",
+      "weight": 66,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/jiwangyihao/source-j-legado/main/zaimanhua.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/jiwangyihao/source-j-legado@main/zaimanhua.json"
+      ]
+    },
+    {
+      "id": "pixiv",
+      "name": "Pixiv 小说书源",
+      "repo": "https://github.com/DowneyRem/PixivSource",
+      "tier": "curated",
+      "weight": 65,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/DowneyRem/PixivSource/main/pixiv.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/DowneyRem/PixivSource@main/pixiv.json"
+      ]
+    },
+    {
+      "id": "linpx",
+      "name": "Linpx 小说书源",
+      "repo": "https://github.com/DowneyRem/PixivSource",
+      "tier": "curated",
+      "weight": 64,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/DowneyRem/PixivSource/main/linpx.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/DowneyRem/PixivSource@main/linpx.json"
+      ]
+    },
+    {
+      "id": "chaogei",
+      "name": "番茄聚合书源（chaogei）",
+      "repo": "https://github.com/Chaogei/fqnovel-booksource",
+      "tier": "curated",
+      "weight": 62,
+      "enabled": true,
+      "url": "https://cdn.jsdelivr.net/gh/chaogei/fqnovel-booksource@main/BookSource_chaogei.json",
+      "fallback": [
+        "https://github.com/chaogei/fqnovel-booksource/releases/latest/download/BookSource_chaogei.json"
+      ]
+    },
+    {
+      "id": "candymuj",
+      "name": "CandyMuj 资源接口书源",
+      "repo": "https://github.com/CandyMuj/ResourceInterface",
+      "tier": "curated",
+      "weight": 60,
+      "enabled": true,
+      "url": "https://cdn.jsdelivr.net/gh/CandyMuj/ResourceInterface/Legado/candymuj.json",
+      "fallback": [
+        "https://yd.520993.xyz/candymuj.json"
+      ]
+    },
+    {
+      "id": "tickmao_extended",
+      "name": "tickmao/Novel 扩展书源（未校验）",
+      "repo": "https://github.com/tickmao/Novel",
+      "tier": "community",
+      "weight": 50,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/tickmao/Novel/master/sources/legado/full-extended.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/tickmao/Novel@master/sources/legado/full-extended.json"
+      ]
+    },
+    {
+      "id": "liufuyou_yck",
+      "name": "YCK 书单·小说清洗版",
+      "repo": "https://github.com/liufuyou/read",
+      "tier": "community",
+      "weight": 45,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yck-novel.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/liufuyou/read@main/sources/yck-novel.json"
+      ]
+    },
+    {
+      "id": "liufuyou_yiove",
+      "name": "Yiove 星辰合集·小说清洗版",
+      "repo": "https://github.com/liufuyou/read",
+      "tier": "community",
+      "weight": 44,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/liufuyou/read/main/sources/yiove-novel.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/liufuyou/read@main/sources/yiove-novel.json"
+      ]
+    },
+    {
+      "id": "aoaostar_all",
+      "name": "aoaostar 全量书源（3907）",
+      "repo": "https://github.com/aoaostar/legado",
+      "tier": "community",
+      "weight": 40,
+      "enabled": true,
+      "url": "https://legado.aoaostar.com/sources/b778fe6b.json",
+      "fallback": []
+    },
+    {
+      "id": "shidahuilang_good",
+      "name": "大灰狼 good.json 有效书源",
+      "repo": "https://github.com/shidahuilang/shuyuan-bak",
+      "tier": "community",
+      "weight": 35,
+      "enabled": true,
+      "url": "https://raw.githubusercontent.com/shidahuilang/shuyuan-bak/refs/heads/main/good.json",
+      "fallback": [
+        "https://cdn.jsdelivr.net/gh/shidahuilang/shuyuan-bak@main/good.json"
+      ]
+    }
+  ]
+}

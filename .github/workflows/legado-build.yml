@@ -1,0 +1,85 @@
+name: build-legado
+
+on:
+  schedule:
+    # UTC 21:00 -> 北京时间 05:00，每天一次；上游书源仓库多为日更
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "legado/sources.json"
+      - "legado/build.py"
+      - "legado/tools/**"
+      - "legado/domain_health.json"
+      - ".github/workflows/legado-build.yml"
+
+concurrency:
+  group: build-legado
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 单元测试
+        working-directory: legado
+        run: python tools/selftest.py
+
+      - name: 抓取、清洗、去重、分级
+        working-directory: legado
+        # 首次构建会填充 data/cache，供下一步探活后离线重建复用
+        run: python build.py
+
+      - name: 精选候选域名探活
+        working-directory: legado
+        # 只测 lite 候选域名；20 小时内已测过的跳过。DNS 连续 3 轮失败才退出精选
+        run: python tools/probe_domain.py --workers 48 --timeout 6 --max-age 20
+
+      - name: 用探活结果重建精选
+        working-directory: legado
+        run: python build.py --offline
+
+      - name: 产物严格验收
+        working-directory: legado
+        run: python tools/verify.py
+
+      # Actions 日志要登录才能看，失败时把 traceback 提交回仓库
+      - name: 失败时提交错误日志
+        if: failure()
+        run: |
+          if [ -f legado/last_error.txt ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f legado/last_error.txt
+            git commit -m "chore(legado): build error log"
+            git push || true
+          fi
+
+      - name: 构建摘要
+        run: cat legado/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 提交产物
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add legado
+          if git diff --cached --quiet; then
+            echo "产物无变化"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(legado): rebuild $(date -u +'%Y-%m-%d %H:%M UTC')"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 推送
+        if: steps.commit.outputs.changed == 'true'
+        run: git pull --rebase --autostash && git push

@@ -11,3 +11,14 @@ tvbox/data/*.sqlite3-wal
 tvbox/data/*.sqlite3-shm
 tvbox/data/*.sqlite3-journal
 tvbox/data/*.sqlite3.bak-*
+# legado 书源模块：SQLite 长期库只留本机，缓存与临时文件不入库
+legado/data/*.sqlite3
+legado/data/*.sqlite3-wal
+legado/data/*.sqlite3-shm
+legado/data/*.sqlite3-journal
+legado/data/*.sqlite3.bak-*
+legado/data/cache/
+legado/**/__pycache__/
+legado/api/*.tmp
+legado/*.tmp
+
