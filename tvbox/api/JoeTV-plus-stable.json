@@ -194,9 +194,9 @@
       }
     },
     {
-      "name": "Json并发",
-      "type": 2,
-      "url": "Parallel"
+      "name": "二",
+      "type": 1,
+      "url": "http://110.42.7.182:880/api/?key=7e84f07dc78fbb3406d64a1ab7d966b3&url="
     },
     {
       "name": "全民",
@@ -236,9 +236,14 @@
       }
     },
     {
-      "name": "解析聚合",
-      "type": 3,
-      "url": "Demo"
+      "name": "小",
+      "type": 1,
+      "url": "http://43.136.176.188:91/api/?key=4ef232e96172b0bda78d393c695fe7c4&url="
+    },
+    {
+      "name": "王",
+      "type": 1,
+      "url": "http://122.228.84.103:7777/api/?key=4Dk5tdayvY6NZufEMG&url="
     },
     {
       "name": "8090",
@@ -320,11 +325,6 @@
       "url": "https://jx.hls.one/?url="
     },
     {
-      "name": "二",
-      "type": 1,
-      "url": "http://110.42.7.182:880/api/?key=7e84f07dc78fbb3406d64a1ab7d966b3&url="
-    },
-    {
       "name": "云解析",
       "type": 0,
       "url": "https://jx.yparse.com/index.php?url=",
@@ -381,11 +381,6 @@
       }
     },
     {
-      "name": "小",
-      "type": 1,
-      "url": "http://43.136.176.188:91/api/?key=4ef232e96172b0bda78d393c695fe7c4&url="
-    },
-    {
       "name": "巧计",
       "type": 1,
       "url": "https://zy.qiaoji8.com/xiafan.php?url=",
@@ -406,6 +401,11 @@
       }
     },
     {
+      "name": "帅",
+      "type": 1,
+      "url": "http://pan.qiaoji8.com/tvbox/neibu.php?url="
+    },
+    {
       "name": "爱豆",
       "type": 0,
       "url": "https://jx.aidouer.net/?url=",
@@ -417,19 +417,9 @@
       }
     },
     {
-      "name": "王",
-      "type": 1,
-      "url": "http://122.228.84.103:7777/api/?key=4Dk5tdayvY6NZufEMG&url="
-    },
-    {
       "name": "999",
       "type": 0,
       "url": "https://huayong.net/999/?v="
-    },
-    {
-      "name": "帅",
-      "type": 1,
-      "url": "http://pan.qiaoji8.com/tvbox/neibu.php?url="
     },
     {
       "name": "无上",
@@ -461,9 +451,19 @@
       }
     },
     {
+      "name": "解析聚合",
+      "type": 3,
+      "url": "Demo"
+    },
+    {
       "name": "A6",
       "type": 0,
       "url": "https://pl.a6club.com/player/analysis.php?v="
+    },
+    {
+      "name": "Json并发",
+      "type": 2,
+      "url": "Parallel"
     },
     {
       "name": "qiyi[官源]",
@@ -546,9 +546,6 @@
     "migu",
     "seven",
     "m78",
-    "HG独家云",
-    "hgapp",
-    "hgvip",
     "duoduozy",
     "xinluan",
     "tgqp",
