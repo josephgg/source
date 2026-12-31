@@ -1,7 +1,7 @@
 {
   "module": "legado",
   "version": 1,
-  "generated_at": "2026-12-31T15:58:58+08:00",
+  "generated_at": "2026-12-31T16:02:48+08:00",
   "counts": {
     "all": 5255,
     "lite": 593,
@@ -89,7 +89,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\tickmao_verified.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/tickmao_verified.json",
       "count": 397,
       "kept": 314
     },
@@ -103,7 +103,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\xiu2.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/xiu2.json",
       "count": 22,
       "kept": 20
     },
@@ -117,7 +117,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\pobing.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/pobing.json",
       "count": 128,
       "kept": 126
     },
@@ -131,7 +131,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\guaner.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/guaner.json",
       "count": 86,
       "kept": 86
     },
@@ -145,7 +145,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_bilinovel.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_bilinovel.json",
       "count": 2,
       "kept": 2
     },
@@ -159,7 +159,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_bilinovel_like.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_bilinovel_like.json",
       "count": 2,
       "kept": 2
     },
@@ -173,7 +173,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_esjzone.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_esjzone.json",
       "count": 1,
       "kept": 1
     },
@@ -187,7 +187,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_fishhawk.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_fishhawk.json",
       "count": 1,
       "kept": 1
     },
@@ -201,7 +201,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_fqweb.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_fqweb.json",
       "count": 1,
       "kept": 0
     },
@@ -215,7 +215,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_lk.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_lk.json",
       "count": 1,
       "kept": 1
     },
@@ -229,7 +229,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_masiro.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_masiro.json",
       "count": 1,
       "kept": 1
     },
@@ -243,7 +243,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_rezero.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_rezero.json",
       "count": 1,
       "kept": 1
     },
@@ -257,7 +257,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_wenku.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_wenku.json",
       "count": 1,
       "kept": 1
     },
@@ -271,7 +271,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\jiwangyihao_zaimanhua.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/jiwangyihao_zaimanhua.json",
       "count": 1,
       "kept": 1
     },
@@ -285,7 +285,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\pixiv.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/pixiv.json",
       "count": 3,
       "kept": 3
     },
@@ -299,7 +299,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\linpx.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/linpx.json",
       "count": 2,
       "kept": 2
     },
@@ -313,7 +313,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\chaogei.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/chaogei.json",
       "count": 30,
       "kept": 30
     },
@@ -327,7 +327,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\candymuj.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/candymuj.json",
       "count": 2,
       "kept": 2
     },
@@ -341,7 +341,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\tickmao_extended.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/tickmao_extended.json",
       "count": 1053,
       "kept": 633
     },
@@ -355,7 +355,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\liufuyou_yck.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/liufuyou_yck.json",
       "count": 267,
       "kept": 239
     },
@@ -369,7 +369,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\liufuyou_yiove.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/liufuyou_yiove.json",
       "count": 714,
       "kept": 441
     },
@@ -383,7 +383,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\aoaostar_all.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/aoaostar_all.json",
       "count": 3907,
       "kept": 1814
     },
@@ -397,7 +397,7 @@
       "enabled": true,
       "status": "offline",
       "error": "",
-      "used_url": "E:\\本地知识库\\ZIEL\\01_Projects\\影视源维护\\repo-source\\legado\\data\\cache\\shidahuilang_good.json",
+      "used_url": "/home/runner/work/source/source/legado/data/cache/shidahuilang_good.json",
       "count": 2973,
       "kept": 1534
     }
@@ -935,7 +935,7 @@
     "z.dlxk.com"
   ],
   "probe": {
-    "generated_at": "2026-12-31T15:56:09+08:00",
+    "generated_at": "2026-12-31T16:02:47+08:00",
     "dead_hosts": 0,
     "excluded_from_lite": 0
   }
