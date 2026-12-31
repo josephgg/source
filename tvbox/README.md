@@ -207,6 +207,7 @@ python tools/source_db.py export-all                  # 一次导出有效点播
 python tools/source_db.py export-vod --output data/exports/vod-valid.json
 python tools/source_db.py export-vod --lite --output data/exports/vod-lite-valid.json
 python tools/source_db.py export-live --output data/exports/live-valid.m3u --per-channel 2
+python tools/source_db.py history --limit 20         # 查看 update_log：导入/新增/检测/导出的写库记录
 python tools/test_source_db.py                       # DB 离线回归
 ```
 
@@ -235,6 +236,8 @@ python tools/test_source_db.py                       # DB 离线回归
 排序键统一为 `priority, quality_rank DESC, line_order, response_ms, id`：`priority` 只编码「来源 > 频道类别」，画质是次级属性优先级，不会盖过来源可靠性。导出 M3U 时频道名保持干净，画质写到 `tvg-rec` 属性，不拼回名字。
 
 `normalize-live` 是幂等清洗入口：逐线路按各自 `raw_name` 回填属性，合并同身份频道时只改 `channel_id`，不删线路、不动 `checks` 历史。建议在 `import-all` 之后、`export-all` 之前执行一次，保持属性口径一致。
+
+**所有写库操作在 `update_log` 表留记录**（`ts`/`command`/`action`/`target_type`/`target_key`/`detail`/`detail_json`）：`import-all` 记一次同步的新增/变更/未动站点数与完整站点 key 清单（`detail_json` 的 `added`/`changed`/`removed`），`add-vod`、`add-live-source`、`normalize-live`、`probe-vod`、`probe-live`、`export-*` 各记一条摘要。用 `python tools/source_db.py history --limit 20` 查看最近记录。修改库结构的迁移也要在这里或 `metadata` 留痕。
 
 常用查数 SQL：
 

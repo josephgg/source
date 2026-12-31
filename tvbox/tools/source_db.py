@@ -102,6 +102,12 @@ CREATE TABLE IF NOT EXISTS checks (
     evidence_json TEXT NOT NULL, sample_content_json TEXT NOT NULL DEFAULT '[]',
     run_key TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS update_log (
+    id INTEGER PRIMARY KEY, ts TEXT NOT NULL, command TEXT NOT NULL,
+    target_type TEXT NOT NULL DEFAULT '', target_key TEXT NOT NULL DEFAULT '',
+    action TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', detail_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_update_log_ts ON update_log(ts);
 CREATE INDEX IF NOT EXISTS idx_vod_status ON vod_sites(status, validity, last_checked_at);
 CREATE INDEX IF NOT EXISTS idx_vod_library ON vod_sites(library_key);
 CREATE INDEX IF NOT EXISTS idx_live_channel ON live_streams(channel_id, priority, validity);
@@ -192,6 +198,27 @@ def parse_ts(value):
         return dt.datetime.fromtimestamp(float(value), dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds")
     except Exception:
         return str(value)
+
+
+def log_update(conn, command, action, target_type="", target_key="", detail="", **extra):
+    """把每次写库操作记进 update_log，便于回溯「谁在什么时候改了什么」。"""
+    conn.execute(
+        "INSERT INTO update_log(ts,command,target_type,target_key,action,detail,detail_json) VALUES(?,?,?,?,?,?,?)",
+        (now(), command, target_type, target_key, action, detail, jdump(extra) if extra else "{}"),
+    )
+
+
+def snapshot_vod(conn):
+    return {r["site_key"]: (r["name"], r["api"], r["ext"] or "", r["jar"] or "", r["site_type"])
+            for r in conn.execute("SELECT site_key,name,api,ext,jar,site_type FROM vod_sites")}
+
+
+def snapshot_live(conn):
+    return {
+        "sources": conn.execute("SELECT COUNT(*) FROM live_sources").fetchone()[0],
+        "channels": conn.execute("SELECT COUNT(*) FROM channels").fetchone()[0],
+        "streams": conn.execute("SELECT COUNT(*) FROM live_streams").fetchone()[0],
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1049,6 +1076,8 @@ def stats(conn):
     result["channels_with_valid_stream"] = conn.execute("SELECT COUNT(DISTINCT channel_id) FROM v_live_catalog WHERE enabled=1 AND validity='valid' AND fresh_72h=1").fetchone()[0]
     result["last_live_check"] = conn.execute("SELECT MAX(last_checked_at) FROM live_streams").fetchone()[0]
     result["checks"] = conn.execute("SELECT COUNT(*) FROM checks").fetchone()[0]
+    result["update_log"] = conn.execute("SELECT COUNT(*) FROM update_log").fetchone()[0]
+    result["last_update"] = conn.execute("SELECT MAX(ts) FROM update_log").fetchone()[0]
     result["db_bytes"] = os.path.getsize(conn.execute("PRAGMA database_list").fetchone()[2])
     return result
 
@@ -1107,17 +1136,30 @@ def main():
     ea = sub.add_parser("export-all")
     ea.add_argument("--output-dir", default=os.path.join(TVBOX, "data", "exports"))
     ea.add_argument("--per-channel", type=int, default=2)
+    hi = sub.add_parser("history", help="查看 update_log 里的最近更新记录")
+    hi.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
     conn = connect()
     if args.command == "init":
         print(json.dumps(stats(conn), ensure_ascii=False, indent=2))
     elif args.command == "import-all":
         # 同步静态快照并保留人工新增、检测历史与更新的 DB 实测结论。
+        before_vod, before_live = snapshot_vod(conn), snapshot_live(conn)
         n = import_vod(conn, os.path.join(TVBOX, "api/all.json"), os.path.join(TVBOX, "api/lite.json"),
                        os.path.join(TVBOX, "play_health.json"), os.path.join(TVBOX, "rule_health.json"),
                        os.path.join(TVBOX, "search_quality.json"), os.path.join(TVBOX, "sources.json"))
         j = import_joetv(conn, os.path.join(TVBOX, "joetv/data/catalog.json"), os.path.join(TVBOX, "joetv/data/live.json"))
         import_live(conn, os.path.join(REPO, "iptv_filtered.m3u"), os.path.join(TVBOX, "api/all.json"), not args.no_expand_live)
+        after_vod, after_live = snapshot_vod(conn), snapshot_live(conn)
+        added = sorted(k for k in after_vod if k not in before_vod)
+        removed = sorted(k for k in before_vod if k not in after_vod)
+        changed = sorted(k for k in after_vod if k in before_vod and after_vod[k] != before_vod[k])
+        log_update(conn, "import-all", "sync", "vod", "",
+                   "点播 %d（新增 %d / 变更 %d / 未动 %d），JoeTV %d；直播线路 %d→%d，频道 %d→%d"
+                   % (len(after_vod), len(added), len(changed), len(after_vod) - len(added) - len(changed), j,
+                      before_live["streams"], after_live["streams"], before_live["channels"], after_live["channels"]),
+                   added=added, changed=changed, removed=removed,
+                   live_before=before_live, live_after=after_live, joetv=j, all_sites=n)
         conn.commit()
         print("导入点播 %d，JoeTV %d" % (n, j))
         print(json.dumps(stats(conn), ensure_ascii=False, indent=2))
@@ -1129,14 +1171,25 @@ def main():
             conn.rollback()
             print("试运行（未落库）：" + json.dumps(result, ensure_ascii=False, indent=2))
         else:
+            log_update(conn, "normalize-live", "normalize", "live_stream", "",
+                       "清洗频道名属性" + json.dumps(result, ensure_ascii=False)[:300])
             conn.commit()
             print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "add-vod":
         entity_id = add_vod(conn, args.source_key, args.source_name, args.site_key, args.name, args.api,
                             args.priority, args.jar, args.ext, args.type, args.notes)
+        log_update(conn, "add-vod", "add", "vod_site", args.site_key,
+                   "手动新增点播源：%s（%s）" % (args.name, args.api),
+                   source_key=args.source_key, name=args.name, api=args.api, priority=args.priority,
+                   jar=args.jar, ext=args.ext, site_type=args.type, notes=args.notes)
+        conn.commit()
         print("已新增点播源 id=%d；下一步执行 probe-vod 检测" % entity_id)
     elif args.command == "add-live-source":
         live_id, count = add_live_source(conn, args.source_key, args.name, args.url, args.priority, args.notes)
+        log_update(conn, "add-live-source", "add", "live_source", args.source_key,
+                   "手动新增直播源：%s，展开 %d 条线路" % (args.name, count),
+                   name=args.name, url=args.url, priority=args.priority, notes=args.notes, streams=count)
+        conn.commit()
         print("已新增直播源 id=%d，展开 %d 条线路；下一步执行 probe-live 检测" % (live_id, count))
     elif args.command == "list":
         if args.kind == "vod":
@@ -1162,20 +1215,50 @@ def main():
             json.dump(payload, handle, ensure_ascii=False, indent=2)
         print("候选已写入 %s（%d 条）" % (output, len(rows)))
     elif args.command == "probe-vod":
-        probe_vod(conn, args.limit, args.jobs, not args.force)
+        before_checks = conn.execute("SELECT COUNT(*) FROM checks").fetchone()[0]
+        n = probe_vod(conn, args.limit, args.jobs, not args.force)
+        after_checks = conn.execute("SELECT COUNT(*) FROM checks").fetchone()[0]
+        log_update(conn, "probe-vod", "probe", "vod_site", "",
+                   "点播检测 %d 站，新增检测记录 %d 条" % (n, after_checks - before_checks),
+                   limit=args.limit, jobs=args.jobs, force=bool(args.force), checked=n, checks_added=after_checks - before_checks)
+        conn.commit()
     elif args.command == "probe-live":
-        probe_live(conn, args.limit, args.jobs, args.per_channel, timeout=args.timeout, fresh_only=not args.force)
+        before_checks = conn.execute("SELECT COUNT(*) FROM checks").fetchone()[0]
+        n = probe_live(conn, args.limit, args.jobs, args.per_channel, timeout=args.timeout, fresh_only=not args.force)
+        after_checks = conn.execute("SELECT COUNT(*) FROM checks").fetchone()[0]
+        log_update(conn, "probe-live", "probe", "live_stream", "",
+                   "直播检测 %d 条线路，新增检测记录 %d 条" % (n, after_checks - before_checks),
+                   limit=args.limit, jobs=args.jobs, per_channel=args.per_channel, timeout=args.timeout,
+                   force=bool(args.force), checked=n, checks_added=after_checks - before_checks)
+        conn.commit()
     elif args.command == "export-vod":
-        print("导出有效点播源：%d" % export_vod(conn, args.output, args.lite, max_age_hours=args.max_age_hours))
+        count = export_vod(conn, args.output, args.lite, max_age_hours=args.max_age_hours)
+        log_update(conn, "export-vod", "export", "vod_site", "", "导出 %d 站 → %s" % (count, args.output),
+                   output=args.output, lite=bool(args.lite), max_age_hours=args.max_age_hours, count=count)
+        conn.commit()
+        print("导出有效点播源：%d" % count)
     elif args.command == "export-live":
         streams, channels = export_live(conn, args.output, args.per_channel)
+        log_update(conn, "export-live", "export", "live_stream", "",
+                   "导出 %d 频道 / %d 线路 → %s" % (channels, streams, args.output),
+                   output=args.output, per_channel=args.per_channel, streams=streams, channels=channels)
+        conn.commit()
         print("导出直播：%d 个频道 / %d 条优先线路" % (channels, streams))
     elif args.command == "export-all":
         os.makedirs(args.output_dir, exist_ok=True)
         vod = export_vod(conn, os.path.join(args.output_dir, "vod-valid.json"))
         lite = export_vod(conn, os.path.join(args.output_dir, "vod-lite-valid.json"), lite_only=True)
         streams, channels = export_live(conn, os.path.join(args.output_dir, "live-valid.m3u"), args.per_channel)
+        log_update(conn, "export-all", "export", "all", "",
+                   "导出有效点播 %d、稳定精选 %d、直播 %d 频道 / %d 线路" % (vod, lite, channels, streams),
+                   output_dir=args.output_dir, per_channel=args.per_channel, vod=vod, lite=lite, channels=channels, streams=streams)
+        conn.commit()
         print("导出完成：有效点播 %d，稳定精选 %d，直播 %d 个频道 / %d 条优先线路" % (vod, lite, channels, streams))
+    elif args.command == "history":
+        rows = conn.execute("SELECT ts,command,action,target_type,target_key,detail FROM update_log ORDER BY id DESC LIMIT ?",
+                            (args.limit,)).fetchall()
+        for row in rows:
+            print("%s  %-14s %-10s %-10s %s" % (row["ts"], row["command"], row["action"], row["target_key"], row["detail"]))
 
 
 if __name__ == "__main__":
