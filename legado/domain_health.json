@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-31T16:02:47+08:00",
- "checked_this_run": 0,
- "skipped_recent": 530,
+ "generated_at": "2027-01-01T09:50:51+08:00",
+ "checked_this_run": 1,
+ "skipped_recent": 528,
  "summary": {
-  "unknown": 107,
-  "ok": 343,
-  "weak": 52,
+  "unknown": 106,
+  "ok": 342,
+  "weak": 53,
   "dead": 28,
   "dead_excluded": 0
  },
@@ -959,15 +959,6 @@
    "status": "ok",
    "http_status": 200,
    "response_ms": 341,
-   "evidence": "https 200",
-   "checked_at": "2026-12-31T15:55:19+08:00",
-   "dead_streak": 0,
-   "ok_streak": 2
-  },
-  "m.lashuku.me": {
-   "status": "ok",
-   "http_status": 200,
-   "response_ms": 238,
    "evidence": "https 200",
    "checked_at": "2026-12-31T15:55:19+08:00",
    "dead_streak": 0,
@@ -3925,6 +3916,15 @@
    "dead_streak": 0,
    "ok_streak": 2
   },
+  "www.shuhai.com": {
+   "status": "weak",
+   "http_status": 302,
+   "response_ms": 4621,
+   "evidence": "https 302",
+   "checked_at": "2027-01-01T09:50:51+08:00",
+   "dead_streak": 0,
+   "ok_streak": 0
+  },
   "www.shuhaige.net": {
    "status": "ok",
    "http_status": 200,
@@ -4122,15 +4122,6 @@
    "checked_at": "2026-12-31T15:55:53+08:00",
    "dead_streak": 0,
    "ok_streak": 2
-  },
-  "www.taozitxt.net": {
-   "status": "unknown",
-   "http_status": null,
-   "response_ms": 13039,
-   "evidence": "http URLError: <urlopen error timed out>",
-   "checked_at": "2026-12-31T15:56:04+08:00",
-   "dead_streak": 0,
-   "ok_streak": 0
   },
   "www.taozitxt.top": {
    "status": "unknown",

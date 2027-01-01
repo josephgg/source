@@ -1,54 +1,54 @@
 {
   "module": "legado",
   "version": 1,
-  "generated_at": "2026-12-31T16:02:48+08:00",
+  "generated_at": "2027-01-01T09:50:52+08:00",
   "counts": {
-    "all": 5255,
-    "lite": 593,
-    "raw": 9596,
+    "all": 5128,
+    "lite": 592,
+    "raw": 9239,
     "dropped": {
       "invalid_url": 104,
       "no_rule": 1405,
       "no_name": 1
     },
-    "duplicates_removed": 2831,
+    "duplicates_removed": 2601,
     "adult": 10,
     "upstreams_ok": 23,
     "upstreams_failed": 0
   },
   "md5": {
-    "all": "009741adb5d5ffefe7e8be3b1341a8bc",
-    "lite": "f902e1c6b8350b582b2d6c2ffafbfdde"
+    "all": "4519b0a6b224a81efa7f8de2086eb56f",
+    "lite": "a37fc02ad41b7f515eeb90fb2009f3fe"
   },
   "files": {
     "lite": {
       "name": "lite.json",
       "path": "api/lite.json",
-      "count": 593,
-      "bytes": 5378235,
-      "md5": "f902e1c6b8350b582b2d6c2ffafbfdde"
+      "count": 592,
+      "bytes": 5392220,
+      "md5": "a37fc02ad41b7f515eeb90fb2009f3fe"
     },
     "all_parts": [
       {
         "name": "all-part1.json",
         "path": "api/all-part1.json",
-        "count": 1872,
-        "bytes": 12565268,
-        "md5": "3a1659e4996825fc73392e439cfb6613"
+        "count": 1852,
+        "bytes": 12570559,
+        "md5": "51152b29be554cce334f93726bddad91"
       },
       {
         "name": "all-part2.json",
         "path": "api/all-part2.json",
-        "count": 2222,
-        "bytes": 12575811,
-        "md5": "279ac8a553771a394560d8f6946e8f58"
+        "count": 2212,
+        "bytes": 12574870,
+        "md5": "2538f7eb60f540ebe30c7d435c45d256"
       },
       {
         "name": "all-part3.json",
         "path": "api/all-part3.json",
-        "count": 1161,
-        "bytes": 8117667,
-        "md5": "d7c2b9b1c7ef8217cc7008dcaf4ce334"
+        "count": 1064,
+        "bytes": 7422565,
+        "md5": "d5aec019d0738fad95e6251253024f07"
       }
     ]
   },
@@ -67,12 +67,12 @@
     ]
   },
   "tiers": {
-    "verified": 314,
+    "verified": 313,
     "curated": 280,
-    "community": 4661
+    "community": 4535
   },
   "types": {
-    "0": 4983,
+    "0": 4856,
     "2": 103,
     "1": 80,
     "3": 81,
@@ -90,8 +90,8 @@
       "status": "offline",
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/tickmao_verified.json",
-      "count": 397,
-      "kept": 314
+      "count": 398,
+      "kept": 313
     },
     {
       "id": "xiu2",
@@ -342,8 +342,8 @@
       "status": "offline",
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/tickmao_extended.json",
-      "count": 1053,
-      "kept": 633
+      "count": 1055,
+      "kept": 636
     },
     {
       "id": "liufuyou_yck",
@@ -356,8 +356,8 @@
       "status": "offline",
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/liufuyou_yck.json",
-      "count": 267,
-      "kept": 239
+      "count": 233,
+      "kept": 217
     },
     {
       "id": "liufuyou_yiove",
@@ -370,8 +370,8 @@
       "status": "offline",
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/liufuyou_yiove.json",
-      "count": 714,
-      "kept": 441
+      "count": 388,
+      "kept": 285
     },
     {
       "id": "aoaostar_all",
@@ -385,7 +385,7 @@
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/aoaostar_all.json",
       "count": 3907,
-      "kept": 1814
+      "kept": 1833
     },
     {
       "id": "shidahuilang_good",
@@ -399,7 +399,7 @@
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/shidahuilang_good.json",
       "count": 2973,
-      "kept": 1534
+      "kept": 1564
     }
   ],
   "lite_candidates": [
@@ -509,7 +509,6 @@
     "m.kk169.net",
     "m.kuaiwx.com",
     "m.laikan9.com",
-    "m.lashuku.me",
     "m.luhubook.com",
     "m.mengyuanshucheng.com",
     "m.mu8.net",
@@ -838,6 +837,7 @@
     "www.shoujix.com",
     "www.shqxjx.com",
     "www.shubenshu.com",
+    "www.shuhai.com",
     "www.shuhaige.net",
     "www.shuq.net",
     "www.shuquzw.info",
@@ -860,7 +860,6 @@
     "www.sypvm.com",
     "www.talebed.com",
     "www.tangsanbooks.com",
-    "www.taozitxt.net",
     "www.taozitxt.top",
     "www.tshu8.com",
     "www.ttd3.cn",
@@ -935,7 +934,7 @@
     "z.dlxk.com"
   ],
   "probe": {
-    "generated_at": "2026-12-31T16:02:47+08:00",
+    "generated_at": "2027-01-01T09:50:51+08:00",
     "dead_hosts": 0,
     "excluded_from_lite": 0
   }
