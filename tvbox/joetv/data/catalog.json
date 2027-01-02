@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:16:52+0000",
+  "generated_at": "2027-01-02T08:48:31+0000",
   "evidence_at": "2026-12-31T15:00:13+0800",
   "evidence_ts": 1798700413,
   "source_count": 28,
@@ -83,7 +83,7 @@
       "latency_ms": 409,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 13,
+      "play_streak": 14,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-2db9d9d19adc",
@@ -144,7 +144,7 @@
       "latency_ms": 454,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 13,
+      "play_streak": 14,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -191,7 +191,7 @@
       "latency_ms": 498,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 9,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
@@ -261,7 +261,7 @@
       "latency_ms": 503,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 9,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -331,7 +331,7 @@
       "latency_ms": 533,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 9,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -401,7 +401,7 @@
       "latency_ms": 550,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 9,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -471,7 +471,7 @@
       "latency_ms": 559,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 42,
+      "play_streak": 43,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -532,7 +532,7 @@
       "latency_ms": 666,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 9,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -593,7 +593,7 @@
       "latency_ms": 702,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 9,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
@@ -627,13 +627,60 @@
       "latency_ms": 838,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 13,
+      "play_streak": 14,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-c72467cb6142",
       "id": "s10",
       "label": "弹幕仓",
       "rank": 10
+    },
+    {
+      "key": "src-59ad99778f00",
+      "api": "https://cf.ddngo.space/wsy",
+      "name": "探针·🈚无损云(12.8万)·2150ms",
+      "categories": {
+        "movie": [
+          "62"
+        ],
+        "tv": [
+          "14",
+          "23"
+        ],
+        "anime": [
+          "29",
+          "30",
+          "31",
+          "39",
+          "44",
+          "45",
+          "63"
+        ],
+        "variety": [
+          "25",
+          "26",
+          "27",
+          "28"
+        ],
+        "short": [
+          "54"
+        ],
+        "documentary": [
+          "20"
+        ]
+      },
+      "searchable": true,
+      "browse_total": 49,
+      "latency_ms": 1716,
+      "hit_rate": 1.0,
+      "play_verdict": "ok",
+      "play_streak": 22,
+      "skip_first_line": false,
+      "no_search": false,
+      "cluster": "c-f6559c9dc008",
+      "id": "s11",
+      "label": "无损云",
+      "rank": 11
     },
     {
       "key": "src-d7bdab7a5978",
@@ -697,121 +744,13 @@
       "latency_ms": 1220,
       "hit_rate": 1.0,
       "play_verdict": "ok",
-      "play_streak": 8,
+      "play_streak": 0,
       "skip_first_line": false,
       "no_search": false,
       "cluster": "c-e5fb5037a172",
-      "id": "s11",
-      "label": "自用3",
-      "rank": 11
-    },
-    {
-      "key": "src-59ad99778f00",
-      "api": "https://cf.ddngo.space/wsy",
-      "name": "探针·🈚无损云(12.8万)·2150ms",
-      "categories": {
-        "movie": [
-          "62"
-        ],
-        "tv": [
-          "14",
-          "23"
-        ],
-        "anime": [
-          "29",
-          "30",
-          "31",
-          "39",
-          "44",
-          "45",
-          "63"
-        ],
-        "variety": [
-          "25",
-          "26",
-          "27",
-          "28"
-        ],
-        "short": [
-          "54"
-        ],
-        "documentary": [
-          "20"
-        ]
-      },
-      "searchable": true,
-      "browse_total": 49,
-      "latency_ms": 1716,
-      "hit_rate": 1.0,
-      "play_verdict": "ok",
-      "play_streak": 22,
-      "skip_first_line": false,
-      "no_search": false,
-      "cluster": "c-f6559c9dc008",
       "id": "s12",
-      "label": "无损云",
+      "label": "自用3",
       "rank": 12
-    },
-    {
-      "key": "src-e88f2eb71e48",
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/",
-      "name": "CatTV·[202ms|5] 金鹰影视",
-      "categories": {
-        "movie": [
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "23"
-        ],
-        "tv": [
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "20",
-          "28"
-        ],
-        "anime": [
-          "24",
-          "25",
-          "26"
-        ],
-        "variety": [
-          "36",
-          "37",
-          "38",
-          "39"
-        ],
-        "short": [
-          "40",
-          "41",
-          "42",
-          "43",
-          "44",
-          "45",
-          "46",
-          "47",
-          "48"
-        ]
-      },
-      "searchable": false,
-      "browse_total": 60,
-      "latency_ms": 217,
-      "hit_rate": 1.0,
-      "play_verdict": "ok",
-      "play_streak": 7,
-      "skip_first_line": false,
-      "no_search": true,
-      "cluster": "c-1ceb5b8275f1",
-      "id": "s13",
-      "label": "CatTV",
-      "rank": 13
     },
     {
       "key": "src-6615d4570139",
@@ -870,9 +809,9 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s14",
+      "id": "s13",
       "label": "金鹰资源(切)",
-      "rank": 14
+      "rank": 13
     },
     {
       "key": "src-bec08b9e2e60",
@@ -934,9 +873,9 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-d29033a28f7d",
-      "id": "s15",
+      "id": "s14",
       "label": "西瓜",
-      "rank": 15
+      "rank": 14
     },
     {
       "key": "src-3386b65a93d5",
@@ -981,9 +920,9 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-1ceb5b8275f1",
-      "id": "s16",
+      "id": "s15",
       "label": "自用4",
-      "rank": 16
+      "rank": 15
     },
     {
       "key": "src-c8b2494e8a49",
@@ -1045,6 +984,67 @@
       "skip_first_line": true,
       "no_search": false,
       "cluster": "c-be719c57cc3c",
+      "id": "s16",
+      "label": "CatTV",
+      "rank": 16
+    },
+    {
+      "key": "src-e88f2eb71e48",
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/",
+      "name": "CatTV·[202ms|5] 金鹰影视",
+      "categories": {
+        "movie": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "23"
+        ],
+        "tv": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "20",
+          "28"
+        ],
+        "anime": [
+          "24",
+          "25",
+          "26"
+        ],
+        "variety": [
+          "36",
+          "37",
+          "38",
+          "39"
+        ],
+        "short": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48"
+        ]
+      },
+      "searchable": false,
+      "browse_total": 60,
+      "latency_ms": 217,
+      "hit_rate": 1.0,
+      "play_verdict": "ok_secondary",
+      "play_streak": 0,
+      "skip_first_line": true,
+      "no_search": true,
+      "cluster": "c-1ceb5b8275f1",
       "id": "s17",
       "label": "CatTV2",
       "rank": 17

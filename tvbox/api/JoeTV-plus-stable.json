@@ -686,6 +686,29 @@
       "searchable": 1,
       "changeable": 1,
       "jar": "https://gh-proxy.com/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar"
+    },
+    {
+      "key": "nptaryn9_www_maoyanzy_com",
+      "name": "影视·猫眼资源CMS",
+      "type": 1,
+      "api": "https://www.maoyanzy.com/api.php/provide/vod/from/mym3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "group": "点播·精简",
+      "latencyMs": 1347,
+      "kbps": 55,
+      "jar": "spider_special.jar;md5;6f4e55c33b53ae1501c2107e7a3a5dfb"
+    },
+    {
+      "key": "npcinema_maoyan2",
+      "name": "影视·猫眼B",
+      "type": 1,
+      "api": "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "jar": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/fan.jar"
     }
   ]
 }
