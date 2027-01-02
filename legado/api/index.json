@@ -1,47 +1,47 @@
 {
   "module": "legado",
   "version": 1,
-  "generated_at": "2027-01-01T09:50:52+08:00",
+  "generated_at": "2027-01-02T09:54:39+08:00",
   "counts": {
-    "all": 5128,
-    "lite": 592,
+    "all": 5125,
+    "lite": 590,
     "raw": 9239,
     "dropped": {
       "invalid_url": 104,
       "no_rule": 1405,
       "no_name": 1
     },
-    "duplicates_removed": 2601,
+    "duplicates_removed": 2604,
     "adult": 10,
     "upstreams_ok": 23,
     "upstreams_failed": 0
   },
   "md5": {
-    "all": "4519b0a6b224a81efa7f8de2086eb56f",
-    "lite": "a37fc02ad41b7f515eeb90fb2009f3fe"
+    "all": "784278f7bb2af7065a1b881b51c24ff5",
+    "lite": "91802a440fd224c15fc7b5b4455cd223"
   },
   "files": {
     "lite": {
       "name": "lite.json",
       "path": "api/lite.json",
-      "count": 592,
-      "bytes": 5392220,
-      "md5": "a37fc02ad41b7f515eeb90fb2009f3fe"
+      "count": 590,
+      "bytes": 5388040,
+      "md5": "91802a440fd224c15fc7b5b4455cd223"
     },
     "all_parts": [
       {
         "name": "all-part1.json",
         "path": "api/all-part1.json",
-        "count": 1852,
-        "bytes": 12570559,
-        "md5": "51152b29be554cce334f93726bddad91"
+        "count": 1851,
+        "bytes": 12572509,
+        "md5": "f9225b63608c5f90d401419c4f28c2d8"
       },
       {
         "name": "all-part2.json",
         "path": "api/all-part2.json",
-        "count": 2212,
-        "bytes": 12574870,
-        "md5": "2538f7eb60f540ebe30c7d435c45d256"
+        "count": 2210,
+        "bytes": 12555908,
+        "md5": "1043c2aa24525faf65d9aa104c9b3d87"
       },
       {
         "name": "all-part3.json",
@@ -67,12 +67,12 @@
     ]
   },
   "tiers": {
-    "verified": 313,
+    "verified": 311,
     "curated": 280,
-    "community": 4535
+    "community": 4534
   },
   "types": {
-    "0": 4856,
+    "0": 4853,
     "2": 103,
     "1": 80,
     "3": 81,
@@ -91,7 +91,7 @@
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/tickmao_verified.json",
       "count": 398,
-      "kept": 313
+      "kept": 311
     },
     {
       "id": "xiu2",
@@ -343,7 +343,7 @@
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/tickmao_extended.json",
       "count": 1055,
-      "kept": 636
+      "kept": 637
     },
     {
       "id": "liufuyou_yck",
@@ -357,7 +357,7 @@
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/liufuyou_yck.json",
       "count": 233,
-      "kept": 217
+      "kept": 216
     },
     {
       "id": "liufuyou_yiove",
@@ -399,7 +399,7 @@
       "error": "",
       "used_url": "/home/runner/work/source/source/legado/data/cache/shidahuilang_good.json",
       "count": 2973,
-      "kept": 1564
+      "kept": 1563
     }
   ],
   "lite_candidates": [
@@ -836,7 +836,6 @@
     "www.shibashuwu.net",
     "www.shoujix.com",
     "www.shqxjx.com",
-    "www.shubenshu.com",
     "www.shuhai.com",
     "www.shuhaige.net",
     "www.shuq.net",
@@ -934,7 +933,7 @@
     "z.dlxk.com"
   ],
   "probe": {
-    "generated_at": "2027-01-01T09:50:51+08:00",
+    "generated_at": "2027-01-02T09:54:38+08:00",
     "dead_hosts": 0,
     "excluded_from_lite": 0
   }
